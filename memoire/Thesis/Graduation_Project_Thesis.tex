@@ -1,0 +1,774 @@
+% =====================================================================
+%  Graduation Project Thesis -- Audit Nostra
+%  Compile with pdfLaTeX (run twice so the contents and lists are built).
+%  Placeholders appear in red in the PDF; search the source for the \ph and \phsection macros.
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------- Encoding, language, fonts ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ---------- Layout ----------
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+
+% ---------- Tables, figures, lists ----------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocbibind}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\LTcapwidth}{\textwidth}
+
+% ---------- Placeholder helpers ----------
+% \ph{...}  : inline placeholder text (red, italic)
+% \phfigure{caption}{label} : framed placeholder figure that still appears in the List of Figures
+\DeclareRobustCommand{\ph}[1]{\textcolor{red}{\textit{[#1]}}}
+\newcommand{\phsection}{\ph{To be written.}}
+\newcommand{\phfigure}[2]{%
+  \begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][5cm][c]{0.8\textwidth}{\centering\ph{Figure placeholder: #1}}}
+    \caption{#1}
+    \label{#2}
+  \end{figure}}
+
+% ---------- Headers ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptertitlename\ \thechapter\ : #1}{}}
+\fancyhead[L]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Chapter heading style (close to the reference thesis) ----------
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}
+  {\Large\chaptertitlename\ \thechapter}
+  {12pt}
+  {\LARGE}
+\titlespacing*{\chapter}{0pt}{0pt}{30pt}
+
+% ---------- Thesis metadata ----------
+\newcommand{\thesistitle}{Design and Implementation of a Compliance Control Automation Platform: Application to the PCI DSS and GIE Monétique Standards}
+\newcommand{\platform}{Audit Nostra}
+
+% =====================================================================
+\begin{document}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+%  TITLE PAGE (page de garde)
+% ---------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+{\large Ministry of Higher Education and Scientific Research}\\[0.3cm]
+{\large\bfseries University of Science and Technology Houari Boumediene}\\[0.6cm]
+% University logo: place the file next to this .tex file (e.g. usthb_logo.png)
+\IfFileExists{usthb_logo.png}{\includegraphics[height=2.6cm]{usthb_logo.png}\\[0.4cm]}{}
+{\large Faculty of Computer Science}\\[0.1cm]
+{\large Department of Computer Science}\\[1.0cm]
+
+{\Huge\bfseries Graduation Project Thesis}\\[0.8cm]
+
+{\large Field: \textbf{Computer Science}}\\[0.15cm]
+{\large Specialty: \textbf{Cybersecurity}}\\[1.0cm]
+
+{\Large\bfseries Theme}\\[0.4cm]
+\rule{\linewidth}{0.6pt}\\[0.3cm]
+{\LARGE\bfseries \thesistitle}\\[0.2cm]
+\rule{\linewidth}{0.6pt}\\[1.0cm]
+
+\begin{minipage}[t]{0.48\textwidth}
+\raggedright
+\textbf{Supervised by:}\\[0.2cm]
+Ms. Nour El Houda REHOUMA\\
+Mr. Rabah AROUDJ
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedleft
+\textbf{Presented by:}\\[0.2cm]
+Abderrahim MEDJBER \quad 222231355614\\
+Mohamed Rostom SAIDI \quad \ph{Student ID}
+\end{minipage}\\[1.2cm]
+
+\begin{minipage}[t]{\textwidth}
+\raggedright
+\textbf{Defense date:} \ph{dd/mm/2027}\\[0.3cm]
+\textbf{Before the jury composed of:}\\[0.2cm]
+\begin{tabular}{@{}p{0.55\textwidth}l@{}}
+ & President \\
+ & Examiner \\
+\end{tabular}
+\end{minipage}
+
+\vfill
+{\large Binomial N°: \underline{\hspace{2cm}}}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+%  FRONT MATTER
+% ---------------------------------------------------------------------
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{}
+\ph{English abstract (approximately 120--150 words) to be written once the work is complete.}
+
+\textbf{Keywords:} \ph{compliance automation, PCI DSS, GIE Monétique, security audit, local AI, retrieval-augmented generation.}
+
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+\markboth{Résumé}{}
+\ph{Résumé en français à rédiger.}
+
+\textbf{Mots-clés :} \ph{à compléter.}
+
+\chapter*{Arabic Abstract}
+\addcontentsline{toc}{chapter}{Arabic Abstract}
+\markboth{Arabic Abstract}{}
+\ph{Arabic abstract to be added. Arabic text requires XeLaTeX with the polyglossia/bidi packages, or it can be inserted as an image.}
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+\markboth{Acknowledgements}{}
+\ph{Acknowledgements to be written.}
+
+\chapter*{Dedication}
+\addcontentsline{toc}{chapter}{Dedication}
+\markboth{Dedication}{}
+\ph{Dedication to be written.}
+
+% ---------- Contents and lists ----------
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ---------- List of Abbreviations ----------
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\markboth{List of Abbreviations}{}
+\begin{longtable}{@{}L{3.2cm}L{12cm}@{}}
+ACID & Atomicity, Consistency, Isolation, Durability \\
+AD & Active Directory \\
+AGPL & GNU Affero General Public License \\
+AI & Artificial Intelligence \\
+AOC & Attestation of Compliance \\
+API & Application Programming Interface \\
+ASV & Approved Scanning Vendor \\
+ASVS & Application Security Verification Standard \\
+BCMS & Business Continuity Management System \\
+BSL & Business Source License \\
+CDE & Cardholder Data Environment \\
+CHD & Cardholder Data \\
+CI & Continuous Integration \\
+CIS & Center for Internet Security \\
+COO & Chief Operating Officer \\
+CPU & Central Processing Unit \\
+CSP & Customer Security Programme (SWIFT) \\
+CSRF & Cross-Site Request Forgery \\
+CSS & Cascading Style Sheets \\
+CSV & Comma-Separated Values \\
+DOCX & Office Open XML Word Document \\
+DORA & Digital Operational Resilience Act \\
+DRF & Django REST Framework \\
+EBIOS & Expression des Besoins et Identification des Objectifs de Sécurité \\
+GB & Gigabyte \\
+GDPR & General Data Protection Regulation \\
+GIE & Groupement d'Intérêt Économique \\
+GPU & Graphics Processing Unit \\
+HNSW & Hierarchical Navigable Small World \\
+HSTS & HTTP Strict Transport Security \\
+HTML & HyperText Markup Language \\
+HTTP & HyperText Transfer Protocol \\
+HTTPS & HyperText Transfer Protocol Secure \\
+IDOR & Insecure Direct Object Reference \\
+IEC & International Electrotechnical Commission \\
+I/O & Input/Output \\
+ISMS & Information Security Management System \\
+ISO & International Organization for Standardization \\
+IT & Information Technology \\
+JSON & JavaScript Object Notation \\
+JSONB & JSON Binary (PostgreSQL data type) \\
+KPI & Key Performance Indicator \\
+LLM & Large Language Model \\
+LTS & Long-Term Support \\
+MFA & Multi-Factor Authentication \\
+MIME & Multipurpose Internet Mail Extensions \\
+MNA & Mare Nostrum Advising \\
+NIS 2 & Network and Information Security Directive 2 \\
+NIST & National Institute of Standards and Technology \\
+OCR & Optical Character Recognition \\
+ORM & Object-Relational Mapping \\
+OS & Operating System \\
+OSINT & Open Source Intelligence \\
+OTP & One-Time Password \\
+OWASP & Open Worldwide Application Security Project \\
+PAN & Primary Account Number \\
+PCI DSS & Payment Card Industry Data Security Standard \\
+PCI SSC & Payment Card Industry Security Standards Council \\
+PDF & Portable Document Format \\
+PECB & Professional Evaluation and Certification Board \\
+QSA & Qualified Security Assessor \\
+RAG & Retrieval-Augmented Generation \\
+RAM & Random Access Memory \\
+RBAC & Role-Based Access Control \\
+REST & Representational State Transfer \\
+ROC & Report on Compliance \\
+S3 & Simple Storage Service (object storage API) \\
+SaaS & Software as a Service \\
+SAD & Sensitive Authentication Data \\
+SAQ & Self-Assessment Questionnaire \\
+SHA & Secure Hash Algorithm \\
+SIEM & Security Information and Event Management \\
+SMTP & Simple Mail Transfer Protocol \\
+SOC & Security Operations Center \\
+SPA & Single-Page Application \\
+SQL & Structured Query Language \\
+SSD & Solid-State Drive \\
+SWIFT & Society for Worldwide Interbank Financial Telecommunication \\
+TLS & Transport Layer Security \\
+TSX & TypeScript XML \\
+UI & User Interface \\
+UX & User Experience \\
+vCPU & Virtual Central Processing Unit \\
+VRAM & Video Random Access Memory \\
+XLSX & Office Open XML Spreadsheet \\
+XSS & Cross-Site Scripting \\
+YAML & YAML Ain't Markup Language \\
+\end{longtable}
+
+% ---------------------------------------------------------------------
+%  GENERAL INTRODUCTION
+% ---------------------------------------------------------------------
+\chapter*{General Introduction}
+\addcontentsline{toc}{chapter}{General Introduction}
+\markboth{General Introduction}{}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\ph{General introduction to be written: context of compliance assessments, limits of the manual audit process, problem statement and research questions, objectives of the project, and organization of the thesis (Part 1: Context and State of the Art; Part 2: Study and Design of the Proposed Solution; Part 3: Implementation and Validation).}
+
+% =====================================================================
+%  CHAPTER 1 -- HOST ORGANIZATION
+% =====================================================================
+\chapter{Presentation of Host Organization: MN Advising Algérie}
+\label{ch:host}
+
+\section{Introduction}
+After the general introduction, which presented the context, motivation, and objectives of this project, this first chapter introduces the professional environment in which the work was carried out. It presents Mare Nostrum Advising Groupe and its Algerian subsidiary, MN Advising Algérie, together with their activities, areas of expertise, services, and professional recognition. It also outlines why the host organization, as a practitioner of compliance audits, provides a relevant setting for the development of the proposed compliance automation platform.
+
+\section{Company Overview}
+MN Advising Algérie is a subsidiary of Mare Nostrum Advising Groupe (MNA Groupe), a French consulting firm specialized in cybersecurity and information security management \cite{mna-about}. The Algerian subsidiary focuses on cybersecurity audit and consulting for organizations operating in Algeria, while the group as a whole extends its activity to North and West Africa through its Algerian and Senegalese subsidiaries.
+
+The group's consultants are experienced professionals who hold internationally recognized certifications and have carried out numerous audit, advisory, and support missions in cybersecurity \cite{mna-about,mna-linkedin}. The company operates under the motto \emph{``Our expertise in service of your security''}, which reflects its core mission: providing tailored cybersecurity services that address the specific challenges of each client.
+
+MNA Groupe structures its engagement with clients around three complementary commitments \cite{mna-about}:
+\begin{itemize}
+  \item \textbf{Analyze, identify, improve:} assessing the current security posture, identifying areas for improvement, and proposing adapted remediation plans.
+  \item \textbf{Plan, implement, optimize:} supporting organizations in securing their information systems and protecting their sensitive data.
+  \item \textbf{Inform, change, strengthen:} providing experienced and certified profiles to help client teams understand cybersecurity challenges and build their own capabilities.
+\end{itemize}
+
+\section{Geographic Presence and Global Footprint}
+MNA Groupe maintains an international presence with offices in Europe and Africa \cite{mna-about,mnacert-about,mna-linkedin}:
+\begin{itemize}
+  \item \textbf{Paris and Marseille (France):} the group's operations in France, including MNA Cert, the subsidiary dedicated to professional cybersecurity training.
+  \item \textbf{Algiers (Algeria):} MN Advising Algérie, located in Bir Mourad Raïs, which serves as the regional hub for North African clients and the host structure of this project.
+  \item \textbf{Dakar (Senegal):} MN Advising Sénégal, which provides audit, consulting, and training services in West Africa.
+\end{itemize}
+This distribution allows the group to remain close to its clients while taking into account local markets, regulatory requirements, and threat landscapes. Its presence in both European and African markets reflects a commitment to serving client bases whose regulatory obligations and levels of cybersecurity maturity differ considerably.
+
+\section{Organizational Structure and Leadership}
+MNA Groupe is led by a management team with extensive experience in cybersecurity and information security management:
+\begin{itemize}
+  \item Mathieu Beaucourt -- President
+  \item Mohamed Abdou Belarbi -- Chief Operating Officer (COO)
+  \item Lotfi Koliai -- Director
+  \item Amir Anou -- Senior Manager
+  \item Abdeldjalil Bilel Hannoun -- Manager
+\end{itemize}
+Operations are carried out by a team of consultants holding internationally recognized certifications in information security, risk management, compliance frameworks, ethical hacking, and threat analysis.
+
+\section{Core Competencies and Expertise}
+\subsection{Tools and Methodologies}
+MNA Groupe applies a structured approach grounded in internationally recognized standards and best practices, and adapts its methodologies and tools to the organizational context of each client. The main methodological frameworks include:
+\begin{itemize}
+  \item Risk assessment methodologies aligned with ISO/IEC 27005 and the EBIOS method.
+  \item Information Security Management System (ISMS) implementation based on ISO/IEC 27001.
+  \item Business Continuity Management System (BCMS) framework following ISO 22301.
+  \item Comprehensive security audit and compliance assessment methodologies.
+\end{itemize}
+For compliance engagements, the company relies on internal audit toolkits. Its PCI DSS and GIE Monétique toolkit lists the requirements of both standards together with their testing procedures, the structures concerned, and a scoring scale: a six-level maturity scale (from \emph{Not applicable} to \emph{Optimal}) for GIE Monétique controls, and a four-level scale (\emph{Not applicable}, \emph{Not tested}, \emph{Not in place}, \emph{In place}) for PCI DSS requirements. The toolkit also produces gap-analysis summaries that compare successive assessments of the same organization. This spreadsheet-based practice is the starting point of the present project.
+
+\subsection{Market Leadership and Proven Track Record}
+MNA Groupe has worked with a broad range of clients and has conducted numerous security audits, information system assessments, and penetration tests to evaluate organizational resilience and cybersecurity maturity. Its client references include financial institutions, multinational corporations, government agencies, and critical infrastructure operators across the Mediterranean region and Africa. In Algeria, the company also supports banks and electronic payment actors in their compliance with PCI DSS and with the security requirements of the GIE Monétique.
+
+\section{Services}
+MNA Groupe's consulting services are organized into four main pillars, complemented by a training offer:
+
+\textbf{1. Governance, Risk, and Compliance}
+\begin{itemize}
+  \item Information security strategy development and evaluation.
+  \item Information security management (ISO/IEC 27001 implementation and audit).
+  \item Security audit and IT control assessment.
+  \item Personal data protection and GDPR compliance.
+  \item Management of IT-related risks (ISO/IEC 27005, EBIOS).
+  \item Compliance assessment and implementation support (DORA, NIS 2, SWIFT CSP, PCI DSS, NIST, CIS).
+\end{itemize}
+
+\textbf{2. Operational Security}
+\begin{itemize}
+  \item Penetration testing (internal, external, mobile, web, and API).
+  \item Open Source Intelligence (OSINT) and dark web monitoring.
+  \item Data leak detection and e-reputation monitoring.
+  \item Social engineering and phishing campaigns.
+  \item Vulnerability assessment, configuration hardening, and remediation support.
+\end{itemize}
+
+\textbf{3. Cyber Resilience and Business Continuity}
+\begin{itemize}
+  \item Business continuity and IT disaster recovery (ISO 22301).
+  \item Cyber resilience structuring and assessment.
+  \item Red teaming exercises.
+  \item Cyber crisis management, simulation exercises, and crisis response documentation.
+\end{itemize}
+
+\textbf{4. Security Operations Center (SOC)}
+\begin{itemize}
+  \item 24/7 managed SOC services and hybrid SOC enhancement.
+  \item Incident detection and response, and compromise assessment.
+  \item SIEM implementation (Elastic, Wazuh), optimization, and tuning.
+\end{itemize}
+
+\textbf{5. Training}
+
+Through MNA Cert, the group delivers certifying training programs for companies and individuals \cite{mna-training,mnacert-about}, including ISO/IEC 27001 Lead Implementer and Lead Auditor, ISO/IEC 27005 Lead Risk Manager, ISO/IEC 27032 Lead Cybersecurity Manager, ISO/IEC 27002 Lead Manager, ISO 22301 Lead Auditor, and training on the EBIOS risk management method.
+
+\section{Accreditations, Partnerships, and Industry Recognition}
+MNA Groupe has obtained recognition and accreditation from several industry bodies:
+\begin{itemize}
+  \item \textbf{PECB Partner:} delivery of internationally recognized certification training.
+  \item \textbf{SWIFT Cybersecurity Service Provider:} support for financial institutions in strengthening their SWIFT controls and compliance with the SWIFT Customer Security Controls Framework.
+  \item \textbf{Campus Cyber Member:} participation in the French cybersecurity ecosystem.
+  \item \textbf{EBIOS Club Member:} access to a network of experts in risk management.
+  \item \textbf{QUALIOPI Certification (MNA Cert):} quality assurance for the professional training programs delivered by MNA Cert, a subsidiary of the group since 2022 \cite{mnacert-about}.
+  \item \textbf{GIE Monétique:} support for compliance and interoperability within Algeria's interbank electronic payment ecosystem.
+\end{itemize}
+These accreditations reflect the company's commitment to delivering services aligned with international standards and best practices.
+
+\section{Conclusion}
+This chapter presented the host organization, its geographic presence, structure, areas of expertise, services, and professional recognition. It showed that compliance assessment, in particular against PCI DSS and the GIE Monétique requirements, is a core activity of the company and is still largely supported by manual, spreadsheet-based tools. The next chapter moves from the organizational context to the theoretical foundations of compliance auditing, in order to define the concepts, standards, and techniques on which the proposed platform is based.
+
+% =====================================================================
+%  CHAPTER 2 -- FUNDAMENTALS
+% =====================================================================
+\chapter{Fundamentals of Compliance Auditing and Payment Card Security}
+\label{ch:fundamentals}
+
+\section{Introduction}
+\phsection
+
+\section{Foundations of Compliance Auditing}
+\label{sec:foundations}
+
+\subsection{Information Security and Cybersecurity}
+Information security is defined by ISO/IEC 27000 as the preservation of the confidentiality, integrity, and availability of information \cite{iso27000}. Confidentiality ensures that information is not disclosed to unauthorized parties, integrity ensures that it is accurate and complete, and availability ensures that it is accessible and usable on demand by authorized entities.
+
+Cybersecurity is a closely related notion that focuses on the digital dimension of this protection. NIST describes it as the prevention of damage to, the protection of, and the restoration of computers and electronic communication systems and services, including the information they contain, in order to ensure their availability, integrity, authentication, confidentiality, and non-repudiation \cite{nist-glossary}. In practice, both terms cover the technologies, processes, and policies that an organization implements to protect its information assets.
+
+\subsection{Security Standards, Frameworks, and Regulations}
+Organizations rely on reference documents to define and assess their level of security. Three categories are usually distinguished:
+\begin{itemize}
+  \item \textbf{Standard:} a document established by consensus and approved by a recognized body, which specifies requirements or guidelines. Examples include ISO/IEC 27001 for information security management systems and PCI DSS for the protection of payment card data.
+  \item \textbf{Framework:} a structured set of practices, guidelines, and controls that organizations can adapt to their context, such as the NIST Cybersecurity Framework or the CIS Controls.
+  \item \textbf{Regulation:} a legally binding text issued by a public authority, such as the GDPR in the European Union or Law No.~18-07 on the protection of personal data in Algeria.
+\end{itemize}
+In the context of this project, the term \emph{reference framework} (\emph{référentiel}) designates any of these documents once it is used as the basis of an assessment.
+
+\subsection{Requirements and Security Controls}
+A requirement is a need or expectation that is stated in a reference framework and that an organization must satisfy. A security control is a measure that modifies risk \cite{iso27000}; it may be technical (for example, a firewall rule or a password policy enforced by a directory service), organizational (a documented procedure or an assigned role), or physical (restricted access to a server room). Reference frameworks are typically organized hierarchically into domains, requirements, and sub-requirements, and each requirement is associated with criteria and testing procedures that allow an assessor to determine whether it is satisfied \cite{pcidss}.
+
+\subsection{Compliance and Conformity}
+Conformity is the fulfilment of a requirement, whereas nonconformity is the non-fulfilment of a requirement \cite{iso27000}. Compliance designates the state of an organization that fulfils all the applicable requirements of a given reference framework, whether it is imposed by law, by contract, or by an industry body. Compliance is not a permanent state: it must be demonstrated periodically, since systems, threats, and the reference frameworks themselves evolve over time.
+
+\subsection{Information Security Audit}
+An audit is a systematic, independent, and documented process for obtaining audit evidence and evaluating it objectively to determine the extent to which the audit criteria are fulfilled \cite{iso19011}. The \emph{audit criteria} are the set of requirements used as a reference, and the \emph{audit scope} defines the extent and boundaries of the audit, such as the locations, processes, and systems concerned. Audits are commonly classified as first-party (internal audits conducted by the organization itself), second-party (conducted by a customer or partner), and third-party (conducted by an independent body, for instance a Qualified Security Assessor in the case of PCI DSS) \cite{iso19011}.
+
+\subsection{Audit Evidence}
+Audit evidence consists of records, statements of fact, or other information that are relevant to the audit criteria and verifiable \cite{iso19011}. In security assessments, evidence may take the form of documents (policies, procedures, reports), technical artifacts (system configurations, exports, logs, scan results), screenshots, or the results of interviews and on-site observations. For a conclusion to be reliable, evidence must be relevant to the requirement being assessed, sufficient, and traceable to its source.
+
+\subsection{Gap Analysis, Findings, and Remediation}
+A gap analysis compares the current state of an organization with the expected state defined by a reference framework, in order to identify the requirements that are not, or only partially, satisfied. Each identified gap gives rise to a \emph{finding}, which documents the observed situation, the related requirement, and the supporting evidence. Findings are then translated into recommendations and a remediation plan, whose corrective actions are followed until a retest confirms that the requirement is satisfied.
+
+\subsection{Payment Card Data and the Cardholder Data Environment}
+PCI DSS defines several notions that delimit the scope of a payment card security assessment \cite{pcidss}:
+\begin{itemize}
+  \item \textbf{Cardholder Data (CHD):} at a minimum, the full Primary Account Number (PAN), which may be accompanied by the cardholder name, the expiration date, and the service code.
+  \item \textbf{Sensitive Authentication Data (SAD):} security-related information used to authenticate cardholders or authorize payment card transactions, such as full track data, card verification codes, and PINs or PIN blocks.
+  \item \textbf{Cardholder Data Environment (CDE):} the system components, people, and processes that store, process, or transmit cardholder data or sensitive authentication data, together with the system components that have unrestricted connectivity to them.
+\end{itemize}
+
+\section{Payment Card Industry Data Security Standard (PCI DSS)}
+\phsection
+
+\section{The GIE Monétique Security Reference Framework}
+\phsection
+
+\section{Cross-Mapping between Reference Frameworks}
+\phsection
+
+\section{Compliance Assessment Process and Its Limitations}
+\phsection
+
+\section{Artificial Intelligence for Compliance Auditing}
+\phsection
+
+\section{Conclusion}
+\phsection
+
+% =====================================================================
+%  CHAPTER 3 -- COMPARATIVE STUDY (placeholder)
+% =====================================================================
+\chapter{Comparative Study \texorpdfstring{\ph{title to be defined}}{(title to be defined)}}
+\label{ch:comparative}
+
+\section{Introduction}
+\phsection
+
+\section{\texorpdfstring{\ph{Comparative study sections to be defined}}{Comparative study sections to be defined}}
+\phsection
+
+\section{Conclusion}
+\phsection
+
+% =====================================================================
+%  CHAPTER 4 -- SYSTEM DESIGN (placeholder)
+% =====================================================================
+\chapter{System Design and Architecture of \platform}
+\label{ch:design}
+
+\section{Introduction}
+\phsection
+
+\section{\texorpdfstring{\ph{System design sections to be defined}}{System design sections to be defined}}
+\phsection
+
+\section{Conclusion}
+\phsection
+
+% =====================================================================
+%  CHAPTER 5 -- IMPLEMENTATION
+% =====================================================================
+\chapter{Implementation of \platform}
+\label{ch:implementation}
+
+\section{Introduction}
+\phsection
+
+\section{Implementation Environment}
+\label{sec:environment}
+
+\subsection{Hardware Setup}
+Two environments must be distinguished: the development environment, in which the prototype was built and tested, and the target server environment, on which the platform is intended to run in production. The development environment is summarized in Table~\ref{tab:dev-hardware}.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}L{4.5cm}Y@{}}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+Operating System & \ph{to be completed} \\
+Processor & \ph{to be completed} \\
+Memory & \ph{to be completed} \\
+Storage & \ph{to be completed} \\
+GPU & \ph{to be completed} \\
+\bottomrule
+\end{tabularx}
+\caption{Hardware setup used for the development of the platform}
+\label{tab:dev-hardware}
+\end{table}
+
+\paragraph{Target server requirements.}
+The resources of the target server were estimated before implementation, since the platform must run entirely on-premise, including its AI components. The estimation covers four resources: virtual CPUs, memory, storage, and GPU memory.
+
+\emph{Storage} is consumed by the operating system (about 30~GB for a headless Linux server \cite{ubuntu-req}), the weights of the local AI models (about 16~GB for an 8B model without quantization, 9~GB for a 14B model and 17~GB for a 27B model in Q4\_K\_M quantization \cite{ollama-qwen3,ollama-gemma3,llamacpp-quant}, i.e.\ more than 50~GB for three to four models), Docker images and build artifacts, the text extracted from evidence, and the clients' evidence files and their backups. Since the volume of client evidence cannot yet be estimated, a 512~GB SSD is recommended to accommodate several clients comfortably.
+
+\emph{CPU and memory} are mainly consumed by the services of the technical stack, as the language model itself runs on the GPU. Table~\ref{tab:service-resources} gives the estimated allocation per service \cite{celery-workers,docling-2501,clamav-docker,pgvector}. Including a buffer for builds and load peaks, about 8 vCPUs are required at a minimum and 12 vCPUs for comfortable operation. Memory for the services amounts to about 24~GB; adding the largest model kept in memory (up to 17~GB) gives about 41~GB, which makes 48~GB the recommended minimum.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}Y L{2.2cm} L{2.2cm}@{}}
+\toprule
+\textbf{Service} & \textbf{vCPU} & \textbf{RAM (GB)} \\
+\midrule
+Operating system and container runtime & 0.5 & 4 \\
+Reverse proxy (Nginx) & 0.2 & 0.1 \\
+Application server (Django + DRF) & 1--2 & 2 \\
+Asynchronous workers (Celery) & 1--2 & 3 \\
+Database and vectors (PostgreSQL + pgvector) & 1--2 & 4 \\
+Task queue and cache (Redis) & 0.2 & 0.5 \\
+Object storage (SeaweedFS) & 0.5 & 1 \\
+Antivirus (ClamAV) & 0.5 & 2--3 \\
+Secrets vault (OpenBao) & 0.1 & 0.25 \\
+Document extraction (Docling) & 1 (peaks) & 2 \\
+Buffer (builds, CI, peaks) & 1 & 4 \\
+\midrule
+\textbf{Total (approximate)} & \textbf{8--12} & \textbf{24} \\
+\bottomrule
+\end{tabularx}
+\caption{Estimated CPU and memory allocation per service}
+\label{tab:service-resources}
+\end{table}
+
+\emph{GPU memory} is the main bottleneck, because local language models are expensive in compute \cite{nvidia-inference}. To size it, we benchmarked a simplified version of the control evaluation workflow \cite{llm-benchmark}. The tests used 11~MB of synthetic evidence in Markdown format (more than 11 million characters), eight PCI DSS controls, and ten cases per run, in two modes: \emph{full context}, where the model reads all the evidence, and \emph{retrieval}, where only the passages selected through embeddings are provided to the model. The results are given in Table~\ref{tab:llm-benchmark}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.6cm} L{1.6cm} L{2.2cm} L{1.4cm} L{1.5cm} L{1.4cm} Y@{}}
+\toprule
+\textbf{Run} & \textbf{Completed} & \textbf{Accuracy (all / firm labels)} & \textbf{Valid quotes} & \textbf{Median latency} & \textbf{Prompt tokens} & \textbf{CPU hours per 300 controls} \\
+\midrule
+7B, retrieval & 9/10 & 60\% / 62.5\% & 93.8\% & 218 s & 3,459 & 20.6 \\
+14B, retrieval & 9/10 & 70\% / 62.5\% & 100\% & 504 s & 2,687 & 45.1 \\
+7B, full context & 9/10 & 70\% / 87.5\% & 78.9\% & 761 s & 9,947 & 55.5 \\
+14B, full context & 1/10 & not meaningful & n/a & 900 s (limit) & n/a & n/a \\
+\bottomrule
+\end{tabularx}
+\caption{Benchmark of local language models on a simplified control evaluation workflow}
+\label{tab:llm-benchmark}
+\end{table}
+
+None of the runs produced a dangerous error. Three conclusions were drawn. First, CPU-only inference is impractical: more than 45 hours for 300 controls is too slow, especially since real evidence is larger and less clean than the synthetic data. Second, retrieval is necessary, since it reduces the compute cost and improves the validity of the quotations used to justify each decision. Third, a model of about 14B parameters is the working baseline, with a model of about 27B parameters preferable for higher accuracy. A context window of 8K tokens is the minimum, and 16K is comfortable. The corresponding memory needs are about 12--14~GB of VRAM for a 14B model and 23--26~GB for a 27B model at 8K--16K tokens \cite{vram-calc,nvidia-inference}, hence a minimum of 24~GB and a comfortable configuration of 32~GB of VRAM. Table~\ref{tab:target-hardware} summarizes the recommended target configuration.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}Y L{3.5cm} L{3.5cm}@{}}
+\toprule
+\textbf{Resource} & \textbf{Minimum} & \textbf{Comfortable} \\
+\midrule
+vCPU count & 8 & 12 \\
+RAM & 48 GB & 64 GB \\
+SSD storage & 512 GB & 512 GB \\
+GPU memory (VRAM) & 24 GB & 32 GB \\
+\bottomrule
+\end{tabularx}
+\caption{Recommended configuration of the target server}
+\label{tab:target-hardware}
+\end{table}
+
+\subsection{Programming Languages}
+The programming and configuration languages used in the implementation are summarized in Table~\ref{tab:languages}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.4cm} L{5.2cm} Y@{}}
+\toprule
+\textbf{Language} & \textbf{Usage} & \textbf{Justification} \\
+\midrule
+Python & Back-end (Django and DRF), asynchronous tasks (Celery), evidence extraction and AI pipeline, report generation. & Single language for the business logic, the AI components, and document processing, with a mature ecosystem for each of them. \\
+TypeScript / TSX & Front-end single-page application built with React. & Static typing of API responses and components reduces runtime errors in dashboards, assessment matrices, and forms. \\
+SQL & Relational persistence in PostgreSQL and vector queries through pgvector. & Used mainly through the Django ORM; direct queries where vector search or reporting requires it. \\
+HTML / CSS & Interface styling (Tailwind CSS) and PDF report templates (WeasyPrint). & Report layouts are written as HTML and CSS and rendered to PDF. \\
+YAML & Docker Compose files and continuous integration pipelines. & Declarative and reproducible configuration of services and deployments. \\
+\ph{Collection scripts} & \ph{Agents and scripts collecting configuration data from target systems (Active Directory, Windows, Linux, firewalls, SIEM).} & \ph{Language(s) to be decided.} \\
+\bottomrule
+\end{tabularx}
+\caption{Programming and configuration languages used in the platform}
+\label{tab:languages}
+\end{table}
+
+\subsection{Software Technologies and Libraries}
+The software stack is organized into technical categories. Table~\ref{tab:software} summarizes the selected technologies, their role, and the reason for their selection. All components are open source and run in containers, which allows the same stack to be deployed online or fully offline.
+
+\begin{longtable}{@{}L{3.0cm} L{3.8cm} L{8.2cm}@{}}
+\toprule
+\textbf{Category} & \textbf{Technologies} & \textbf{Role and Justification} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Category} & \textbf{Technologies} & \textbf{Role and Justification} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\endlastfoot
+Back-end framework & Django 5.2 LTS, Django REST Framework & Business logic and REST API. Provides the ORM, migrations, authentication, permissions, administration interface, and built-in protections against common OWASP vulnerabilities (SQL injection, CSRF, XSS, clickjacking). Security support until April 2028 \cite{django,drf}. \\
+Front-end & Vite, React, React Router, TypeScript & Single-page application for campaign dashboards and assessment matrices. Built into static files served by Nginx, so no Node.js server is required in production \cite{vite,react}. \\
+UI components & shadcn/ui, Tailwind CSS & Accessible and consistent interface components with utility-first styling. \\
+Tables and data fetching & TanStack Table, TanStack Query & Sorting, filtering, and pagination of requirements; caching of API calls. \\
+Data visualization & Recharts & Charts of compliance levels, gaps, and score evolution. \\
+Relational database & PostgreSQL 16 & ACID transactions for campaigns and results, and indexed JSONB for automation rules, collection results, and AI outputs \cite{postgresql}. \\
+Vector search & pgvector (HNSW index) & Storage and similarity search of embeddings for retrieval, inside the main database, with the same access rights and backups \cite{pgvector}. \\
+Asynchronous processing & Celery, Celery Beat & Execution of long tasks (evidence analysis, collection, report generation) outside HTTP requests, scheduled tasks, and automatic retries \cite{celery}. \\
+Message broker and cache & Redis & Task queue for Celery and cache for Django in a single service \cite{redis}. \\
+Evidence storage & SeaweedFS (S3 API), django-storages, boto3 & Self-hosted object storage under Apache 2.0 license, with pre-signed URLs; the S3 interface keeps the storage replaceable by configuration \cite{seaweedfs}. \\
+Reverse proxy & Nginx & TLS termination, security headers (Content Security Policy, HSTS, X-Frame-Options), upload size limits, and rate limiting \cite{nginx}. \\
+File security & ClamAV & Antivirus scanning of uploaded evidence in a Celery task before any processing \cite{clamav}. \ph{Subject to confirmation by MNA.} \\
+Secrets management & \texttt{.env} files (development), OpenBao (production) & No secret stored in the source repository; OpenBao is used under the MPL 2.0 license instead of HashiCorp Vault, which moved to the BSL in 2023 \cite{openbao}. \\
+Document extraction & Docling (HybridChunker) & Conversion of PDF, DOCX, XLSX, PPTX, and images into structured documents (headings, paragraphs, tables, page numbers, OCR), then division into passages that keep their page and section \cite{docling}. \\
+Embeddings & BGE-M3 & Multilingual embedding model (French, English, Arabic) producing 1024-dimensional vectors for inputs of up to 8192 tokens \cite{bgem3}. \\
+LLM runtime & Ollama (development), vLLM (production with GPU) & Local inference without any transmission of evidence to a public API; both expose an OpenAI-compatible API, so the runtime is changed by configuration \cite{ollama,vllm}. \\
+Language model & Qwen3 8B / 14B, Mistral Small 24B (candidates) & Locally hosted models under the Apache 2.0 license \cite{qwen3}. \ph{Final choice pending the benchmark on annotated evidence.} \\
+Report generation & docxtpl, WeasyPrint, openpyxl & Word reports from an MNA template editable without code, PDF reports from HTML and CSS, and Excel exports of assessment matrices \cite{docxtpl,weasyprint}. \\
+Deployment & Docker, Docker Compose & One container image and one complete stack per organization, deployable on a single server online or offline. \\
+Code quality and security testing & ruff, mypy, pytest, ESLint, Vitest, Playwright, Semgrep, Bandit, pip-audit, Gitleaks, Trivy, OWASP ZAP & Linting, type checking, unit and end-to-end tests, static analysis, dependency and secret scanning, container scanning, and dynamic testing, with verification against OWASP ASVS 5.0 level 2 \cite{owasp-asvs}. \\
+\bottomrule
+\caption{Software technologies and libraries used in the platform}\label{tab:software}\\
+\end{longtable}
+
+\phfigure{Overview of the selected technology stack}{fig:stack}
+
+\section{Implemented Architecture and Dataflow}
+\phsection
+
+\section{Modules Implementation}
+\phsection
+
+\section{User Interface Implementation}
+\phsection
+
+\section{Security Mechanisms}
+\phsection
+
+\section{System Deployment}
+\phsection
+
+\section{Testing and Validation}
+\phsection
+
+\section{Implementation Challenges}
+\phsection
+
+\section{Future Work}
+\phsection
+
+\section{Conclusion}
+\phsection
+
+% ---------------------------------------------------------------------
+%  GENERAL CONCLUSION
+% ---------------------------------------------------------------------
+\chapter*{General Conclusion}
+\addcontentsline{toc}{chapter}{General Conclusion}
+\markboth{General Conclusion}{}
+\ph{General conclusion to be written.}
+
+% ---------------------------------------------------------------------
+%  BIBLIOGRAPHY
+% ---------------------------------------------------------------------
+\begin{thebibliography}{99}
+\markboth{Bibliography}{}
+
+\bibitem{mna-about} Mare Nostrum Advising Groupe, ``À propos de MNA Groupe''. [Online]. Available: \url{https://mnagroupe.com/a-propos/}
+
+\bibitem{mna-linkedin} Mare Nostrum Advising Groupe, company page on LinkedIn. [Online]. Available: \url{https://www.linkedin.com/company/mnagroupe}
+
+\bibitem{mnacert-about} Mare Nostrum Advising Cert, ``À propos de Mare Nostrum Advising Cert''. [Online]. Available: \url{https://mnacert.fr/a-propos/}
+
+\bibitem{mna-training} Mare Nostrum Advising Groupe, ``Formation''. [Online]. Available: \url{https://mnagroupe.com/formation/}
+
+\bibitem{iso27000} ISO/IEC 27000:2018, \emph{Information technology -- Security techniques -- Information security management systems -- Overview and vocabulary}, International Organization for Standardization, 2018.
+
+\bibitem{iso19011} ISO 19011:2018, \emph{Guidelines for auditing management systems}, International Organization for Standardization, 2018.
+
+\bibitem{nist-glossary} NIST Computer Security Resource Center, ``Glossary: cybersecurity'' (source: CNSSI 4009). [Online]. Available: \url{https://csrc.nist.gov/glossary/term/cybersecurity}
+
+\bibitem{pcidss} PCI Security Standards Council, \emph{Payment Card Industry Data Security Standard: Requirements and Testing Procedures}, Version 4.0.1, June 2024.
+
+\bibitem{ubuntu-req} Canonical, ``Ubuntu Server documentation: System requirements''. [Online]. Available: \url{https://ubuntu.com/server/docs/reference/installation/system-requirements/}
+
+\bibitem{ollama-qwen3} Ollama, ``Qwen3 model tags''. [Online]. Available: \url{https://ollama.com/library/qwen3/tags}
+
+\bibitem{ollama-gemma3} Ollama, ``Gemma 3 model tags''. [Online]. Available: \url{https://ollama.com/library/gemma3/tags}
+
+\bibitem{llamacpp-quant} llama.cpp, ``Quantize README''. [Online]. Available: \url{https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md}
+
+\bibitem{vram-calc} LLM VRAM Calculator. [Online]. Available: \url{https://llmvramcalculator.com/}
+
+\bibitem{celery-workers} Celery Project, ``Workers Guide''. [Online]. Available: \url{https://docs.celeryq.dev/en/stable/userguide/workers.html}
+
+\bibitem{docling-2501} N. Livathinos et al., ``Docling: An Efficient Open-Source Toolkit for AI-driven Document Conversion'', arXiv:2501.17887, 2025.
+
+\bibitem{nvidia-inference} NVIDIA Technical Blog, ``Mastering LLM Techniques: Inference Optimization''. [Online]. Available: \url{https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization}
+
+\bibitem{clamav-docker} Cisco Talos, ``ClamAV Documentation: Docker installation, memory requirements''. [Online]. Available: \url{https://docs.clamav.net/manual/Installing/Docker.html}
+
+\bibitem{llm-benchmark} A. Medjber, ``llm-benchmark: benchmarking local LLMs on a simplified compliance control evaluation workflow''. [Online]. Available: \url{https://github.com/MedjberAbderrahim/llm-benchmark}
+
+\bibitem{django} Django Software Foundation, ``Django 5.2 documentation'' and ``Security in Django''. [Online]. Available: \url{https://docs.djangoproject.com/}
+
+\bibitem{drf} Encode, ``Django REST Framework''. [Online]. Available: \url{https://www.django-rest-framework.org/}
+
+\bibitem{vite} Vite, ``Vite documentation''. [Online]. Available: \url{https://vite.dev/guide/}
+
+\bibitem{react} Meta, ``React documentation''. [Online]. Available: \url{https://react.dev/}
+
+\bibitem{postgresql} PostgreSQL Global Development Group, ``PostgreSQL 16 documentation''. [Online]. Available: \url{https://www.postgresql.org/docs/16/}
+
+\bibitem{pgvector} pgvector, ``Open-source vector similarity search for Postgres''. [Online]. Available: \url{https://github.com/pgvector/pgvector}
+
+\bibitem{celery} Celery Project, ``Celery 5 documentation''. [Online]. Available: \url{https://docs.celeryq.dev/}
+
+\bibitem{redis} Redis, ``Redis documentation''. [Online]. Available: \url{https://redis.io/docs/}
+
+\bibitem{seaweedfs} SeaweedFS, ``SeaweedFS documentation (wiki, S3 API)''. [Online]. Available: \url{https://github.com/seaweedfs/seaweedfs/wiki}
+
+\bibitem{nginx} NGINX, ``nginx documentation''. [Online]. Available: \url{https://nginx.org/en/docs/}
+
+\bibitem{clamav} Cisco Talos, ``ClamAV Documentation''. [Online]. Available: \url{https://docs.clamav.net/}
+
+\bibitem{openbao} OpenBao (Linux Foundation), ``OpenBao documentation''. [Online]. Available: \url{https://openbao.org/docs/}
+
+\bibitem{docling} C. Auer et al., ``Docling Technical Report'', arXiv:2408.09869, 2024.
+
+\bibitem{bgem3} J. Chen et al., ``BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation'', arXiv:2402.03216, 2024.
+
+\bibitem{ollama} Ollama. [Online]. Available: \url{https://github.com/ollama/ollama}
+
+\bibitem{vllm} W. Kwon et al., ``Efficient Memory Management for Large Language Model Serving with PagedAttention'', in \emph{Proc. ACM SOSP}, 2023, arXiv:2309.06180.
+
+\bibitem{qwen3} Qwen Team, ``Qwen3 Technical Report'', arXiv:2505.09388, 2025.
+
+\bibitem{docxtpl} docxtpl documentation. [Online]. Available: \url{https://docxtpl.readthedocs.io/}
+
+\bibitem{weasyprint} CourtBouillon, ``WeasyPrint documentation''. [Online]. Available: \url{https://doc.courtbouillon.org/weasyprint/}
+
+\bibitem{owasp-asvs} OWASP, \emph{Application Security Verification Standard 5.0}, 2025. [Online]. Available: \url{https://owasp.org/www-project-application-security-verification-standard/}
+
+\end{thebibliography}
+
+% ---------------------------------------------------------------------
+%  APPENDICES
+% ---------------------------------------------------------------------
+\appendix
+\chapter{\texorpdfstring{\ph{Appendix title to be defined}}{Appendix title to be defined}}
+\phsection
+
+\end{document}

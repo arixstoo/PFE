@@ -1,0 +1,66 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Abstract}{i}{chapter*.1}%
+\contentsline {chapter}{Résumé}{ii}{chapter*.2}%
+\contentsline {chapter}{Arabic Abstract}{iii}{chapter*.3}%
+\contentsline {chapter}{Acknowledgements}{iv}{chapter*.4}%
+\contentsline {chapter}{Dedication}{v}{chapter*.5}%
+\contentsline {chapter}{Contents}{vi}{chapter*.6}%
+\contentsline {chapter}{List of Figures}{ix}{chapter*.7}%
+\contentsline {chapter}{List of Tables}{x}{chapter*.8}%
+\contentsline {chapter}{List of Abbreviations}{xi}{chapter*.9}%
+\contentsline {chapter}{General Introduction}{1}{chapter*.10}%
+\contentsline {chapter}{\numberline {1}Presentation of Host Organization: MN Advising Algérie}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introduction}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Company Overview}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Geographic Presence and Global Footprint}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Organizational Structure and Leadership}{3}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Core Competencies and Expertise}{4}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Tools and Methodologies}{4}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Market Leadership and Proven Track Record}{4}{subsection.1.5.2}%
+\contentsline {section}{\numberline {1.6}Services}{4}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Accreditations, Partnerships, and Industry Recognition}{6}{section.1.7}%
+\contentsline {section}{\numberline {1.8}Conclusion}{6}{section.1.8}%
+\contentsline {chapter}{\numberline {2}Fundamentals of Compliance Auditing and Payment Card Security}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{7}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Foundations of Compliance Auditing}{7}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Information Security and Cybersecurity}{7}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Security Standards, Frameworks, and Regulations}{7}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Requirements and Security Controls}{8}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Compliance and Conformity}{8}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.2.5}Information Security Audit}{8}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.2.6}Audit Evidence}{9}{subsection.2.2.6}%
+\contentsline {subsection}{\numberline {2.2.7}Gap Analysis, Findings, and Remediation}{9}{subsection.2.2.7}%
+\contentsline {subsection}{\numberline {2.2.8}Payment Card Data and the Cardholder Data Environment}{9}{subsection.2.2.8}%
+\contentsline {section}{\numberline {2.3}Payment Card Industry Data Security Standard (PCI DSS)}{9}{section.2.3}%
+\contentsline {section}{\numberline {2.4}The GIE Monétique Security Reference Framework}{10}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Cross-Mapping between Reference Frameworks}{10}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Compliance Assessment Process and Its Limitations}{10}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Artificial Intelligence for Compliance Auditing}{10}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Conclusion}{10}{section.2.8}%
+\contentsline {chapter}{\numberline {3}Comparative Study \ph {title to be defined}}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{11}{section.3.1}%
+\contentsline {section}{\numberline {3.2}\ph {Comparative study sections to be defined}}{11}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Conclusion}{11}{section.3.3}%
+\contentsline {chapter}{\numberline {4}System Design and Architecture of Audit Nostra}{12}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{12}{section.4.1}%
+\contentsline {section}{\numberline {4.2}\ph {System design sections to be defined}}{12}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Conclusion}{12}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Implementation of Audit Nostra}{13}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{13}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Implementation Environment}{13}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Hardware Setup}{13}{subsection.5.2.1}%
+\contentsline {paragraph}{Target server requirements.}{13}{paragraph*.12}%
+\contentsline {subsection}{\numberline {5.2.2}Programming Languages}{15}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Software Technologies and Libraries}{16}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Implemented Architecture and Dataflow}{19}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Modules Implementation}{19}{section.5.4}%
+\contentsline {section}{\numberline {5.5}User Interface Implementation}{19}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Security Mechanisms}{19}{section.5.6}%
+\contentsline {section}{\numberline {5.7}System Deployment}{20}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Testing and Validation}{20}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Implementation Challenges}{20}{section.5.9}%
+\contentsline {section}{\numberline {5.10}Future Work}{20}{section.5.10}%
+\contentsline {section}{\numberline {5.11}Conclusion}{20}{section.5.11}%
+\contentsline {chapter}{General Conclusion}{21}{chapter*.18}%
+\contentsline {chapter}{Bibliography}{22}{chapter*.19}%
+\contentsline {chapter}{\numberline {A}\ph {Appendix title to be defined}}{25}{appendix.A}%
