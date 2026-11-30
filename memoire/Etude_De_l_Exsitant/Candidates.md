@@ -10,7 +10,7 @@
 |**Product Name**|**Areas of Relevance**|**Relevant Website**|
 |---|---|---|
 |**CISO Assistant (Intuitem)**|Closest architectural peer (Django/PostgreSQL stack, Docker deployment, 200+ frameworks including PCI DSS, NIST OLIR cross-mapping, optional local Ollama/Qdrant AI); constrained by AGPL-3.0 licensing.|[https://intuitem.com](https://intuitem.com)|
-|**Eramba**|Self-hosted GRC suite for internal controls, compliance management (PCI DSS, ISO 27001), policy lifecycle, and audit trails; lacks automated technical collectors and cross-mapping.|[https://www.eramba.org](https://www.eramba.org)|
+|**Eramba**|Self-hosted GRC suite for internal controls, compliance management (PCI DSS, ISO 27001), policy lifecycle, and audit trails; lacks dedicated technical collectors; cross-mapping limited to manual reuse of shared controls (built-in mapping feature being decommissioned).|[https://www.eramba.org](https://www.eramba.org)|
 |**MONARC**|Self-hosted open-source risk and compliance platform (widely used in Francophone environments) known for asset-based inheritance and reusable assessment scenarios.|[https://www.monarc.lu](https://www.monarc.lu)|
 ### Legacy Enterprise GRC Suites
 
