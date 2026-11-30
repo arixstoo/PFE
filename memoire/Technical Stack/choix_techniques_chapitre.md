@@ -1,6 +1,6 @@
 # CHAPITRE — CHOIX TECHNOLOGIQUES ET ARCHITECTURE DE LA PLATEFORME
 
-<p align="center"><img src="nostra_logo.png" alt="Logo NOSTRA" width="360"></p>
+<p align="center"><img src="../nostra_logo.png" alt="Logo NOSTRA" width="360"></p>
 
 > Plateforme : **NOSTRA** (*Mesurez · Scorez · Maîtrisez*) — gestion des campagnes d'audit (spécialement PCI DSS v4.0.1 / GIE Monétique), avec analyse des preuves par IA locale.
 
