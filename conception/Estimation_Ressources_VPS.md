@@ -2,7 +2,7 @@
 
 > **Responsable : Rahim** · Demandée par MNA à la réunion du 05/11/2026 (décision D2), échéance 16/11/2026.
 > Statut : ✅ **version finale rédigée** (16/11/2026), appuyée par un **benchmark réel** de LLM locaux (§ 4).
-> Document de référence envoyé à MNA (anglais, charte MNA) : [memoire/MNA Nostra - Analysis and Estimation of Project’s Required Resources (charte MNA).docx](../memoire/MNA%20Nostra%20-%20Analysis%20and%20Estimation%20of%20Project’s%20Required%20Resources%20(charte%20MNA).docx) (version d'origine non mise en forme dans le même dossier).
+> Document de référence envoyé à MNA (anglais, charte MNA) : [memoire/Ressources/MNA Nostra - Analysis and Estimation of Project’s Required Resources (charte MNA).docx](../memoire/Ressources/MNA%20Nostra%20-%20Analysis%20and%20Estimation%20of%20Project’s%20Required%20Resources%20(charte%20MNA).docx) (version d'origine non mise en forme dans le même dossier).
 > Ce fichier en est la **synthèse en français** ; en cas d'écart, le document Word fait foi.
 > Dépend de : [Choix_Technologiques.md](Choix_Technologiques.md) (stack) · [Architecture_Technique.md](Architecture_Technique.md) (composants) · benchmark : [github.com/MedjberAbderrahim/llm-benchmark](https://github.com/MedjberAbderrahim/llm-benchmark).
 

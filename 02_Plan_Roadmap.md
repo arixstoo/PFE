@@ -94,7 +94,7 @@ gantt
 
 | # | Tâche | Qui | Claude |
 |---|---|---|---|
-| U.1 | **Estimation des ressources du VPS** (CPU/GPU/RAM/stockage/réseau) et envoi à MNA | **Rahim** | ✅ Version finale (16/11) avec benchmark LLM : [Estimation_Ressources_VPS.md](conception/Estimation_Ressources_VPS.md) + document Word aux couleurs de MNA dans `memoire/` ; 🙋 envoi |
+| U.1 | **Estimation des ressources du VPS** (CPU/GPU/RAM/stockage/réseau) et envoi à MNA | **Rahim** | ✅ Version finale (16/11) avec benchmark LLM : [Estimation_Ressources_VPS.md](conception/Estimation_Ressources_VPS.md) + document Word aux couleurs de MNA dans `memoire/Ressources/` ; 🙋 envoi |
 | U.2 | **Choix de la stack** (comparatif pondéré + décision + ADR) | **Rostom** | 🤖 Comparatif fait : [Choix_Technologiques.md](conception/Choix_Technologiques.md) ; 🙋 décision finale selon vos compétences |
 | U.3 | Envoyer le CR de la réunion du 05/11 | Rostom | 🤖 Fait : [CR_2026-11-05](organisation/Comptes_Rendus/CR_2026-11-05_Reunion_lancement.md) ; 🙋 envoi |
 | U.4 | Lundi 16/11 chez MNA : demander un créneau pour **assister à un audit** côté MNA | Rostom + Rahim | 🙋 |
