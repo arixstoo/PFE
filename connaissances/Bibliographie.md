@@ -59,6 +59,7 @@
 | **[A12]** | S. Park, J. D. Hastings, « Weak Enforcement and Low Compliance in PCI DSS: A Comparative Security Study », *IEEE ISDFS 2026*. arXiv:2512.13430 | 🟢 | Seules **32,4 %** des organisations étaient pleinement conformes PCI DSS en 2022 (selon les auteurs) → justifie le besoin d'outils de pilotage et de suivi |
 | **[A13]** | T. Angermeir, J. Fischbach, F. Moyón, D. Mendez, « Towards Automated Continuous Security Compliance », *ACM/IEEE ESEM 2024*. DOI 10.1145/3674805.3690748 | 🟢 | Définition de la conformité continue, défis, feuille de route → cadre théorique du Lot 2 (automatisation) |
 | **[A14]** | C.-P. Bezemer, A. Zaidman, « Multi-tenant SaaS applications: maintenance dream or nightmare? », *IWPSE-EVOL 2010*, ACM, pp. 88–92. DOI 10.1145/1862372.1862393 | 🟢 | Avantages / risques du multi-tenant : la multi-location doit être traitée **dans toutes les couches** → mode SaaS (réunion 05/11) |
+| **[A16]** | P. Stöckle, B. Grobauer, A. Pretschner, « Automated Implementation of Windows-related Security-Configuration Guides », *IEEE/ACM ASE 2020*, pp. 598–610. DOI 10.1145/3324884.3416540 | 🟢 | Même le guide DISA Windows Server 2016 n'a que **207 règles automatisables sur 274** ; l'extraction NLP ne marche que sur des guides très répétitifs → justifie notre bibliothèque **fermée** de commandes et la part de contrôles manuels |
 
 ## 3. Documentation technique officielle (choix technologiques)
 

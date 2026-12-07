@@ -20,7 +20,7 @@
 | P6 | AMOE | DBSec 2023 | ~10 | Analyse des politiques | 🟠 |
 | P7 | The Amplifier Effect | IEEE CSR 2026 | 0 | Moteur de mapping | 🔴 |
 | P8 | Automated Compliance Mapping in Cloud Security | Procedia Computer Science 2026 | 0 | Moteur de mapping | 🔴 |
-| P9 | Automated Implementation of Windows-related Guides | IEEE/ACM ASE 2020 | ~15 | Méthode 1 | 🟠 |
+| P9 | Automated Implementation of Windows-related Guides | IEEE/ACM ASE 2020 | ~15 | Méthode 1 | 🟡 |
 | P10 | Lost in the Middle | TACL 2024 | ~7 300 | Justifier le RAG | 🔴 |
 | P11 | HNSW | IEEE TPAMI 2020 | ~3 900 | Index pgvector | 🟡 |
 | P12 | RAGAs | EACL 2024 (démo) | ~2 100 | Évaluer le RAG | 🟠 |
@@ -105,12 +105,17 @@
 
 ## D. Collecte technique (Méthode 1)
 
-### P9. Automated Implementation of Windows-related Security-Configuration Guides 🟠
+### P9. Automated Implementation of Windows-related Security-Configuration Guides 🟡
 - **Publication :** P. Stöckle, B. Grobauer, A. Pretschner, *IEEE/ACM ASE 2020*, p. 598-610
 - **Lien :** https://doi.org/10.1145/3324884.3416540 · PDF libre : https://arxiv.org/abs/2209.08936
-- **Sujet :** traduire des guides de configuration Windows en réglages applicables : 83 % des règles sans effort manuel, 96 % avec un effort minime.
-- **Ce qu'on apprend :** passer d'une exigence rédigée à un paramètre technique vérifiable.
-- **Comment l'utiliser :** concevoir nos règles JSON (`field`, `op`, `value`) et relier SCAP à notre bibliothèque de commandes. L'article **applique** des réglages ; nos collecteurs restent en **lecture seule**.
+- **Sujet :** extraire par NLP (règles écrites à la main) le réglage et la valeur décrits dans les guides CIS et DISA STIG pour Windows, les vérifier contre le catalogue ADMX, puis les **appliquer** (GPO, PowerShell, secedit, auditpol). La vérification de conformité est laissée à SCAP/OVAL.
+- **Ce qu'on apprend :** sur le guide DISA Windows Server 2016, seules **207 règles sur 274** sont automatisables (environ 24 % ne le sont pas) ; **200 sur 207** sont automatisées après correction manuelle. Les auteurs reconnaissent que leur NLP ne marche que parce que CIS et DISA sont rédigés de façon très répétitive. Certaines vérifications OVAL officielles sont elles-mêmes fausses.
+- **⚠️ Chiffres :** les « 83 % sans effort manuel » du résumé n'ont pas de base claire (le texte donne aussi 63 %, 90 %, 96,6 % et 97 % selon la façon de compter). Citer seulement 207/274 et 200/207.
+- **Décision du binôme (07/12/2026) :** le cœur de l'article (NLP + application des réglages) **ne s'applique pas** : notre Méthode 1 utilise des commandes **prédéfinies** (décision du stage), en **lecture seule**, sur PCI DSS rédigé en langage normal. On le garde en 🟡 pour trois usages seulement :
+  1. **Justifier la bibliothèque fermée** de commandes : l'extraction automatique n'est fiable que sur des guides très répétitifs, ce que PCI DSS n'est pas.
+  2. **Ordre de grandeur** : même le guide le plus technique a ~24 % de règles non automatisables → appuie le tableau « Automatisable / IA / Manuel » et un drapeau explicite « non automatisable ».
+  3. **Tests** : une vérification peut être fausse → tester chaque commande et chaque règle sur une machine de lab conforme et une non conforme.
+- **À ne pas faire :** le présenter comme la base de notre Méthode 1. Pour les valeurs attendues des réglages (PCI DSS 2.2.1 renvoie aux standards de durcissement), citer directement les **benchmarks CIS**, pas P9.
 
 ---
 
@@ -222,7 +227,7 @@
 | P6 | | | | |
 | P7 | | | | |
 | P8 | | | | |
-| P9 | | | | |
+| P9 | Binôme | ✅ Oui (🟡) → [A16] | Ch. 3 (choix de la Méthode 1), Ch. 4 (tests) | Seulement pour justifier les commandes prédéfinies, l'ordre de grandeur non automatisable et les tests sur lab |
 | P10 | | | | |
 | P11 | | | | |
 | P12 | | | | |
