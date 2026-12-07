@@ -34,6 +34,7 @@
 | 10 | [conception/Architecture_Technique.md](conception/Architecture_Technique.md) | Composants, deux modes de déploiement (service / SaaS) | 1 h |
 | 10b | [conception/Choix_Technologiques.md](conception/Choix_Technologiques.md) | Comparatif pondéré des technologies + décision (Rostom) | 45 min |
 | 10c | [conception/Estimation_Ressources_VPS.md](conception/Estimation_Ressources_VPS.md) | Dimensionnement du serveur (CPU/GPU/RAM/stockage) + benchmark LLM (Rahim) — version Word aux couleurs de MNA dans [memoire/Ressources/](memoire/Ressources/) | 20 min |
+| 10d | [conception/Pipeline_IA_Methode2.md](conception/Pipeline_IA_Methode2.md) | Agents IA (escalade symétrique), statuts proposés, réexamen par l'auditeur — retenu de l'article IntelliAudit | 15 min |
 | 11 | [conception/Modele_de_Donnees.md](conception/Modele_de_Donnees.md) | Entités, relations, versioning, multi-tenant | 1 h |
 | 12 | [conception/Securite_Plateforme.md](conception/Securite_Plateforme.md) | Sécurité by design de la plateforme elle-même + threat model | 1 h |
 | 13 | [conception/Backlog_User_Stories.md](conception/Backlog_User_Stories.md) | Backlog priorisé (MoSCoW) prêt pour les sprints | 45 min |
@@ -62,6 +63,7 @@ PFE/
 │   ├── Choix_Technologiques.md
 │   ├── Estimation_Ressources_VPS.md
 │   ├── Modele_de_Donnees.md
+│   ├── Pipeline_IA_Methode2.md       ← agents IA, statuts, retour auditeur
 │   ├── Securite_Plateforme.md
 │   └── Backlog_User_Stories.md
 ├── memoire/

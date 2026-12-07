@@ -38,6 +38,7 @@
 | **[A3]** | « RAGulating Compliance: A Multi-Agent Knowledge Graph for Regulatory QA », arXiv:2508.09893, 2025. | 🟡 | Graphe de connaissances + RAG pour la réglementation (piste d'amélioration, hors MVP) |
 | **[A4]** | « PrivComp-KG: Leveraging Knowledge Graph and Large Language Models for Privacy Policy Compliance Verification », arXiv:2404.19744, 2024. | 🟡 | Vérification d'une politique (document) contre une réglementation : analogue à l'analyse de politiques PCI 12.x |
 | **[A5]** | *Evaluating Retrieval-Augmented Generation for Automated Regulatory Gap Analysis in the Information Security domain*, mémoire de master, Chalmers University of Technology. https://odr.chalmers.se/items/66fa07cb-6a17-4d1e-9b22-1b88af22cd6d | 🟡 | Analyse d'écarts ISO 27001 / NIS2 par RAG : **protocole d'évaluation** réutilisable pour notre jeu de test IA |
+| **[A15]** | A. Wilson, S. Moradi Sabet, D. Shakimov, P. Shahrivar, M. R. Bagheri, D. Konenkamp, M. A. Tayebi, « IntelliAudit: Using Large Language Models to Evaluate Audit Controls », arXiv:2608.07688, août 2026. https://arxiv.org/abs/2608.07688 | 🟡 | Évaluation de preuves ISO 27001 par agents LLM (Auditor, Defender, Judge) ; corrections du Juge et des auditeurs **toujours plus sévères** → base de notre escalade symétrique, des statuts et du réexamen par l'auditeur ([Pipeline_IA_Methode2.md](../conception/Pipeline_IA_Methode2.md)) |
 
 ### 2.2 Fiabilité et sécurité des LLM
 | Clé | Référence | Niv. | Ce qu'on en retient |

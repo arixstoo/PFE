@@ -2,7 +2,7 @@
 
 > **But :** proposer 20 articles à lire avant de décider lesquels garder dans le mémoire. Aucun ne figure déjà dans [Bibliographie.md](Bibliographie.md) ([A1] à [A14]).
 >
-> **Vérification (30/11/2026) :** titre, auteurs et publication contrôlés (Crossref, arXiv, OpenAlex ou site de l'éditeur). Les descriptions s'appuient sur les **résumés** (et sur des extraits du texte pour P3 et P5), pas sur une lecture intégrale. **Lire l'article avant d'en citer un chiffre.** Les rubriques « Comment l'utiliser » sont nos propositions, pas des conclusions des auteurs.
+> **Vérification (30/11/2026) :** titre, auteurs et publication contrôlés (Crossref, arXiv, OpenAlex ou site de l'éditeur). Les descriptions s'appuient sur les **résumés** (et sur des extraits du texte pour P3 ; **P5 a été lu en entier le 07/12/2026**), pas sur une lecture intégrale. **Lire l'article avant d'en citer un chiffre.** Les rubriques « Comment l'utiliser » sont nos propositions, pas des conclusions des auteurs.
 >
 > **Citations :** nombre OpenAlex au 30/11/2026, arrondi. C'est un indice de poids, pas de qualité : un article de 2026 n'a pas encore eu le temps d'être cité.
 >
@@ -75,6 +75,7 @@
 - **Sujet :** évaluation de preuves d'audit par LLM et recherche documentaire, sur 14 contrôles ISO 27001 et 4 organisations simulées, avec des auditeurs. **Le travail le plus proche du nôtre dans cette liste.**
 - **Ce qu'on apprend :** trois rôles (Auditor, Defender, Judge) ; des statuts comme `PARTIAL`, `NON_COMPLIANT` et `INSUFFICIENT_EVIDENCE`, très proches des nôtres ; les auditeurs ont dû corriger des recommandations trop permissives.
 - **Comment l'utiliser :** comparer notre pipeline ; s'inspirer du protocole d'évaluation et de la construction des preuves synthétiques. Marquer notre différence : PCI DSS et GIE, IA locale, mapping.
+- **Retenu par le binôme (07/12/2026) :** l'escalade entre agents, rendue **symétrique** (un Contradicteur conteste aussi les verdicts CONFORME), les 4 statuts avec INSUFFISANT réservé au Juge, et le réexamen à la demande de l'auditeur → [Pipeline_IA_Methode2.md](../conception/Pipeline_IA_Methode2.md). Bibliographie : [A15]. Attention, l'article utilise un LLM dans le cloud (Claude Sonnet 4.6) et ne publie aucune exactitude : seulement des notes d'auditeurs sur 5.
 
 ### P6. AMOE: A Tool to Automatically Extract and Assess Organizational Evidence for Continuous Cloud Audit 🟠
 - **Publication :** F. Deimling, M. Fazzolari, *DBSec 2023*, LNCS, p. 369-385
@@ -218,7 +219,7 @@
 | P2 | | | | |
 | P3 | | | | |
 | P4 | | | | |
-| P5 | | | | |
+| P5 | Binôme | ✅ Oui → [A15] | Ch. 1 (IA pour l'audit), Ch. 3 (conception du module IA) | Retenu : agents + escalade symétrique, statuts, réexamen par l'auditeur |
 | P6 | | | | |
 | P7 | | | | |
 | P8 | | | | |
