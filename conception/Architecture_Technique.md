@@ -121,12 +121,19 @@ sequenceDiagram
     API->>S: Stockage chiffré + SHA-256
     API->>W: Tâche "analyser"
     W->>W: Extraction + découpage + embeddings
-    W->>L: Prompt (critères + extraits)
+    W->>L: Auditeur (critères + extraits)
     L-->>W: JSON
+    W->>L: Défenseur ou Contradicteur
+    L-->>W: JSON
+    opt Désaccord
+        W->>L: Juge (deux argumentations)
+        L-->>W: JSON
+    end
     W->>W: Validation schéma + vérif. citations + confiance
     W->>API: Proposition (À vérifier)
     API-->>U: Notification
 ```
+Rôles, statuts et réexamen à la demande de l'auditeur : [Pipeline_IA_Methode2.md](Pipeline_IA_Methode2.md).
 
 ## 6. Déploiement
 

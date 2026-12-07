@@ -120,7 +120,7 @@ flowchart LR
     C --> D[Découpage en passages<br/>avec n° page / section]
     D --> E[Embeddings locaux<br/>+ pgvector]
     E --> F[Recherche des passages<br/>pertinents pour le contrôle]
-    F --> G[LLM local<br/>prompt + critères du contrôle]
+    F --> G[LLM local : agents<br/>Auditeur → Défenseur / Contradicteur → Juge]
     G --> H[JSON structuré<br/>validé par schéma]
     H --> I[Vérification des citations<br/>présentes dans le texte ?]
     I --> J[Score de confiance]
@@ -152,6 +152,8 @@ Réponds STRICTEMENT au format JSON :
 Si les extraits ne permettent pas de conclure, réponds "INSUFFISANT".
 ```
 `INSUFFISANT` → statut plateforme « À vérifier » ou « En attente de preuve » + demande de preuve complémentaire pré-remplie.
+
+> **Mise à jour 07/12/2026 (lecture de P5 IntelliAudit [A15]) :** ce prompt est celui du premier rôle, l'**Auditeur**, qui ne peut répondre que CONFORME, PARTIEL ou NON_CONFORME. Un second agent conteste ensuite le verdict (**Défenseur** s'il est défavorable, **Contradicteur** s'il est CONFORME), et un **Juge** tranche en cas de désaccord ; lui seul peut répondre `INSUFFISANT`. L'auditeur peut aussi demander un **réexamen avec commentaire**. Détail et schémas : [Pipeline_IA_Methode2.md](../conception/Pipeline_IA_Methode2.md).
 
 ### 2.4 Score de confiance (distinct du statut — exigence CDC)
 Exemple de calcul combiné (à justifier dans le mémoire) :

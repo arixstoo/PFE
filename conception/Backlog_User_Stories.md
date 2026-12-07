@@ -65,6 +65,7 @@
 | US-508 | En tant qu'auditeur, je veux valider en lot les résultats automatiques conformes | S | 3 | — |
 | US-509 | En tant qu'auditeur, je veux obtenir une proposition IA sur une preuve : **statut (non conforme / partiel / conforme) + explication + justification**, avec citations et confiance | M | 13 | Lot 3 ; **pas de chatbot** (D10) ; passages surlignés ; confiance distincte du statut |
 | US-510 | En tant qu'auditeur, je veux accepter / modifier / rejeter / demander une preuve complémentaire sur une proposition IA | M | 5 | Décision journalisée |
+| US-511 | En tant qu'auditeur, je veux demander un **réexamen avec commentaire** d'une proposition IA et voir l'ancienne et la nouvelle côte à côte | S | 3 | Le commentaire va au Juge (IA) ; l'auditeur garde la décision finale ; avant / commentaire / après journalisés ([Pipeline_IA_Methode2.md](Pipeline_IA_Methode2.md), [A15]) |
 | US-511 | En tant qu'auditeur, je veux documenter un contrôle compensatoire | C | 3 | — |
 | US-512 | En tant qu'auditeur, je veux évaluer un contrôle sur plusieurs actifs (échantillon) | C | 8 | Agrégation des résultats par actif |
 
