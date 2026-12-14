@@ -218,18 +218,18 @@
 | P2 | | | | |
 | P3 | | | | |
 | P4 | | | | |
-| P5 | | | | |
+| P5 | Binôme | À décider après la présentation | — | Fiche : [P05_IntelliAudit.md](../memoire/Etude_De_l_Exsitant/Papers/P05_IntelliAudit.md) |
 | P6 | | | | |
 | P7 | | | | |
 | P8 | | | | |
-| P9 | | | | |
+| P9 | Binôme | À décider après la présentation | — | Fiche : [P09_Windows_Configuration_Guides.md](../memoire/Etude_De_l_Exsitant/Papers/P09_Windows_Configuration_Guides.md) |
 | P10 | | | | |
 | P11 | | | | |
 | P12 | | | | |
 | P13 | | | | |
 | P14 | | | | |
 | P15 | | | | |
-| P16 | | | | |
+| P16 | Binôme | À décider après la présentation | — | Fiche : [P16_Prompt_Injection.md](../memoire/Etude_De_l_Exsitant/Papers/P16_Prompt_Injection.md) |
 | P17 | | | | |
 | P18 | | | | |
 | P19 | | | | |
