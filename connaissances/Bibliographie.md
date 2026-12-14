@@ -38,7 +38,6 @@
 | **[A3]** | « RAGulating Compliance: A Multi-Agent Knowledge Graph for Regulatory QA », arXiv:2508.09893, 2025. | 🟡 | Graphe de connaissances + RAG pour la réglementation (piste d'amélioration, hors MVP) |
 | **[A4]** | « PrivComp-KG: Leveraging Knowledge Graph and Large Language Models for Privacy Policy Compliance Verification », arXiv:2404.19744, 2024. | 🟡 | Vérification d'une politique (document) contre une réglementation : analogue à l'analyse de politiques PCI 12.x |
 | **[A5]** | *Evaluating Retrieval-Augmented Generation for Automated Regulatory Gap Analysis in the Information Security domain*, mémoire de master, Chalmers University of Technology. https://odr.chalmers.se/items/66fa07cb-6a17-4d1e-9b22-1b88af22cd6d | 🟡 | Analyse d'écarts ISO 27001 / NIS2 par RAG : **protocole d'évaluation** réutilisable pour notre jeu de test IA |
-| **[A15]** | A. Wilson, S. Moradi Sabet, D. Shakimov, P. Shahrivar, M. R. Bagheri, D. Konenkamp, M. A. Tayebi, « IntelliAudit: Using Large Language Models to Evaluate Audit Controls », arXiv:2608.07688, août 2026. https://arxiv.org/abs/2608.07688 | 🟡 | Évaluation de preuves ISO 27001 par agents LLM (Auditor, Defender, Judge) ; corrections du Juge et des auditeurs **toujours plus sévères** → base de notre escalade symétrique, des statuts et du réexamen par l'auditeur ([Pipeline_IA_Methode2.md](../conception/Pipeline_IA_Methode2.md)) |
 
 ### 2.2 Fiabilité et sécurité des LLM
 | Clé | Référence | Niv. | Ce qu'on en retient |
@@ -60,7 +59,6 @@
 | **[A12]** | S. Park, J. D. Hastings, « Weak Enforcement and Low Compliance in PCI DSS: A Comparative Security Study », *IEEE ISDFS 2026*. arXiv:2512.13430 | 🟢 | Seules **32,4 %** des organisations étaient pleinement conformes PCI DSS en 2022 (selon les auteurs) → justifie le besoin d'outils de pilotage et de suivi |
 | **[A13]** | T. Angermeir, J. Fischbach, F. Moyón, D. Mendez, « Towards Automated Continuous Security Compliance », *ACM/IEEE ESEM 2024*. DOI 10.1145/3674805.3690748 | 🟢 | Définition de la conformité continue, défis, feuille de route → cadre théorique du Lot 2 (automatisation) |
 | **[A14]** | C.-P. Bezemer, A. Zaidman, « Multi-tenant SaaS applications: maintenance dream or nightmare? », *IWPSE-EVOL 2010*, ACM, pp. 88–92. DOI 10.1145/1862372.1862393 | 🟢 | Avantages / risques du multi-tenant : la multi-location doit être traitée **dans toutes les couches** → mode SaaS (réunion 05/11) |
-| **[A16]** | P. Stöckle, B. Grobauer, A. Pretschner, « Automated Implementation of Windows-related Security-Configuration Guides », *IEEE/ACM ASE 2020*, pp. 598–610. DOI 10.1145/3324884.3416540 | 🟢 | Même le guide DISA Windows Server 2016 n'a que **207 règles automatisables sur 274** ; l'extraction NLP ne marche que sur des guides très répétitifs → justifie notre bibliothèque **fermée** de commandes et la part de contrôles manuels |
 
 ## 3. Documentation technique officielle (choix technologiques)
 

@@ -128,10 +128,7 @@ classDiagram
       proposed_status, justification
       citations (JSON), missing_elements
       confidence, duration_ms
-      agents (JSON : rôles appelés + statut de chacun)
-      judge_invoked
-      parent_analysis_id, auditor_feedback
-      auditor_decision "accepted|modified|rejected|more_evidence|reevaluate"
+      auditor_decision "accepted|modified|rejected|more_evidence"
     }
     Evidence "1" --> "*" AIAnalysis
 

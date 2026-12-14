@@ -79,12 +79,6 @@ Résultat stocké : pour chaque check → `observé`, `attendu`, `ok/ko` ; statu
 
 Opérateurs : `==, !=, >, >=, <, <=, in, not_in, contains, regex, exists, between, age_days<=` (pour les dates), `count<=` (pour les listes, ex. comptes inactifs).
 
-> **Pourquoi des commandes prédéfinies et pas une extraction automatique ? (lecture de P9 [A16], 07/12/2026)**
-> - L'extraction automatique des réglages à partir d'un guide ne fonctionne que sur des textes très répétitifs (CIS, DISA STIG). PCI DSS est rédigé en langage normal et laisse souvent les valeurs à l'organisation → bibliothèque **fermée**, écrite et relue par des humains.
-> - Même le guide DISA Windows Server 2016 a ~24 % de règles non automatisables (67/274) : chaque contrôle porte donc un drapeau explicite **« non automatisable »** (→ Méthode 2 ou 3) au lieu d'être oublié.
-> - Une vérification peut être fausse : chaque commande et chaque règle est **testée sur une machine de lab conforme et une non conforme** avant d'entrer dans la bibliothèque.
-> - Quand PCI DSS ne fixe pas de valeur (2.2.1 renvoie aux standards de durcissement), la valeur attendue reprend un **benchmark CIS**, cité comme source de la règle.
-
 ### 1.4 Bibliothèque de commandes du MVP
 
 > Priorité (D9) : `ad.password_policy`, `ad.accounts`, `ad.privileged_groups`, `linux.host`. `windows.host` si le temps le permet ; les « bonus » restent des perspectives. Chaque commande est **fixe, versionnée, en lecture seule** et documentée (ce qu'elle lit, pourquoi, quel contrôle).
@@ -126,7 +120,7 @@ flowchart LR
     C --> D[Découpage en passages<br/>avec n° page / section]
     D --> E[Embeddings locaux<br/>+ pgvector]
     E --> F[Recherche des passages<br/>pertinents pour le contrôle]
-    F --> G[LLM local : agents<br/>Auditeur → Défenseur / Contradicteur → Juge]
+    F --> G[LLM local<br/>prompt + critères du contrôle]
     G --> H[JSON structuré<br/>validé par schéma]
     H --> I[Vérification des citations<br/>présentes dans le texte ?]
     I --> J[Score de confiance]
@@ -158,8 +152,6 @@ Réponds STRICTEMENT au format JSON :
 Si les extraits ne permettent pas de conclure, réponds "INSUFFISANT".
 ```
 `INSUFFISANT` → statut plateforme « À vérifier » ou « En attente de preuve » + demande de preuve complémentaire pré-remplie.
-
-> **Mise à jour 07/12/2026 (lecture de P5 IntelliAudit [A15]) :** ce prompt est celui du premier rôle, l'**Auditeur**, qui ne peut répondre que CONFORME, PARTIEL ou NON_CONFORME. Un second agent conteste ensuite le verdict (**Défenseur** s'il est défavorable, **Contradicteur** s'il est CONFORME), et un **Juge** tranche en cas de désaccord ; lui seul peut répondre `INSUFFISANT`. L'auditeur peut aussi demander un **réexamen avec commentaire**. Détail et schémas : [Pipeline_IA_Methode2.md](../conception/Pipeline_IA_Methode2.md).
 
 ### 2.4 Score de confiance (distinct du statut — exigence CDC)
 Exemple de calcul combiné (à justifier dans le mémoire) :

@@ -2,7 +2,7 @@
 
 > **But :** proposer 20 articles à lire avant de décider lesquels garder dans le mémoire. Aucun ne figure déjà dans [Bibliographie.md](Bibliographie.md) ([A1] à [A14]).
 >
-> **Vérification (30/11/2026) :** titre, auteurs et publication contrôlés (Crossref, arXiv, OpenAlex ou site de l'éditeur). Les descriptions s'appuient sur les **résumés** (et sur des extraits du texte pour P3 ; **P5 a été lu en entier le 07/12/2026**), pas sur une lecture intégrale. **Lire l'article avant d'en citer un chiffre.** Les rubriques « Comment l'utiliser » sont nos propositions, pas des conclusions des auteurs.
+> **Vérification (30/11/2026) :** titre, auteurs et publication contrôlés (Crossref, arXiv, OpenAlex ou site de l'éditeur). Les descriptions s'appuient sur les **résumés** (et sur des extraits du texte pour P3 et P5), pas sur une lecture intégrale. **Lire l'article avant d'en citer un chiffre.** Les rubriques « Comment l'utiliser » sont nos propositions, pas des conclusions des auteurs.
 >
 > **Citations :** nombre OpenAlex au 30/11/2026, arrondi. C'est un indice de poids, pas de qualité : un article de 2026 n'a pas encore eu le temps d'être cité.
 >
@@ -20,7 +20,7 @@
 | P6 | AMOE | DBSec 2023 | ~10 | Analyse des politiques | 🟠 |
 | P7 | The Amplifier Effect | IEEE CSR 2026 | 0 | Moteur de mapping | 🔴 |
 | P8 | Automated Compliance Mapping in Cloud Security | Procedia Computer Science 2026 | 0 | Moteur de mapping | 🔴 |
-| P9 | Automated Implementation of Windows-related Guides | IEEE/ACM ASE 2020 | ~15 | Méthode 1 | 🟡 |
+| P9 | Automated Implementation of Windows-related Guides | IEEE/ACM ASE 2020 | ~15 | Méthode 1 | 🟠 |
 | P10 | Lost in the Middle | TACL 2024 | ~7 300 | Justifier le RAG | 🔴 |
 | P11 | HNSW | IEEE TPAMI 2020 | ~3 900 | Index pgvector | 🟡 |
 | P12 | RAGAs | EACL 2024 (démo) | ~2 100 | Évaluer le RAG | 🟠 |
@@ -75,7 +75,6 @@
 - **Sujet :** évaluation de preuves d'audit par LLM et recherche documentaire, sur 14 contrôles ISO 27001 et 4 organisations simulées, avec des auditeurs. **Le travail le plus proche du nôtre dans cette liste.**
 - **Ce qu'on apprend :** trois rôles (Auditor, Defender, Judge) ; des statuts comme `PARTIAL`, `NON_COMPLIANT` et `INSUFFICIENT_EVIDENCE`, très proches des nôtres ; les auditeurs ont dû corriger des recommandations trop permissives.
 - **Comment l'utiliser :** comparer notre pipeline ; s'inspirer du protocole d'évaluation et de la construction des preuves synthétiques. Marquer notre différence : PCI DSS et GIE, IA locale, mapping.
-- **Retenu par le binôme (07/12/2026) :** l'escalade entre agents, rendue **symétrique** (un Contradicteur conteste aussi les verdicts CONFORME), les 4 statuts avec INSUFFISANT réservé au Juge, et le réexamen à la demande de l'auditeur → [Pipeline_IA_Methode2.md](../conception/Pipeline_IA_Methode2.md). Bibliographie : [A15]. Attention, l'article utilise un LLM dans le cloud (Claude Sonnet 4.6) et ne publie aucune exactitude : seulement des notes d'auditeurs sur 5.
 
 ### P6. AMOE: A Tool to Automatically Extract and Assess Organizational Evidence for Continuous Cloud Audit 🟠
 - **Publication :** F. Deimling, M. Fazzolari, *DBSec 2023*, LNCS, p. 369-385
@@ -106,17 +105,12 @@
 
 ## D. Collecte technique (Méthode 1)
 
-### P9. Automated Implementation of Windows-related Security-Configuration Guides 🟡
+### P9. Automated Implementation of Windows-related Security-Configuration Guides 🟠
 - **Publication :** P. Stöckle, B. Grobauer, A. Pretschner, *IEEE/ACM ASE 2020*, p. 598-610
 - **Lien :** https://doi.org/10.1145/3324884.3416540 · PDF libre : https://arxiv.org/abs/2209.08936
-- **Sujet :** extraire par NLP (règles écrites à la main) le réglage et la valeur décrits dans les guides CIS et DISA STIG pour Windows, les vérifier contre le catalogue ADMX, puis les **appliquer** (GPO, PowerShell, secedit, auditpol). La vérification de conformité est laissée à SCAP/OVAL.
-- **Ce qu'on apprend :** sur le guide DISA Windows Server 2016, seules **207 règles sur 274** sont automatisables (environ 24 % ne le sont pas) ; **200 sur 207** sont automatisées après correction manuelle. Les auteurs reconnaissent que leur NLP ne marche que parce que CIS et DISA sont rédigés de façon très répétitive. Certaines vérifications OVAL officielles sont elles-mêmes fausses.
-- **⚠️ Chiffres :** les « 83 % sans effort manuel » du résumé n'ont pas de base claire (le texte donne aussi 63 %, 90 %, 96,6 % et 97 % selon la façon de compter). Citer seulement 207/274 et 200/207.
-- **Décision du binôme (07/12/2026) :** le cœur de l'article (NLP + application des réglages) **ne s'applique pas** : notre Méthode 1 utilise des commandes **prédéfinies** (décision du stage), en **lecture seule**, sur PCI DSS rédigé en langage normal. On le garde en 🟡 pour trois usages seulement :
-  1. **Justifier la bibliothèque fermée** de commandes : l'extraction automatique n'est fiable que sur des guides très répétitifs, ce que PCI DSS n'est pas.
-  2. **Ordre de grandeur** : même le guide le plus technique a ~24 % de règles non automatisables → appuie le tableau « Automatisable / IA / Manuel » et un drapeau explicite « non automatisable ».
-  3. **Tests** : une vérification peut être fausse → tester chaque commande et chaque règle sur une machine de lab conforme et une non conforme.
-- **À ne pas faire :** le présenter comme la base de notre Méthode 1. Pour les valeurs attendues des réglages (PCI DSS 2.2.1 renvoie aux standards de durcissement), citer directement les **benchmarks CIS**, pas P9.
+- **Sujet :** traduire des guides de configuration Windows en réglages applicables : 83 % des règles sans effort manuel, 96 % avec un effort minime.
+- **Ce qu'on apprend :** passer d'une exigence rédigée à un paramètre technique vérifiable.
+- **Comment l'utiliser :** concevoir nos règles JSON (`field`, `op`, `value`) et relier SCAP à notre bibliothèque de commandes. L'article **applique** des réglages ; nos collecteurs restent en **lecture seule**.
 
 ---
 
@@ -223,19 +217,19 @@
 | P1 | | | | |
 | P2 | | | | |
 | P3 | | | | |
-| P4 | | | | |
-| P5 | Binôme | ✅ Oui → [A15] | Ch. 1 (IA pour l'audit), Ch. 3 (conception du module IA) | Retenu : agents + escalade symétrique, statuts, réexamen par l'auditeur |
+| P4 | Rahim | À décider après la présentation | — | Fiche : [P04_Legal_Compliance_LLM.md](../memoire/Etude_De_l_Exsitant/Papers/P04_Legal_Compliance_LLM.md) |
+| P5 | Binôme + Rahim | À décider après la présentation | — | Fiche : [P05_IntelliAudit.md](../memoire/Etude_De_l_Exsitant/Papers/P05_IntelliAudit.md) |
 | P6 | | | | |
 | P7 | | | | |
 | P8 | | | | |
-| P9 | Binôme | ✅ Oui (🟡) → [A16] | Ch. 3 (choix de la Méthode 1), Ch. 4 (tests) | Seulement pour justifier les commandes prédéfinies, l'ordre de grandeur non automatisable et les tests sur lab |
+| P9 | Binôme | À décider après la présentation | — | Fiche : [P09_Windows_Configuration_Guides.md](../memoire/Etude_De_l_Exsitant/Papers/P09_Windows_Configuration_Guides.md) |
 | P10 | | | | |
 | P11 | | | | |
 | P12 | | | | |
-| P13 | | | | |
+| P13 | Rahim | À décider après la présentation | — | Fiche : [P13_ALCE_Citations.md](../memoire/Etude_De_l_Exsitant/Papers/P13_ALCE_Citations.md) |
 | P14 | | | | |
 | P15 | | | | |
-| P16 | | | | |
+| P16 | Binôme | À décider après la présentation | — | Fiche : [P16_Prompt_Injection.md](../memoire/Etude_De_l_Exsitant/Papers/P16_Prompt_Injection.md) |
 | P17 | | | | |
 | P18 | | | | |
 | P19 | | | | |
