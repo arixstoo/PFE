@@ -19,21 +19,41 @@ Only the ideas we keep for Audit Nostra. Each paper's full file (summary, diagra
 
 ## P5: IntelliAudit: Using LLMs to Evaluate Audit Controls
 - **Paper:** Wilson et al. · arXiv 2026 · https://arxiv.org/abs/2608.07688 · [full file](P05_IntelliAudit.md)
-- **Symmetric escalation (option A).**
-  - A Defender looks for compensating evidence when the first verdict is adverse.
-  - A Challenger looks for missing evidence when the first verdict is COMPLIANT.
-  - A Judge decides only when the two disagree.
-  - Reason: every correction observed in the paper made the result stricter, and for PCI DSS a false COMPLIANT is the worst error.
-- **Status rules (option B).**
-  - Only the Judge can return INSUFFISANT.
-  - The status must follow from the criteria.
-  - Missing evidence is always listed and never counted as compliant.
-- **Auditor re-evaluation (option C).**
-  - The auditor's comment is sent to the Judge, and the old and new proposals are shown side by side.
-  - The auditor keeps the final say, and every step is logged.
-- **Evidence normalisation and embeddings.**
-  - Every uploaded document (PDF, DOCX, XLSX, TXT) is extracted, normalised and chunked, keeping its origin (file, page or sheet and row, section).
-  - The chunks are then embedded into a vector store so they can be retrieved by meaning.
+- **Idea:** AI agents decide whether the evidence for a control is sufficient. The output is a status, the cited evidence and an explanation, and a human reviews it.
+
+**Paper's workflow.** Only adverse verdicts get a second opinion, so the system can only become more lenient. Yet 13 of the 15 human corrections were stricter.
+
+```mermaid
+flowchart LR
+    A["Auditor"] -->|COMPLIANT| D1["Done"]
+    A -->|"PARTIAL / NON_COMPLIANT"| DF["Defender"]
+    DF -->|"agrees"| D2["Done"]
+    DF -->|"disagrees"| J["Judge<br/>or INSUFFICIENT"]
+    D1 & D2 & J --> H["Human feedback"] -->|"re-adjudication"| J
+```
+
+**Nostra's workflow with what we take (①–④):**
+
+```mermaid
+flowchart LR
+    UP["Evidence<br/>PDF / DOCX / XLSX"] --> N["① Normalise + chunk<br/>keep file · page · row"]
+    N --> E["① Embeddings<br/>BGE-M3 → pgvector"]
+    E --> R["Top 3–5<br/>passages"]
+    R --> A["Auditor"]
+    A -->|"PARTIEL / NON_CONFORME"| DF["② Defender"]
+    A -->|CONFORME| CH["② Challenger"]
+    DF & CH -->|agree| S["③ Status rules"]
+    DF & CH -->|disagree| J["② Judge<br/>or INSUFFISANT"]
+    J --> S
+    S --> V{"Auditor<br/>validates"}
+    V -->|"④ re-evaluate<br/>+ comment"| J
+    V -->|decision| L["Logged"]
+```
+
+- **① Normalisation + embeddings:** each document is cut into sections and each spreadsheet into rows, keeping the origin of every chunk so that a citation points to an exact page or row.
+- **② Symmetric escalation:** every verdict is challenged, CONFORME included, because for PCI DSS a false CONFORME is the worst error. This costs 2 LLM calls per control, or 3 when the agents disagree.
+- **③ Status rules:** only the Judge can return INSUFFISANT, the status must follow from the criteria, and missing evidence is always listed.
+- **④ Re-evaluation:** the auditor's comment goes to the Judge, the old and new proposals are shown side by side, and the auditor decides.
 
 ## P9: Automated Implementation of Windows Security-Configuration Guides
 - **Paper:** Stöckle et al. · ASE 2020 · https://arxiv.org/abs/2209.08936 · [full file](P09_Windows_Configuration_Guides.md)
