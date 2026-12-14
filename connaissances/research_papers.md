@@ -217,8 +217,8 @@
 | P1 | | | | |
 | P2 | | | | |
 | P3 | | | | |
-| P4 | | | | |
-| P5 | Binôme | À décider après la présentation | — | Fiche : [P05_IntelliAudit.md](../memoire/Etude_De_l_Exsitant/Papers/P05_IntelliAudit.md) |
+| P4 | Rahim | À décider après la présentation | — | Fiche : [P04_Legal_Compliance_LLM.md](../memoire/Etude_De_l_Exsitant/Papers/P04_Legal_Compliance_LLM.md) |
+| P5 | Binôme + Rahim | À décider après la présentation | — | Fiche : [P05_IntelliAudit.md](../memoire/Etude_De_l_Exsitant/Papers/P05_IntelliAudit.md) |
 | P6 | | | | |
 | P7 | | | | |
 | P8 | | | | |
@@ -226,7 +226,7 @@
 | P10 | | | | |
 | P11 | | | | |
 | P12 | | | | |
-| P13 | | | | |
+| P13 | Rahim | À décider après la présentation | — | Fiche : [P13_ALCE_Citations.md](../memoire/Etude_De_l_Exsitant/Papers/P13_ALCE_Citations.md) |
 | P14 | | | | |
 | P15 | | | | |
 | P16 | Binôme | À décider après la présentation | — | Fiche : [P16_Prompt_Injection.md](../memoire/Etude_De_l_Exsitant/Papers/P16_Prompt_Injection.md) |

@@ -6,7 +6,7 @@
 | **Published** | arXiv:2608.07688, August 2026 — **preprint, not peer-reviewed** |
 | **Link** | https://arxiv.org/abs/2608.07688 |
 | **Code / data** | "Supplementary archive" mentioned, no public link |
-| **Read by** | Binôme, full text (HTML v1) |
+| **Read by** | Binôme + Rahim (draft with the paper's figures), full text (HTML v1) |
 | **Relevance** | 🔴 The closest academic work to our Method 2 (AI evidence analysis) |
 
 ---
@@ -19,31 +19,51 @@ IntelliAudit uses an LLM to decide whether a set of audit evidence (policies, re
 
 ## 2. How it works (redrawn from the paper)
 
-### 2.1 Architecture (paper's Figure 2, redrawn from its description)
-
-```mermaid
-flowchart LR
-    CTRL["Control record<br/>objective, evidence requirements,<br/>testing procedure, criteria"] --> AG["Agent<br/>(Claude Sonnet 4.6)"]
-    AG --> SA["SearchAgent<br/>plan → retrieve → deduplicate → evaluate<br/>(LangGraph)"]
-    SA --> B1["Semantic search<br/>ChromaDB + OpenAI embeddings"]
-    SA --> B2["Lexical search<br/>document chunks"]
-    SA --> B3["Lexical search<br/>Excel rows"]
-    B1 & B2 & B3 --> POOL["Up to 15 results each, threshold 0.35<br/>pooled + deduplicated"]
-    POOL --> AG
-    AG --> OUT["Status + cited evidence<br/>+ rationale + missing evidence<br/>+ remediation"]
-```
-
-### 2.2 Review logic (paper's Algorithm 1, redrawn)
+### 2.1 Evidence indexing and adaptive search (paper's Figure 2)
 
 ```mermaid
 flowchart TB
-    S["Control + evidence"] --> A["Auditor<br/>C / P / NC<br/>up to 4 search iterations"]
-    A -->|"COMPLIANT"| F["Final status"]
-    A -->|"PARTIAL or NON_COMPLIANT"| D["Defender<br/>looks for compensating evidence<br/>up to 3 iterations"]
-    D --> Q{"Same status?"}
-    Q -->|yes| M["Merge evidence + rationales"] --> F
-    Q -->|no| J["Judge<br/>decides, or INSUFFICIENT_EVIDENCE"] --> F
-    H["Human auditor feedback"] -.-> J
+    subgraph OFF["Offline indexing"]
+        EV["Organisational evidence<br/>DOC / PDF / TXT / XLSX"] --> EX["Extract, normalise & chunk<br/>with source lineage"]
+        EX --> X1["Excel MCP<br/>row-level search"]
+        EX --> X2["Document MCP<br/>chunk-level search"]
+        EX --> X3["Semantic vector store<br/>ChromaDB"]
+    end
+    subgraph ON["Online adaptive search"]
+        ROLE["Auditor / Defender / Judge"] --> CR["Control r_j + agent role"]
+        CR --> S1["1. Plan evidence query"]
+        S1 --> S2["2. Retrieve from three indexes<br/>(≤ 15 each, threshold 0.35)"]
+        S2 --> S3["3. Hybrid merge + deduplication"]
+        S3 --> S4["4. Evaluate coverage"]
+        S4 -.->|"follow-up query"| S1
+        S4 -->|stop| BUN["Evidence bundle<br/>content, score, provenance"]
+    end
+    X1 & X2 & X3 -.-> S2
+```
+
+Each agent runs this loop (up to 4 rounds for the Auditor, 3 for the others). The LLM is Claude Sonnet 4.6; embeddings are OpenAI `text-embedding-3-small`.
+
+### 2.2 Assessment workflow (paper's Figure 1)
+
+```mermaid
+flowchart LR
+    subgraph AU["Auditor — primary assessment"]
+        A1["Plan → Search → Dedup → Evaluate"] --> A2["Status y_A<br/>+ explanation + evidence"]
+        A2 --> A3{"Compliant?"}
+    end
+    subgraph DE["Defender — search for mitigating evidence"]
+        D1["Plan → Search → Dedup → Evaluate"] --> D2["Status y_D<br/>+ explanation + evidence"]
+        D2 --> D3{"y_D ≠ y_A ?"}
+    end
+    subgraph JU["Judge — independent adjudication"]
+        J1["Plan → Search → Dedup → Evaluate"] --> J2["SYNTHESIZE<br/>final status, explanation, evidence"]
+    end
+    A3 -->|yes| DONE1["Done"]
+    A3 -->|no| D1
+    D3 -->|no| DONE2["Done"]
+    D3 -->|yes| J1
+    DONE1 & DONE2 & J2 --> HF["Human feedback<br/>clarifications, corrections,<br/>additional context, scope issues"]
+    HF -->|"re-adjudication"| J1
 ```
 
 ### 2.3 Statuses

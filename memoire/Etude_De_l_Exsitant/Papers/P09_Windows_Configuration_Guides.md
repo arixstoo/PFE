@@ -15,7 +15,7 @@
 
 Hardening guides (CIS Benchmarks, DISA STIG) describe Windows settings in prose. The paper extracts the setting and its value from this text using hand-written language rules, checks them against Microsoft's catalogue of settings (ADMX), then **applies** them automatically (GPO, PowerShell, secedit, auditpol). Checking compliance is left to existing SCAP scanners.
 
----
+---n
 
 ## 2. How it works (redrawn from the paper)
 
