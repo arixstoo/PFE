@@ -103,6 +103,8 @@ gantt
 
 ### PHASE 1 — Étude de l'existant (S1–S5, 09/11 → 13/12 au plus tard, ~350 h)
 
+> ✅ **Clôturée le 21/12/2026** : rédigée dans le mémoire ([Graduation_Project_Thesis.tex](memoire/Thesis/Graduation_Project_Thesis.tex)) : chapitre 2 (PCI DSS, GIE, contexte réglementaire, mapping, processus d'audit actuel chez MNA et limites, IA pour la conformité) et chapitre 3 (étude comparative des outils, articles, technologies, modèles économiques, positionnement). Le toolkit MNA est confidentiel : il n'est cité qu'au niveau de sa structure, sans aucune donnée, et il est exclu de Git.
+
 > **Consigne MNA :** c'est une **grande partie** du projet, **y compris sur les technologies**, à terminer **avant janvier**. La durée de 4–5 semaines est indicative : si l'on avance plus vite, on passe à la suite plus tôt. Chaque affirmation doit être **référencée** (articles, normes, docs officielles — pas Wikipédia) → [Bibliographie.md](connaissances/Bibliographie.md).
 
 | # | Tâche | Comment faire | Durée | Qui | Claude |

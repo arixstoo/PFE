@@ -1,1 +1,4 @@
 Benchmarking/
+nostra-audit-demo/
+# Données MNA sensibles (toolkit GIE / PCI DSS) : ne jamais versionner
+memoire/Etude_De_l_Exsitant/MNA/

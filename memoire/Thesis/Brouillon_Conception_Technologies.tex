@@ -1,0 +1,85 @@
+% Retiré du chapitre 3 le 21/12/2026 : à réintégrer dans le chapitre Conception / Architecture.
+% Fichier non inclus dans le mémoire (pas de \input).
+
+\section{Study of the Technologies}
+\label{sec:tech-study}
+The choice of technologies was guided by constraints that come from the project: two deployment modes (MNA auditing its clients, and a SaaS licensed to companies for their internal audits), deployment on-premise without Internet access, local AI, strict isolation between organizations, frameworks stored as data rather than code, security by design, licences compatible with a commercial product, and a stack that a two-person team can master within the duration of the internship. Each option was scored from 1 to 5 on weighted criteria: security (25\%), fit to the needs (20\%), productivity (20\%), offline and SaaS deployment (15\%), licence (10\%), and ecosystem (10\%). This section presents the most structuring comparisons; the selected stack is detailed in Chapter~\ref{ch:implementation}.
+
+\subsection{Multi-Tenancy Models}
+A multi-tenant application serves several organizations from the same system, and multi-tenancy must be handled in every layer of the application \cite{bezemer-saas}. Three isolation models are commonly distinguished \cite{aws-tenant}; they are compared in Table~\ref{tab:tenancy}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.4cm} Y Y Y@{}}
+\toprule
+\textbf{Model} & \textbf{Principle} & \textbf{Advantages} & \textbf{Drawbacks} \\
+\midrule
+Pool & One shared database; every row carries the identifier of its organization, filtered by the application and by row-level security \cite{pg-rls}. & Simple and economical; a single migration. & A filtering error exposes the data of another organization. \\
+Bridge & One database with one schema per organization. & Stronger isolation; easy export or deletion of an organization. & Migrations repeated for every schema. \\
+Silo & One instance and one database per organization. & Maximum isolation, suited to demanding banking clients. & Higher operating cost. \\
+\bottomrule
+\end{tabularx}
+\caption{Comparison of multi-tenancy isolation models}
+\label{tab:tenancy}
+\end{table}
+
+Given the sensitivity of banking evidence and the insistence of the host organization on isolation, including at the level of the AI, the Silo model was retained: each organization has its own instance and its own database. Inside an instance, the clients audited by an organization are further separated by access control.
+
+\subsection{Back-End Framework}
+Table~\ref{tab:backend} gives the weighted scores of the back-end frameworks considered.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.6cm} L{1.2cm} Y@{}}
+\toprule
+\textbf{Option} & \textbf{Score} & \textbf{Main argument} \\
+\midrule
+Python, Django, and DRF & \textbf{4.85} & Built-in protections against common web vulnerabilities \cite{django}, ORM, migrations, permissions, and administration; same language as the AI and document processing. \\
+Python and FastAPI & 4.30 & Fast and asynchronous, but authentication, permissions, and migrations must be assembled, which means more security code to write. \\
+Java and Spring Boot & 4.05 & Very robust in banking environments, but less natural for AI and document processing, and more verbose. \\
+.NET (ASP.NET Core) & 3.95 & Good integration with Active Directory, but less suited to the AI pipeline. \\
+Node.js and NestJS & 3.90 & Same language as the front-end, but a poorer ecosystem for AI and documents. \\
+\bottomrule
+\end{tabularx}
+\caption{Weighted comparison of back-end frameworks}
+\label{tab:backend}
+\end{table}
+
+For the front-end, React with TypeScript was preferred to Vue, Angular, SvelteKit, and server-rendered templates, mainly for the richness of its components for tables and dashboards. PostgreSQL was preferred to MySQL and MongoDB because it offers row-level security \cite{pg-rls}, indexed JSON data, and vector search in the same database through pgvector \cite{pgvector}.
+
+\subsection{Local AI Runtimes and Models}
+Three runtimes can serve language models locally; they are compared in Table~\ref{tab:runtimes}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.4cm} Y Y L{3.0cm}@{}}
+\toprule
+\textbf{Runtime} & \textbf{Strengths} & \textbf{Limitations} & \textbf{Intended use} \\
+\midrule
+Ollama \cite{ollama} & Trivial installation, model catalog, HTTP API. & Low throughput under concurrent load \cite{redhat-ollama-vllm}. & Development and single-firm deployment. \\
+vLLM \cite{vllm} & PagedAttention memory management, high throughput for concurrent requests, OpenAI-compatible API. & Requires an NVIDIA GPU and pre-allocates memory. & Production with a GPU, SaaS mode. \\
+llama.cpp \cite{llamacpp-quant} & Very light; quantized models on CPU or GPU. & Fewer serving features. & Servers without a GPU. \\
+\bottomrule
+\end{tabularx}
+\caption{Comparison of local LLM runtimes}
+\label{tab:runtimes}
+\end{table}
+
+Since Ollama and vLLM expose the same OpenAI-compatible interface, the runtime can be changed by configuration. Among the models, only those published under a permissive licence were considered, such as the Qwen3 family under Apache~2.0 \cite{qwen3}. The benchmark presented in Section~\ref{sec:environment} showed that retrieval is necessary and that a model of about 14 billion parameters is the working baseline. For retrieval, BGE-M3 was chosen because it handles French, English, and Arabic \cite{bgem3}, and Docling because it extracts documents locally while keeping their structure and page numbers \cite{docling}.
+
+\section{Business Models of the Two Deployment Modes}
+The platform is intended for two uses: a \emph{service} mode, in which MNA uses it to audit its own clients, and a \emph{licensed SaaS} mode, in which companies use it for their internal audits. The studied tools illustrate the licensing practices of the market. Commercial compliance services such as Vanta and Drata are sold as cloud subscriptions per organization, with frameworks and advanced features as paid options \cite{vanta,drata}. Eramba is licensed per organization, and its Enterprise licence forbids using one installation to serve third parties, which makes it unsuitable for an audit firm working for several clients \cite{eramba}. CISO Assistant follows an open-core model, with an AGPL-3.0 community edition and a commercial edition \cite{ciso-assistant}. For \platform{}, the Silo model allows a licence per organization with activatable framework modules (PCI DSS, GIE Monétique), while keeping all dependencies under licences compatible with a commercial distribution.
+
+
+% ---- Entrées de bibliographie utilisées uniquement par ces sections ----
+\bibitem{aws-tenant} Amazon Web Services, \emph{SaaS Tenant Isolation Strategies} (whitepaper). [Online]. Available: \url{https://docs.aws.amazon.com/whitepapers/latest/saas-tenant-isolation-strategies/saas-tenant-isolation-strategies.html}
+
+\bibitem{bezemer-saas} C.-P. Bezemer, A. Zaidman, ``Multi-Tenant SaaS Applications: Maintenance Dream or Nightmare?'', in \emph{Proc. IWPSE-EVOL}, ACM, 2010, pp.~88--92.
+
+\bibitem{pg-rls} PostgreSQL Global Development Group, ``Row Security Policies''. [Online]. Available: \url{https://www.postgresql.org/docs/current/ddl-rowsecurity.html}
+
+\bibitem{redhat-ollama-vllm} H. Umesh, ``Ollama vs. vLLM: A deep dive into performance benchmarking'', Red Hat Developer, August 2025. [Online]. Available: \url{https://developers.redhat.com/articles/2025/08/08/ollama-vs-vllm-deep-dive-performance-benchmarking}
+

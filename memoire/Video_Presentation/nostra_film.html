@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NOSTRA — Film de présentation</title>
+<style>
+@font-face{font-family:"Museo";src:url(fonts/museomoderno-latin-800-normal.woff2) format("woff2");font-weight:800}
+@font-face{font-family:"Museo";src:url(fonts/museomoderno-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Inter";src:url(fonts/inter-tight-latin-300-normal.woff2) format("woff2");font-weight:300}
+@font-face{font-family:"Inter";src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Inter";src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Inter";src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Inter";src:url(fonts/inter-tight-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-style:normal}
+@font-face{font-family:"Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic}
+@font-face{font-family:"Mono";src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Mono";src:url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2");font-weight:600}
+
+:root{
+  --navy:#061a2e; --navy2:#0b2742; --blue:#1ba6d2; --blue2:#0f86b3; --green:#19e04a; --green2:#00b82a;
+  --ivory:#f5f3ee; --ink:#0d1b2a; --muted:#6c7886; --line:#e4e1d8; --amber:#f2b33d; --red:#ef4444; --orange:#ff8a1f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;overflow:hidden}
+body{font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+#viewport{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--navy);transform-origin:center center;flex:none}
+.scene{position:absolute;inset:0;display:none;overflow:hidden;perspective:2200px}
+.scene.dark{background:radial-gradient(1200px 800px at 75% 20%,#0d3355 0%,rgba(6,26,46,0) 60%),radial-gradient(900px 700px at 10% 100%,#08304a 0%,rgba(6,26,46,0) 60%),var(--navy);color:#fff}
+.scene.light{background:radial-gradient(1100px 700px at 85% 0%,#e8f4f8 0%,rgba(245,243,238,0) 60%),var(--ivory);color:var(--ink)}
+.abs{position:absolute;will-change:transform,opacity}
+.bgfx{position:absolute;inset:-200px;pointer-events:none}
+.chap{position:absolute;left:120px;top:64px;font-size:17px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:14px;opacity:.9}
+.chap b{font-family:"Mono";font-weight:600;color:var(--blue)}
+.chap i{display:block;width:60px;height:1.5px;background:currentColor;opacity:.35;transform-origin:left}
+.dark .chap{color:#cfe6f2}.light .chap{color:#4a5866}
+
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.02}
+.h-xl{font-size:132px}.h-l{font-size:92px}.h-m{font-size:68px}.h-s{font-size:54px}
+.em,.h em{font-family:"Serif";font-style:italic;font-weight:400;letter-spacing:-.01em}
+.dark .em{color:#7fd6f5}.light .em{color:var(--blue2)}
+.em.g{color:var(--green)!important}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em 0;margin-bottom:-.14em}
+.wi{display:inline-block;will-change:transform}
+.sub{font-size:28px;line-height:1.45;font-weight:400;letter-spacing:-.01em}
+.dark .sub{color:#a9c3d6}.light .sub{color:var(--muted)}
+
+/* ---------- logo ---------- */
+.wordmark{font-family:"Museo";font-weight:800;color:var(--blue);letter-spacing:.01em;line-height:1}
+.tagline{font-family:"Museo";font-weight:700;color:var(--blue);letter-spacing:.02em}
+
+/* ---------- generic UI ---------- */
+.win{position:absolute;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 60px 120px -30px rgba(6,26,46,.45),0 0 0 1px rgba(13,27,42,.08)}
+.win-bar{height:46px;background:#f1f3f6;border-bottom:1px solid #e3e7ec;display:flex;align-items:center;padding:0 18px;gap:8px}
+.win-bar .dot{width:12px;height:12px;border-radius:50%}
+.win-bar .url{margin-left:22px;flex:0 0 520px;height:28px;border-radius:8px;background:#fff;border:1px solid #e1e5ea;font-size:14px;color:#6c7886;display:flex;align-items:center;padding:0 12px;gap:8px}
+.app{display:flex;height:calc(100% - 46px);background:#f4f6f9}
+.side{width:250px;background:#fff;border-right:1px solid #e8ebef;padding:22px 16px;flex:none}
+.side .brand{display:flex;align-items:center;gap:10px;margin:0 8px 28px}
+.side .brand .wordmark{font-size:27px}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-size:16px;color:#516070;font-weight:500;margin-bottom:3px}
+.nav svg{width:19px;height:19px;flex:none}
+.nav.on{background:#e8f6fb;color:var(--blue2);font-weight:600}
+.side .sep{font-size:12px;letter-spacing:.12em;color:#9aa5b1;margin:18px 12px 8px;font-weight:600}
+.main{flex:1;padding:22px 28px;overflow:hidden;position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.crumb{font-size:15px;color:#7a8694}.crumb b{color:var(--ink);font-size:24px;display:block;letter-spacing:-.02em;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;font-size:14px;font-weight:600}
+.pill.blue{background:#e3f4fb;color:var(--blue2)}.pill.green{background:#ddf9e5;color:#0d8a2c}.pill.amber{background:#fff1d6;color:#a56a00}.pill.red{background:#fde4e4;color:#c22}.pill.gray{background:#eef0f3;color:#5b6775}
+.pill .d{width:7px;height:7px;border-radius:50%;background:currentColor}
+.search{width:300px;height:42px;border-radius:10px;background:#fff;border:1px solid #e1e5ea;display:flex;align-items:center;padding:0 14px;color:#9aa5b1;font-size:15px;gap:8px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#0a5f86);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.card{background:#fff;border-radius:14px;border:1px solid #e7eaee;padding:18px 20px;position:relative}
+.card h4{font-size:15px;color:#6c7886;font-weight:500;margin-bottom:8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.kpi .v{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.kpi .v small{font-size:22px;color:#9aa5b1;font-weight:500}
+.kpi .delta{font-size:14px;font-weight:600;margin-top:10px;color:#0d8a2c}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:180px;padding-top:10px;border-bottom:1px solid #edf0f3}
+.bar{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--blue),#7fd0ea);position:relative;transform-origin:bottom}
+.bar.lo{background:linear-gradient(180deg,#f2b33d,#f8d68f)}
+.barlbl{display:flex;gap:14px;margin-top:8px}.barlbl span{flex:1;text-align:center;font-size:13px;color:#8a96a3;font-family:"Mono"}
+.legend{display:flex;flex-direction:column;gap:9px;font-size:15px;color:#516070}
+.legend div{display:flex;align-items:center;gap:10px}.legend i{width:11px;height:11px;border-radius:3px;display:block}
+.legend b{margin-left:auto;color:var(--ink);font-family:"Mono";font-weight:600;font-size:14px}
+.act{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #f0f2f5;font-size:15.5px;color:#334255}
+.act:last-child{border:none}
+.act .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700;font-size:13px}
+.act .tm{margin-left:auto;color:#9aa5b1;font-size:14px;white-space:nowrap}
+.mono{font-family:"Mono"}
+
+/* scene 2 fragments */
+.frag{position:absolute;background:#fff;border-radius:14px;box-shadow:0 30px 60px -20px rgba(13,27,42,.25),0 0 0 1px rgba(13,27,42,.06);overflow:hidden}
+.xl-h{height:40px;background:#1d6f42;color:#fff;font-size:15px;display:flex;align-items:center;padding:0 14px;gap:10px;font-weight:600}
+.xl-g{display:grid;grid-template-columns:90px 1fr 120px 130px;font-size:14.5px}
+.xl-g div{border-right:1px solid #e6e9ed;border-bottom:1px solid #e6e9ed;padding:8px 10px;color:#3a4756;white-space:nowrap;overflow:hidden}
+.xl-g .hd{background:#f3f5f7;font-weight:600;color:#6c7886}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:12px;background:#fff;font-size:17px;font-weight:500;box-shadow:0 20px 40px -16px rgba(13,27,42,.25),0 0 0 1px rgba(13,27,42,.06);white-space:nowrap}
+.ftype{font-family:"Mono";font-weight:600;font-size:12px;padding:4px 7px;border-radius:5px;color:#fff}
+.stat .n{font-size:84px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.stat .l{font-size:19px;color:var(--muted);margin-top:8px;line-height:1.35;max-width:330px}
+
+/* client cards */
+.ccard{position:absolute;width:560px;height:190px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);padding:26px 28px;color:#fff}
+.ccard .logo{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px}
+.ccard .nm{font-size:27px;font-weight:600;letter-spacing:-.02em}
+.ccard .meta{font-size:16px;color:#9fbdd1;margin-top:4px}
+.ccard .sc{font-size:46px;font-weight:600;letter-spacing:-.03em;position:absolute;right:28px;top:22px}
+.ccard .sc small{font-size:18px;color:#9fbdd1;display:block;text-align:right;font-weight:500;letter-spacing:0}
+.lock{position:absolute;right:28px;bottom:24px;font-size:14px;color:#7fd6f5;display:flex;gap:8px;align-items:center;font-weight:500}
+.stage-pill{position:absolute;top:0;padding:14px 22px;border-radius:99px;font-size:18px;font-weight:600;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#cfe6f2;white-space:nowrap;transform:translateX(-50%)}
+
+/* methods */
+.mcard{position:absolute;background:#fff;border-radius:22px;border:1px solid var(--line);padding:30px;box-shadow:0 30px 60px -30px rgba(13,27,42,.2);overflow:hidden}
+.mcard .num{font-family:"Mono";font-weight:600;font-size:16px;color:var(--blue2)}
+.mcard .ico{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;position:absolute;right:26px;top:24px}
+.mcard .ico svg{width:30px;height:30px}
+.mcard .tt{font-size:30px;font-weight:600;letter-spacing:-.025em;margin-top:58px;line-height:1.1}
+.mcard .dd{font-size:18px;color:var(--muted);line-height:1.45;margin-top:14px}
+.term{position:absolute;background:#0a1624;border-radius:20px;box-shadow:0 60px 100px -30px rgba(6,26,46,.6);overflow:hidden;color:#cfe0ec;font-family:"Mono";font-size:20px;line-height:1.75}
+.term .tb{height:46px;background:#0f2133;display:flex;align-items:center;padding:0 18px;gap:8px;font-size:14px;color:#6f8aa0}
+.term pre{font-family:inherit;padding:26px 32px;white-space:pre}
+.t-ok{color:#4ee07a}.t-ko{color:#ff6b6b}.t-dim{color:#5f7a90}.t-b{color:#5cc8ee}.t-y{color:#f2c25d}
+
+/* IA */
+.doc{position:absolute;background:#fff;border-radius:16px;padding:40px 44px;color:var(--ink);box-shadow:0 60px 100px -30px rgba(0,0,0,.55)}
+.doc .ln{height:11px;border-radius:6px;background:#e3e7ec;margin:13px 0;position:relative}
+.doc .ln.hl{background:#cdeedd}
+.scan{position:absolute;left:-20px;right:-20px;height:120px;background:linear-gradient(180deg,rgba(27,166,210,0) 0%,rgba(27,166,210,.22) 85%,rgba(27,166,210,.9) 100%);pointer-events:none}
+.stepc{position:absolute;display:flex;align-items:center;gap:12px;padding:13px 20px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:17px;color:#cfe6f2;font-weight:500;white-space:nowrap;overflow:hidden}
+.stepc .pb{position:absolute;left:0;bottom:0;height:3px;background:var(--green)}
+.stepc .ck{width:22px;height:22px;border-radius:50%;border:2px solid #4a6a80;display:flex;align-items:center;justify-content:center;font-size:13px;color:#06281a}
+.verdict{position:absolute;background:#fff;border-radius:22px;padding:36px 40px;color:var(--ink);box-shadow:0 60px 120px -30px rgba(0,0,0,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:12px;font-size:18px;font-weight:600}
+.btn.pri{background:var(--blue2);color:#fff}.btn.gh{border:1.5px solid #dfe3e8;color:#3a4756}
+.cite{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:9px;background:#f1f5f8;font-size:15px;color:#3a4756;margin-right:10px;font-family:"Mono"}
+
+/* mapping */
+.mrow{position:absolute;width:520px;height:76px;border-radius:14px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:16px;box-shadow:0 14px 30px -20px rgba(13,27,42,.3)}
+.mrow .id{font-family:"Mono";font-weight:600;font-size:16px;color:var(--blue2);min-width:70px}
+.mrow .lb{font-size:19px;font-weight:500;letter-spacing:-.01em}
+.mrow .st{margin-left:auto;width:14px;height:14px;border-radius:50%}
+.colh{position:absolute;font-size:18px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4a5866}
+
+/* kanban */
+.kcol{position:absolute;width:250px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:18px}
+.kcol h5{font-size:15px;color:#9fbdd1;font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
+.kcard{position:absolute;width:226px;border-radius:14px;background:#fff;color:var(--ink);padding:14px 16px;font-size:15px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.kcard .id{font-family:"Mono";font-size:13px;color:var(--blue2);font-weight:600}
+.kcard .tx{font-weight:600;margin:5px 0 10px;line-height:1.25;letter-spacing:-.01em}
+.kcard .ft{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#7a8694}
+.kcard .who{width:26px;height:26px;border-radius:50%;background:#e3f4fb;color:var(--blue2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px}
+
+/* reports */
+.page{position:absolute;width:400px;height:540px;border-radius:12px;background:#fff;box-shadow:0 50px 90px -30px rgba(13,27,42,.45),0 0 0 1px rgba(13,27,42,.06);overflow:hidden;padding:30px}
+.page .ln{height:9px;border-radius:5px;background:#e8ebef;margin:11px 0}
+.badge{position:absolute;right:18px;top:18px;font-family:"Mono";font-weight:600;font-size:14px;color:#fff;padding:6px 10px;border-radius:7px}
+.plbl{position:absolute;font-size:20px;font-weight:600;text-align:center;width:400px;letter-spacing:-.01em}
+.plbl span{display:block;font-size:16px;color:var(--muted);font-weight:400;margin-top:4px}
+
+/* security */
+.schip{position:absolute;display:flex;align-items:center;gap:14px;padding:18px 26px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:21px;font-weight:500;color:#e6f3fa;white-space:nowrap;transform:translate(-50%,-50%)}
+.schip .ic{width:38px;height:38px;border-radius:10px;background:rgba(27,166,210,.18);display:flex;align-items:center;justify-content:center}
+.schip .ic svg{width:21px;height:21px}
+
+/* modes */
+.mode{position:absolute;width:780px;height:560px;border-radius:28px;padding:52px 56px;overflow:hidden}
+.mode .k{font-family:"Mono";font-weight:600;font-size:17px;letter-spacing:.1em}
+.mode h3{font-size:62px;font-weight:600;letter-spacing:-.035em;line-height:1.02;margin-top:28px}
+.mode p{font-size:24px;line-height:1.45;margin-top:22px}
+.tags{position:absolute;left:56px;bottom:48px;display:flex;gap:10px;flex-wrap:wrap;right:56px}
+.tags span{padding:9px 16px;border-radius:99px;font-size:16px;font-weight:500}
+
+.cursor{position:absolute;width:34px;height:34px;z-index:50;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.ripple{position:absolute;width:80px;height:80px;border-radius:50%;border:3px solid var(--blue);margin:-40px 0 0 -40px;z-index:49}
+#hud{position:fixed;left:16px;bottom:12px;color:#8aa;font:13px/1 "Mono",monospace;opacity:.7;z-index:99}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- ===================== S1 INTRO ===================== -->
+<section class="scene dark" id="s1">
+  <div class="abs" id="s1a" style="left:0;right:0;top:400px;text-align:center"><h1 class="h-l split">Chaque audit commence<br>par une question.</h1></div>
+  <div class="abs" id="s1b" style="left:0;right:0;top:420px;text-align:center"><h1 class="h-xl split">Sommes-nous <em class="g">conformes ?</em></h1></div>
+</section>
+
+<!-- ===================== S2 PROBLÈME ===================== -->
+<section class="scene light" id="s2">
+  <div class="chap"><b>01</b><i></i>Le constat</div>
+  <div class="abs" id="s2h" style="left:120px;top:250px;width:900px"><h1 class="h-m split">Des centaines d'exigences.<br>Des preuves dispersées.<br>Des semaines de travail <em>manuel.</em></h1></div>
+  <div class="abs stat" id="st1" style="left:120px;top:690px"><div class="n">350<span style="color:var(--blue2)">+</span></div><div class="l">exigences de sécurité dans le référentiel GIE Monétique</div></div>
+  <div class="abs stat" id="st2" style="left:470px;top:690px"><div class="n">12</div><div class="l">exigences PCI DSS v4.0.1, déclinées en centaines de sous-exigences</div></div>
+  <div class="abs stat" id="st3" style="left:820px;top:690px"><div class="n">2<span style="color:var(--blue2)">×</span></div><div class="l">les mêmes vérifications, d'un référentiel à l'autre</div></div>
+
+  <div class="frag" id="fx" style="left:1080px;top:150px;width:680px;height:340px">
+    <div class="xl-h"><span class="ftype" style="background:#fff;color:#1d6f42">XLSX</span>Audit_PCI_2027_v7_FINAL_def(2).xlsx</div>
+    <div class="xl-g">
+      <div class="hd">Exig.</div><div class="hd">Description</div><div class="hd">Statut</div><div class="hd">Preuve</div>
+      <div>8.3.6</div><div>Complexité mots de passe</div><div style="color:#c22">??</div><div>voir mail</div>
+      <div>8.4.2</div><div>MFA accès au CDE</div><div>à vérifier</div><div>—</div>
+      <div>10.2.1</div><div>Journaux d'audit activés</div><div style="color:#a56a00">en attente</div><div>capture(3).png</div>
+      <div>11.3.1</div><div>Scans vulnérabilités</div><div>?</div><div>relancer</div>
+      <div>3.5.1</div><div>Chiffrement du PAN</div><div style="color:#c22">NC ?</div><div>—</div>
+      <div>12.10.1</div><div>Plan de réponse incidents</div><div>à vérifier</div><div>v2 ou v3 ?</div>
+    </div>
+  </div>
+  <div class="frag" id="fm" style="left:1180px;top:575px;width:600px;height:200px;padding:22px 26px">
+    <div style="display:flex;gap:12px;align-items:center"><div class="avatar" style="width:40px;height:40px;font-size:14px;background:#7a8694">RS</div><div><div style="font-weight:600;font-size:17px">RSSI — Banque cliente</div><div style="font-size:14px;color:#7a8694">à : équipe audit · cc : 6 personnes</div></div><div style="margin-left:auto;font-size:13px;color:#9aa5b1">23:47</div></div>
+    <div style="font-weight:600;margin-top:16px;font-size:17px">RE: RE: TR: TR: Preuves manquantes 8.3.6 — urgent</div>
+    <div style="font-size:15px;color:#6c7886;margin-top:6px">Ci-joint la nouvelle version… finalement c'était l'ancienne qui…</div>
+  </div>
+  <div class="chip" id="fc1" style="left:1010px;top:540px"><span class="ftype" style="background:#e5483b">PDF</span>Politique_MDP_v2_rev.pdf</div>
+  <div class="chip" id="fc2" style="left:1560px;top:820px"><span class="ftype" style="background:#2b6cdf">DOCX</span>PV_entretien_RSSI.docx</div>
+  <div class="chip" id="fc3" style="left:1100px;top:860px"><span class="ftype" style="background:#1d6f42">CSV</span>export_AD_users.csv</div>
+  <div class="chip" id="fc4" style="left:1600px;top:90px"><span class="ftype" style="background:#e5483b">PDF</span>Scan_vuln_Q1.pdf</div>
+  <div class="chip" id="fc5" style="left:1450px;top:960px;background:#fff6c9;font-weight:600;color:#5b4a00">📌 Relancer le client (3ᵉ fois)</div>
+</section>
+
+<!-- ===================== S3 LOGO ===================== -->
+<section class="scene dark" id="s3">
+  <div class="abs" id="flash" style="left:960px;top:540px;width:10px;height:10px;border-radius:50%;background:#bfefff;box-shadow:0 0 120px 60px rgba(27,166,210,.8)"></div>
+  <div class="abs" id="lockup" style="left:0;right:0;top:300px;display:flex;align-items:center;justify-content:center;gap:46px">
+    <div id="s3logo" style="width:250px;height:290px"></div>
+    <div>
+      <div class="wordmark" id="s3wm" style="font-size:190px;display:flex">
+        <span class="lt">N</span><span class="lt">O</span><span class="lt">S</span><span class="lt">T</span><span class="lt">R</span><span class="lt">A</span>
+      </div>
+      <div class="tagline" id="s3tag" style="font-size:44px;margin-top:6px;display:flex;gap:34px"><span>Mesurez</span><span>Scorez</span><span>Maîtrisez</span></div>
+    </div>
+  </div>
+  <div class="abs" id="s3sub" style="left:0;right:0;top:720px;text-align:center"><div class="sub split" style="font-size:32px;color:#cfe6f2">La plateforme d'audit de conformité <em>PCI DSS v4.0.1</em> &amp; <em>GIE Monétique</em></div></div>
+</section>
+
+<!-- ===================== S4 DASHBOARD ===================== -->
+<section class="scene light" id="s4">
+  <div class="chap"><b>02</b><i></i>Pilotage</div>
+  <div class="abs" id="s4h" style="left:120px;top:118px"><h1 class="h-s split">Toute votre conformité. <em>Un seul tableau de bord.</em></h1></div>
+  <div class="win" id="s4win" style="left:170px;top:250px;width:1580px;height:880px;transform-origin:50% 0%">
+    <div class="win-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><div class="url">🔒 nostra.local/campagnes/banque-atlas-2027</div></div>
+    <div class="app">
+      <div class="side">
+        <div class="brand"><div class="mini-logo" style="width:32px;height:37px"></div><span class="wordmark">NOSTRA</span></div>
+        <div class="nav on" data-i="grid">Tableau de bord</div>
+        <div class="nav" data-i="users">Clients</div>
+        <div class="nav" data-i="flag">Campagnes</div>
+        <div class="nav" data-i="book">Référentiels</div>
+        <div class="sep">ÉVALUATION</div>
+        <div class="nav" data-i="file">Preuves</div>
+        <div class="nav" data-i="link">Mapping croisé</div>
+        <div class="nav" data-i="tool">Remédiation</div>
+        <div class="nav" data-i="doc">Rapports</div>
+        <div class="sep">SYSTÈME</div>
+        <div class="nav" data-i="shield">Journal d'audit</div>
+        <div class="nav" data-i="gear">Administration</div>
+      </div>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumb">Banque Atlas · PCI DSS v4.0.1<b>Campagne de certification 2027 &nbsp;<span class="pill blue"><span class="d"></span>En cours</span></b></div>
+          <div style="display:flex;gap:14px;align-items:center"><div class="search">⌕&nbsp; Rechercher une exigence, une preuve…</div><div class="avatar">RA</div></div>
+        </div>
+        <div class="kpis">
+          <div class="card kpi s4k"><h4>Score de conformité</h4><div style="display:flex;align-items:center;justify-content:space-between"><div><div class="v"><span id="k1">0</span><small>%</small></div><div class="delta">▲ +13 pts vs retest 2</div></div><svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="34" fill="none" stroke="#e8f4f8" stroke-width="10"/><circle id="k1ring" cx="43" cy="43" r="34" fill="none" stroke="#19c447" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 43 43)"/></svg></div></div>
+          <div class="card kpi s4k"><h4>Contrôles évalués</h4><div class="v"><span id="k2">0</span><small> / 364</small></div><div class="delta" style="color:var(--blue2)">86 % de la campagne</div></div>
+          <div class="card kpi s4k"><h4>Non-conformités ouvertes</h4><div class="v"><span id="k3">0</span></div><div class="delta" style="color:#c22">● 3 critiques · 11 mineures</div></div>
+          <div class="card kpi s4k"><h4>Preuves analysées</h4><div class="v"><span id="k4">0</span></div><div class="delta" style="color:var(--blue2)">dont 912 par l'IA locale</div></div>
+        </div>
+        <div class="row2">
+          <div class="card s4c"><h4 style="display:flex;justify-content:space-between">Conformité par exigence PCI DSS <span class="pill gray" style="font-size:12px">12 exigences</span></h4>
+            <div class="bars" id="bars"></div>
+            <div class="barlbl" id="barlbl"></div>
+          </div>
+          <div class="card s4c"><h4>Répartition des statuts</h4>
+            <div style="display:flex;align-items:center;gap:22px;margin-top:10px">
+              <svg width="170" height="170" viewBox="0 0 170 170" id="donut"></svg>
+              <div class="legend" style="flex:1">
+                <div><i style="background:#19c447"></i>Conforme<b>268</b></div>
+                <div><i style="background:#f2b33d"></i>Partiel<b>31</b></div>
+                <div><i style="background:#ef4444"></i>Non conforme<b>14</b></div>
+                <div><i style="background:#c5ccd4"></i>N/A justifié<b>51</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card s4c" id="actcard"><h4>Activité récente</h4>
+          <div class="act"><div class="ic" style="background:#ddf9e5;color:#0d8a2c">IA</div><span><b>Politique_Mots_de_Passe.pdf</b> analysée par l'IA locale → Conforme · exigence 8.3.6</span><span class="tm">il y a 2 min</span></div>
+          <div class="act"><div class="ic" style="background:#e3f4fb;color:var(--blue2)">&gt;_</div><span><b>Collecte Active Directory</b> exécutée sur ad.banque-atlas.local · exigence 8.3.4</span><span class="tm">il y a 9 min</span></div>
+          <div class="act"><div class="ic" style="background:#fff1d6;color:#a56a00">✎</div><span><b>Constat</b> rédigé par l'auditeur · 11.3.1 — 3 vulnérabilités hautes non corrigées</span><span class="tm">il y a 24 min</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== S5 CLIENTS ===================== -->
+<section class="scene dark" id="s5">
+  <div class="chap"><b>03</b><i></i>Clients &amp; campagnes</div>
+  <div class="abs" id="s5h" style="left:120px;top:200px;width:760px"><h1 class="h-m split">Multi-clients. <em>Multi-campagnes.</em></h1></div>
+  <div class="abs" id="s5p" style="left:120px;top:400px;width:640px"><p class="sub split">Chaque client dans un espace strictement isolé. Chaque campagne versionnée, historisée, comparable.</p></div>
+  <div class="ccard" id="cc1" style="left:1100px;top:150px"><div style="display:flex;gap:18px;align-items:center"><div class="logo" style="background:#1ba6d2">BA</div><div><div class="nm">Banque Atlas</div><div class="meta">4 campagnes · PCI DSS v4.0.1</div></div></div><div class="sc">87%<small>score actuel</small></div><div class="lock">🔒 Espace isolé</div></div>
+  <div class="ccard" id="cc2" style="left:1100px;top:370px"><div style="display:flex;gap:18px;align-items:center"><div class="logo" style="background:#f2b33d;color:#3a2a00">CM</div><div><div class="nm">Crédit Médina</div><div class="meta">2 campagnes · GIE Monétique</div></div></div><div class="sc">74%<small>score actuel</small></div><div class="lock">🔒 Espace isolé</div></div>
+  <div class="ccard" id="cc3" style="left:1100px;top:590px"><div style="display:flex;gap:18px;align-items:center"><div class="logo" style="background:#19c447;color:#032b10">PN</div><div><div class="nm">PayNord Monétique</div><div class="meta">3 campagnes · PCI DSS + GIE</div></div></div><div class="sc">91%<small>score actuel</small></div><div class="lock">🔒 Espace isolé</div></div>
+  <div class="abs" id="pipe" style="left:0;top:880px;width:1920px;height:80px">
+    <svg width="1920" height="80" style="position:absolute;left:0;top:0;overflow:visible"><line x1="210" y1="26" x2="1710" y2="26" stroke="rgba(255,255,255,.14)" stroke-width="2"/><line id="pipeLine" x1="210" y1="26" x2="1710" y2="26" stroke="#19e04a" stroke-width="3"/><circle id="pipeDot" cx="210" cy="26" r="9" fill="#19e04a"/></svg>
+  </div>
+</section>
+
+<!-- ===================== S6 MÉTHODES ===================== -->
+<section class="scene light" id="s6">
+  <div class="chap"><b>04</b><i></i>Évaluation</div>
+  <div class="abs" id="s6h" style="left:120px;top:118px"><h1 class="h-s split">Quatre méthodes d'évaluation. <em>Un seul standard de preuve.</em></h1></div>
+  <div class="mcard" id="m0"><div class="num">01</div><div class="ico" style="background:#e3f4fb"><svg viewBox="0 0 24 24" fill="none" stroke="#0f86b3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg></div><div class="tt">Collecte automatisée</div><div class="dd">Des commandes définies sur AD, Windows et Linux. Résultats horodatés et hachés.</div></div>
+  <div class="mcard" id="m1"><div class="num">02</div><div class="ico" style="background:#ddf9e5"><svg viewBox="0 0 24 24" fill="none" stroke="#0d8a2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23"/></svg></div><div class="tt">Preuve + IA locale</div><div class="dd">Le document déposé est analysé sur vos serveurs : statut, justification, citations.</div></div>
+  <div class="mcard" id="m2"><div class="num">03</div><div class="ico" style="background:#fff1d6"><svg viewBox="0 0 24 24" fill="none" stroke="#a56a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div><div class="tt">Évaluation manuelle</div><div class="dd">Entretiens, observations : l'auditeur saisit son appréciation, commentaire obligatoire.</div></div>
+  <div class="mcard" id="m3"><div class="num">04</div><div class="ico" style="background:#eef0f3"><svg viewBox="0 0 24 24" fill="none" stroke="#5b6775" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><div class="tt">Non applicable justifié</div><div class="dd">Hors périmètre ? La justification est tracée et validée par le responsable de mission.</div></div>
+  <div class="term" id="term" style="left:760px;top:270px;width:1040px;height:700px">
+    <div class="tb"><span class="dot" style="width:11px;height:11px;border-radius:50%;background:#ff5f57;display:block"></span><span style="width:11px;height:11px;border-radius:50%;background:#febc2e;display:block"></span><span style="width:11px;height:11px;border-radius:50%;background:#28c840;display:block"></span><span style="margin-left:14px">nostra-agent — collecte · Banque Atlas</span></div>
+    <pre id="termpre"></pre>
+  </div>
+</section>
+
+<!-- ===================== S7 IA ===================== -->
+<section class="scene dark" id="s7">
+  <div class="chap"><b>05</b><i></i>IA locale</div>
+  <div class="abs" id="s7h" style="left:120px;top:118px"><h1 class="h-s split">L'IA <em>propose.</em> L'auditeur <em>décide.</em></h1></div>
+  <div class="stepc" id="sc0" style="left:120px;top:236px"><span class="ck"></span>Antivirus · ClamAV<span class="pb"></span></div>
+  <div class="stepc" id="sc1" style="left:390px;top:236px"><span class="ck"></span>Extraction · Docling<span class="pb"></span></div>
+  <div class="stepc" id="sc2" style="left:660px;top:236px"><span class="ck"></span>Indexation · BGE-M3<span class="pb"></span></div>
+  <div class="stepc" id="sc3" style="left:930px;top:236px"><span class="ck"></span>Analyse · LLM local<span class="pb"></span></div>
+  <div class="doc" id="doc" style="left:120px;top:330px;width:600px;height:690px;overflow:hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="ftype" style="background:#e5483b">PDF</span><span style="font-size:13px;color:#9aa5b1" class="mono">sha256 · 9f2c…a71e</span></div>
+    <div style="font-size:25px;font-weight:600;letter-spacing:-.02em;margin-top:22px">Politique de gestion des accès</div>
+    <div style="font-size:15px;color:#7a8694;margin:4px 0 18px">Banque Atlas · version 4 · p. 3 / 12</div>
+    <div style="font-weight:600;font-size:16px;margin:18px 0 4px">§ 4.2 — Mots de passe</div>
+    <div id="doclines"></div>
+    <div class="scan" id="scan"></div>
+  </div>
+  <div class="verdict" id="verdict" style="left:800px;top:330px;width:1000px;height:640px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div><div class="mono" style="color:var(--blue2);font-weight:600;font-size:16px">PCI DSS v4.0.1 · Exigence 8.3.6</div><div style="font-size:34px;font-weight:600;letter-spacing:-.025em;margin-top:8px">Longueur et complexité des mots de passe</div></div>
+      <span class="pill green" id="vbadge" style="font-size:18px;padding:9px 18px"><span class="d"></span>CONFORME</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;margin-top:22px;font-size:16px;color:#6c7886">Proposition de l'IA locale · confiance <b class="mono" style="color:var(--ink)" id="conf">0,00</b><div style="flex:0 0 260px;height:8px;border-radius:4px;background:#eef1f4;overflow:hidden"><div id="confbar" style="height:100%;width:0;background:linear-gradient(90deg,#19c447,#5ee58a)"></div></div></div>
+    <div style="font-size:15px;font-weight:700;letter-spacing:.1em;color:#9aa5b1;margin-top:30px">JUSTIFICATION</div>
+    <div id="just" style="font-size:22px;line-height:1.5;margin-top:10px;min-height:132px;letter-spacing:-.005em"></div>
+    <div style="margin-top:18px" id="cites"><span class="cite">📄 Politique_Acces_v4.pdf · p. 3 · § 4.2</span><span class="cite">📄 p. 5 · § 6.1</span></div>
+    <div style="position:absolute;left:40px;right:40px;bottom:36px;display:flex;gap:12px;align-items:center;justify-content:flex-end;height:60px" id="vbtns"><span class="btn gh">Rejeter</span><span class="btn gh">Modifier</span><span class="btn pri" id="vval">✓ Valider</span></div>
+    <div id="vstamp" style="position:absolute;left:40px;right:40px;bottom:36px;height:60px;border-radius:14px;background:#ddf9e5;color:#0d8a2c;display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px;font-weight:600;opacity:0">✓ Validé par l'auditeur · 14/03/2027 · 10:47 — tracé dans le journal d'audit</div>
+  </div>
+  <div class="abs" id="s7local" style="left:1180px;top:120px;display:flex;align-items:center;gap:14px;padding:16px 24px;border-radius:99px;background:rgba(25,224,74,.1);border:1px solid rgba(25,224,74,.35);font-size:20px;font-weight:600;color:#8ff0a9">🔒 100 % local — aucune preuve ne quitte votre infrastructure</div>
+</section>
+
+<!-- ===================== S8 MAPPING ===================== -->
+<section class="scene light" id="s8">
+  <div class="chap"><b>06</b><i></i>Mapping croisé</div>
+  <div class="abs" id="s8h" style="left:120px;top:118px"><h1 class="h-s split">Évaluez une fois. <em>Couvrez deux référentiels.</em></h1></div>
+  <div class="colh" id="ch1" style="left:170px;top:262px">PCI DSS v4.0.1</div>
+  <div class="colh" id="ch2" style="left:1230px;top:262px">GIE Monétique <span style="font-weight:500;letter-spacing:0;text-transform:none;color:#9aa5b1">· basé sur PCI DSS 3.2</span></div>
+  <svg id="mapsvg" width="1920" height="1080" style="position:absolute;left:0;top:0"></svg>
+  <div id="mapL"></div><div id="mapR"></div>
+  <div class="abs" id="mapLegend" style="left:170px;top:930px;display:flex;gap:28px;font-size:18px;color:#4a5866;align-items:center">
+    <span style="display:flex;gap:10px;align-items:center"><i style="width:30px;height:4px;background:#19c447;display:block;border-radius:2px"></i>Complet</span>
+    <span style="display:flex;gap:10px;align-items:center"><i style="width:30px;height:4px;background:#f2b33d;display:block;border-radius:2px"></i>Partiel</span>
+    <span style="display:flex;gap:10px;align-items:center"><i style="width:30px;height:4px;background:#1ba6d2;display:block;border-radius:2px"></i>Multiple</span>
+    <span style="color:#9aa5b1;font-size:15px;margin-left:10px">Identifiants GIE illustratifs · seuls les statuts validés sont projetés</span>
+  </div>
+  <div class="abs" id="cov" style="left:1230px;top:900px;width:520px;display:flex;align-items:center;gap:22px">
+    <div style="font-size:84px;font-weight:600;letter-spacing:-.04em;line-height:1"><span id="covn">0</span><span style="font-size:44px;color:var(--blue2)">%</span></div>
+    <div style="font-size:19px;color:#4a5866;line-height:1.35">de couverture GIE <b>estimée</b><br>sans refaire les vérifications</div>
+  </div>
+</section>
+
+<!-- ===================== S9 REMÉDIATION ===================== -->
+<section class="scene dark" id="s9">
+  <div class="chap"><b>07</b><i></i>Remédiation &amp; KPI</div>
+  <div class="abs" id="s9h" style="left:120px;top:118px"><h1 class="h-s split">Suivez chaque écart. <em>Mesurez chaque progrès.</em></h1></div>
+  <div class="kcol" id="kc0" style="left:120px;top:270px;height:700px"><h5>À faire <span id="kn0">2</span></h5></div>
+  <div class="kcol" id="kc1" style="left:390px;top:270px;height:700px"><h5>En cours <span id="kn1">2</span></h5></div>
+  <div class="kcol" id="kc2" style="left:660px;top:270px;height:700px"><h5>Clôturé <span id="kn2">1</span></h5></div>
+  <div class="kcard" id="kk0"><div class="id">11.3.1 · Critique</div><div class="tx">Corriger 3 vulnérabilités hautes</div><div class="ft">⏱ 15/04<span class="who">RA</span></div></div>
+  <div class="kcard" id="kk1"><div class="id">6.4.3</div><div class="tx">Inventorier les scripts de la page de paiement</div><div class="ft">⏱ 30/04<span class="who">BA</span></div></div>
+  <div class="kcard" id="kk2"><div class="id">8.3.9</div><div class="tx">Rotation des mots de passe à 90 jours</div><div class="ft">⏱ 02/04<span class="who">BA</span></div></div>
+  <div class="kcard" id="kk3"><div class="id">10.4.1</div><div class="tx">Revue quotidienne des journaux</div><div class="ft">⏱ 28/03<span class="who">RO</span></div></div>
+  <div class="kcard" id="kk4"><div class="id">12.10.1</div><div class="tx">Plan de réponse aux incidents</div><div class="ft">✓ retesté<span class="who">RA</span></div></div>
+  <div class="abs" id="s9score" style="left:1000px;top:250px;width:800px;height:330px">
+    <div id="s9logo" style="position:absolute;left:0;top:10px;width:230px;height:266px"></div>
+    <div style="position:absolute;left:290px;top:30px"><div style="font-size:20px;color:#9fbdd1;font-weight:500">Score de conformité global</div><div style="font-size:190px;font-weight:600;letter-spacing:-.05em;line-height:1"><span id="s9n">41</span><span style="font-size:90px;color:#7fd6f5">%</span></div></div>
+  </div>
+  <svg id="s9chart" width="800" height="360" style="position:absolute;left:1000px;top:610px;overflow:visible"></svg>
+</section>
+
+<!-- ===================== S10 RAPPORTS ===================== -->
+<section class="scene light" id="s10">
+  <div class="chap"><b>08</b><i></i>Reporting</div>
+  <div class="abs" id="s10h" style="left:0;right:0;top:118px;text-align:center"><h1 class="h-s split">Votre rapport, <em>prêt en un clic.</em></h1></div>
+  <div class="abs" id="genbtn" style="left:760px;top:500px;width:400px;height:84px;border-radius:18px;background:var(--blue2);color:#fff;font-size:24px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(15,134,179,.6)">
+    <span id="genlbl">⤓ Générer le rapport</span>
+    <div id="genbar" style="position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.18)"></div>
+  </div>
+  <div class="abs" id="genstep" style="left:0;right:0;top:610px;text-align:center;font-size:20px;color:var(--muted)"></div>
+  <div class="page" id="pg0" style="left:330px;top:300px"><div class="badge" style="background:#2b6cdf">DOCX</div>
+    <div style="height:8px;width:90px;background:var(--amber);border-radius:4px"></div>
+    <div style="font-size:22px;font-weight:600;margin:24px 0 6px;letter-spacing:-.02em">Plan d'action &amp; recommandations</div><div style="font-size:14px;color:#7a8694;margin-bottom:18px">Modèle Word MNA — éditable</div>
+    <div class="ln" style="width:92%"></div><div class="ln" style="width:84%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:60%"></div>
+    <div style="font-weight:600;font-size:15px;margin-top:22px">R-01 · Rotation des mots de passe</div><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div>
+    <div style="font-weight:600;font-size:15px;margin-top:18px">R-02 · Gestion des vulnérabilités</div><div class="ln" style="width:86%"></div><div class="ln" style="width:78%"></div><div class="ln" style="width:52%"></div>
+  </div>
+  <div class="page" id="pg1" style="left:760px;top:270px;background:linear-gradient(180deg,#061a2e 0 46%,#fff 46%)"><div class="badge" style="background:#e5483b">PDF</div>
+    <div style="display:flex;align-items:center;gap:10px"><div class="mini-logo" style="width:34px;height:40px"></div><span class="wordmark" style="font-size:26px">NOSTRA</span></div>
+    <div style="color:#fff;font-size:28px;font-weight:600;letter-spacing:-.02em;margin-top:44px;line-height:1.1">Rapport de conformité<br>PCI DSS v4.0.1</div>
+    <div style="color:#9fbdd1;font-size:15px;margin-top:10px">Banque Atlas · Campagne 2027</div>
+    <div style="display:flex;align-items:center;gap:18px;margin-top:46px">
+      <svg width="96" height="96" viewBox="0 0 86 86"><circle cx="43" cy="43" r="34" fill="none" stroke="#eef1f4" stroke-width="10"/><circle cx="43" cy="43" r="34" fill="none" stroke="#19c447" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="87 100" transform="rotate(-90 43 43)"/><text x="43" y="49" text-anchor="middle" font-size="19" font-weight="700" font-family="Inter" fill="#0d1b2a">87%</text></svg>
+      <div style="flex:1"><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:80%"></div></div>
+    </div>
+    <div class="ln" style="width:94%;margin-top:22px"></div><div class="ln" style="width:76%"></div>
+  </div>
+  <div class="page" id="pg2" style="left:1190px;top:300px;padding:0"><div class="badge" style="background:#1d6f42">XLSX</div>
+    <div style="padding:30px 30px 16px"><div style="font-size:22px;font-weight:600;letter-spacing:-.02em">Matrice des contrôles</div><div style="font-size:14px;color:#7a8694">364 exigences · statuts · preuves</div></div>
+    <div id="xlsgrid" style="display:grid;grid-template-columns:70px 1fr 90px;font-size:13px;border-top:1px solid #e6e9ed"></div>
+  </div>
+  <div class="plbl" id="pl0" style="left:330px;top:870px">Word<span>éditable, charte MNA</span></div>
+  <div class="plbl" id="pl1" style="left:760px;top:870px">PDF<span>rapport final signé</span></div>
+  <div class="plbl" id="pl2" style="left:1190px;top:870px">Excel<span>matrice exploitable</span></div>
+</section>
+
+<!-- ===================== S11 SÉCURITÉ ===================== -->
+<section class="scene dark" id="s11">
+  <div class="chap"><b>09</b><i></i>Sécurité</div>
+  <div class="abs" id="s11h" style="left:0;right:0;top:118px;text-align:center"><h1 class="h-m split">Sécurisée <em>by design.</em></h1></div>
+  <div class="abs" id="s11core" style="left:810px;top:440px;width:300px;height:340px">
+    <svg id="rings" width="900" height="900" viewBox="-450 -450 900 900" style="position:absolute;left:-300px;top:-280px;overflow:visible"></svg>
+    <div id="s11logo" style="position:absolute;left:50px;top:40px;width:200px;height:232px"></div>
+  </div>
+  <div id="schips"></div>
+</section>
+
+<!-- ===================== S12 MODES ===================== -->
+<section class="scene light" id="s12">
+  <div class="chap"><b>10</b><i></i>Modèles d'usage</div>
+  <div class="abs" id="s12h" style="left:120px;top:118px"><h1 class="h-s split">Un produit. <em>Deux façons de l'utiliser.</em></h1></div>
+  <div class="mode" id="md0" style="left:120px;top:300px;background:var(--navy);color:#fff">
+    <div class="k" style="color:#7fd6f5">MODE A</div>
+    <h3>Audit<br>as a Service</h3>
+    <p style="color:#a9c3d6">MNA conduit les audits de ses clients sur NOSTRA : une plateforme, tous les dossiers, tout l'historique.</p>
+    <div class="tags"><span style="background:rgba(255,255,255,.08)">Multi-clients</span><span style="background:rgba(255,255,255,.08)">Équipe d'auditeurs</span><span style="background:rgba(255,255,255,.08)">Rapports clients</span></div>
+  </div>
+  <div class="mode" id="md1" style="left:1020px;top:300px;background:#fff;border:1px solid var(--line)">
+    <div class="k" style="color:var(--blue2)">MODE B</div>
+    <h3>SaaS<br>sous licence</h3>
+    <p style="color:var(--muted)">Les entreprises mènent leurs audits internes sur leur propre instance, isolée et hébergée chez elles.</p>
+    <div class="tags"><span style="background:#e3f4fb;color:var(--blue2)">Instance dédiée</span><span style="background:#e3f4fb;color:var(--blue2)">On-premise</span><span style="background:#e3f4fb;color:var(--blue2)">Audits internes</span></div>
+  </div>
+</section>
+
+<!-- ===================== S13 FINALE ===================== -->
+<section class="scene dark" id="s13">
+  <div class="abs" id="fw0" style="left:0;right:0;top:390px;text-align:center"><h1 class="h-xl split">Mesurez.</h1></div>
+  <div class="abs" id="fw1" style="left:0;right:0;top:390px;text-align:center"><h1 class="h-xl split"><em>Scorez.</em></h1></div>
+  <div class="abs" id="fw2" style="left:0;right:0;top:390px;text-align:center"><h1 class="h-xl split"><em class="g">Maîtrisez.</em></h1></div>
+  <div class="abs" id="flock" style="left:0;right:0;top:330px;display:flex;align-items:center;justify-content:center;gap:40px">
+    <div id="s13logo" style="width:200px;height:232px"></div>
+    <div><div class="wordmark" style="font-size:156px">NOSTRA</div><div class="tagline" style="font-size:36px;margin-top:4px;display:flex;gap:28px"><span>Mesurez</span><span>Scorez</span><span>Maîtrisez</span></div></div>
+  </div>
+  <div class="abs" id="fsub" style="left:0;right:0;top:700px;text-align:center;font-size:27px;color:#cfe6f2;letter-spacing:-.01em">Audit de conformité PCI DSS v4.0.1 &amp; GIE Monétique</div>
+  <div class="abs" id="fmna" style="left:0;right:0;top:960px;text-align:center;font-size:17px;letter-spacing:.22em;text-transform:uppercase;color:#f2b33d;font-weight:600">Une solution Mare Nostrum Advising Group</div>
+</section>
+
+<svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.4-6.9L4 20z" fill="#fff" stroke="#0d1b2a" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<div class="ripple abs" id="ripple" style="opacity:0"></div>
+<div id="fade" style="position:absolute;inset:0;background:#000;pointer-events:none;opacity:0;z-index:90"></div>
+</div></div>
+<div id="hud"></div>
+
+<script>
+/* ======================= ENGINE ======================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const E={
+  out:t=>1-Math.pow(1-t,3), out5:t=>1-Math.pow(1-t,5), inOut:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+  in:t=>t*t*t, expo:t=>t>=1?1:1-Math.pow(2,-10*t), sine:t=>-(Math.cos(Math.PI*t)-1)/2,
+  back:t=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)}
+};
+const EP=(t,a,b,e=E.out5)=>e(P(t,a,b));
+function tf(el,{x=0,y=0,s=1,sx,sy,r=0,rx=0,ry=0,o=1,blur=0}={}){
+  if(!el) return;
+  const sc = (sx!==undefined||sy!==undefined)?`scale(${sx??s},${sy??s})`:`scale(${s})`;
+  el.style.transform=`translate3d(${x}px,${y}px,0) rotateX(${rx}deg) rotateY(${ry}deg) rotate(${r}deg) ${sc}`;
+  el.style.opacity=o; el.style.filter=blur>0.1?`blur(${blur.toFixed(2)}px)`:'none';
+}
+/* appear/disappear helper */
+const io=(t,a,d,b,bd=.5)=>Math.min(EP(t,a,a+d),1-EP(t,b,b+bd,E.inOut));
+function rgbMix(c1,c2,k){const a=c1.match(/\w\w/g).map(h=>parseInt(h,16)),b=c2.match(/\w\w/g).map(h=>parseInt(h,16));return `rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],k))).join(',')})`}
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+
+/* text splitting */
+function split(el){
+  const words=[];const nodes=[...el.childNodes];el.innerHTML='';
+  nodes.forEach(n=>{
+    if(n.nodeType===1&&n.tagName==='BR'){el.appendChild(document.createElement('br'));return;}
+    const em=n.nodeType===1&&n.tagName==='EM'; const extra=em?(' em '+(n.className||'')):'';
+    n.textContent.split(/(\s+)/).forEach(tok=>{
+      if(!tok)return; if(/^\s+$/.test(tok)){el.appendChild(document.createTextNode(' '));return;}
+      const w=document.createElement('span');w.className='w';const wi=document.createElement('span');wi.className='wi'+extra;wi.textContent=tok;w.appendChild(wi);el.appendChild(w);words.push(wi);
+    });
+  });
+  el._w=words;
+}
+$$('.split').forEach(split);
+function words(sel,t,start,{st=.07,d=1.0,out=1e9,od=.6}={}){
+  const el=typeof sel==='string'?$(sel):sel; if(!el) return;
+  const ws=el._w||$('.split',el)._w;
+  ws.forEach((w,i)=>{
+    const a=EP(t,start+i*st,start+i*st+d,E.out5);
+    const b=EP(t,out+i*st*.4,out+i*st*.4+od,E.inOut);
+    w.style.transform=`translate3d(0,${((1-a)*140-b*140).toFixed(2)}%,0) rotate(${((1-a)*4).toFixed(2)}deg)`;
+  });
+}
+
+/* logo factory */
+let LID=0;
+function logo(el,{dark=false}={}){
+  const id='lg'+(LID++);
+  el.innerHTML=`<svg viewBox="0 0 380 440" width="100%" height="100%" style="overflow:visible">
+  <defs><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b4e0"/><stop offset="1" stop-color="#1596c4"/></linearGradient>
+  <linearGradient id="${id}g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00b82a"/><stop offset="1" stop-color="#3dff4a"/></linearGradient>
+  <filter id="${id}f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+  <path class="lg-g" d="M300,103 L190,40 L34,130 L34,310 L190,400 L346,310 L346,214" fill="none" stroke="url(#${id}b)" stroke-width="48" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>
+  <path class="lg-glow" d="M118,196 L190,240 L338,166" fill="none" stroke="#19e04a" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" filter="url(#${id}f)" opacity=".0" pathLength="1" stroke-dasharray="1 1"/>
+  <path class="lg-c" d="M118,196 L190,240 L338,166" fill="none" stroke="url(#${id}g)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></svg>`;
+  return {g:$('.lg-g',el),c:$('.lg-c',el),glow:$('.lg-glow',el),
+    set(gp=1,cp=1,glow=0,color=null){this.g.style.strokeDashoffset=1-gp;this.c.style.strokeDashoffset=1-cp;this.glow.style.strokeDashoffset=1-cp;this.glow.style.opacity=glow;
+      if(color){this.c.style.stroke=color;this.glow.style.stroke=color}else{this.c.style.stroke='';}}};
+}
+$$('.mini-logo').forEach(e=>logo(e).set(1,1));
+function scoreColor(s){ // brand animation: red→orange→yellow→green
+  const st=[[25,'ff2e2e'],[50,'ff8a1f'],[75,'f5e50a'],[100,'19e04a']];
+  if(s<=25) return '#ff2e2e';
+  for(let i=1;i<st.length;i++) if(s<=st[i][0]) return rgbMix(st[i-1][1],st[i][1],(s-st[i-1][0])/(st[i][0]-st[i-1][0]));
+  return '#19e04a';
+}
+
+/* icons for sidebar */
+const ICON={grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.8 3.1 2.6 3.5 5.2"/>',
+flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',book:'<path d="M4 19V5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19a2 2 0 012-2h13"/>',
+file:'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/>',link:'<path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/>',
+tool:'<path d="M14.7 6.3a4 4 0 005 5L21 13l-8 8-3-3 8-8z" transform="rotate(0)"/><path d="M3 21l6-6"/>',doc:'<path d="M6 3h9l5 5v13H6z"/><path d="M9 13h8M9 17h5"/>',
+shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12l9-9M17 6l3 3"/>',bug:'<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M4 13h3M17 13h3M5 8l2.5 2M19 8l-2.5 2M5 19l2.5-2M19 19l-2.5-2"/>',
+hash:'<path d="M5 9h15M4 15h15M10 3L8 21M16 3l-2 18"/>',list:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'};
+const ic=(k,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+$$('.nav').forEach(n=>n.insertAdjacentHTML('afterbegin',ic(n.dataset.i)));
+
+/* dark scene background hexes */
+$$('.scene.dark').forEach((s,si)=>{
+  const R=rng(11+si*7);let h='';
+  for(let i=0;i<9;i++){const x=R()*2300-100,y=R()*1500-200,r=80+R()*260,rot=R()*60;
+    const pts=[0,1,2,3,4,5].map(k=>{const a=(k*60-90+rot)*Math.PI/180;return `${(x+r*Math.cos(a)).toFixed(1)},${(y+r*Math.sin(a)).toFixed(1)}`}).join(' ');
+    h+=`<polygon points="${pts}" fill="none" stroke="rgba(27,166,210,${(.05+R()*.07).toFixed(3)})" stroke-width="${(1+R()*2).toFixed(1)}"/>`;}
+  s.insertAdjacentHTML('afterbegin',`<div class="bgfx"><svg width="2320" height="1480" viewBox="-200 -200 2320 1480">${h}</svg></div>`);
+});
+
+/* ======================= SCENE DATA BUILD ======================= */
+// S4 bars + donut
+const BARS=[92,88,95,90,84,79,96,81,100,77,72,89];
+$('#bars').innerHTML=BARS.map(v=>`<div class="bar${v<80?' lo':''}" style="height:${v}%"></div>`).join('');
+$('#barlbl').innerHTML=BARS.map((v,i)=>`<span>R${i+1}</span>`).join('');
+(function(){const seg=[[268,'#19c447'],[31,'#f2b33d'],[14,'#ef4444'],[51,'#c5ccd4']];const tot=364;let acc=0;let h='';
+ seg.forEach(([v,c],i)=>{h+=`<circle class="dseg" data-a="${acc/tot}" data-l="${v/tot}" cx="85" cy="85" r="64" fill="none" stroke="${c}" stroke-width="26" pathLength="1" stroke-dasharray="0 1" transform="rotate(-90 85 85)"/>`;acc+=v;});
+ h+=`<text x="85" y="82" text-anchor="middle" font-family="Inter" font-weight="700" font-size="30" fill="#0d1b2a">364</text><text x="85" y="104" text-anchor="middle" font-family="Inter" font-size="13" fill="#7a8694">contrôles</text>`;
+ $('#donut').innerHTML=h;})();
+
+// S5 pipeline pills
+const STAGES=['Brouillon','Préparation','En cours','Attente de preuves','Validation','Clôturée','Archivée'];
+STAGES.forEach((s,i)=>{const x=210+i*250;$('#pipe').insertAdjacentHTML('beforeend',`<div class="stage-pill" id="sp${i}" style="left:${x}px;top:-46px">${s}</div>`)});
+$('#pipe').insertAdjacentHTML('beforeend',`<div class="abs" id="pipeT" style="left:210px;top:58px;font-size:16px;color:#7fa3ba;letter-spacing:.14em;font-weight:600">CYCLE DE VIE D'UNE CAMPAGNE</div>`);
+
+// S6 terminal script  [time, text-with-markup]
+const TERM=[
+ [0.0,'<span class="t-dim">$</span> nostra-agent collect <span class="t-b">--control</span> PCI-8.3 <span class="t-b">--target</span> ad.banque-atlas.local'],
+ [1.1,'<span class="t-dim">→ commande définie :</span> Get-ADDefaultDomainPasswordPolicy'],
+ [1.6,''],
+ [1.8,'  MinPasswordLength   <span class="t-dim">........</span> 12      <span class="t-ok">✓</span>  <span class="t-dim">exigé ≥ 12   (8.3.6)</span>'],
+ [2.2,'  ComplexityEnabled   <span class="t-dim">........</span> True    <span class="t-ok">✓</span>  <span class="t-dim">alpha + num  (8.3.6)</span>'],
+ [2.6,'  LockoutThreshold    <span class="t-dim">........</span> 10      <span class="t-ok">✓</span>  <span class="t-dim">exigé ≤ 10   (8.3.4)</span>'],
+ [3.0,'  MaxPasswordAge      <span class="t-dim">........</span> 120 j   <span class="t-ko">✗</span>  <span class="t-dim">exigé ≤ 90 j (8.3.9)</span>'],
+ [3.5,''],
+ [3.7,'<span class="t-dim">→ empreinte</span> sha256:9f2c41…a71e  <span class="t-dim">horodatée</span> 14/03/2027 10:42'],
+ [4.2,'<span class="t-dim">→ preuve rattachée aux exigences</span> 8.3.4 · 8.3.6 · 8.3.9'],
+ [4.8,''],
+ [5.0,'<span class="t-y">Résultat proposé : PARTIELLEMENT CONFORME</span>'],
+ [5.5,'<span class="t-b">⧗ en attente de validation par l\'auditeur</span>'],
+];
+function termRender(lt){ // lt local within terminal
+  let out='';
+  TERM.forEach(([t0,html],i)=>{
+    if(lt<t0) return;
+    const plain=html.replace(/<[^>]+>/g,''); const typing=i===0;
+    if(typing){ const n=Math.floor(clamp((lt-t0)/0.9)*plain.length); out+=typeTrunc(html,n)+(n<plain.length&&Math.floor(lt*3)%2?'▌':'')+'\n'; }
+    else out+=html+'\n';
+  });
+  const last=TERM.filter(x=>lt>=x[0]).length; if(last===TERM.length) out+= (Math.floor(lt*2.5)%2?'<span class="t-dim">$</span> ▌':'<span class="t-dim">$</span>');
+  $('#termpre').innerHTML=out;
+}
+function typeTrunc(html,n){let out='',c=0,i=0;while(i<html.length&&c<n){if(html[i]==='<'){const j=html.indexOf('>',i);out+=html.slice(i,j+1);i=j+1;continue;}out+=html[i];i++;c++;}
+  // close unclosed spans
+  const opens=(out.match(/<span/g)||[]).length,closes=(out.match(/<\/span>/g)||[]).length;return out+'</span>'.repeat(Math.max(0,opens-closes));}
+
+// S7 doc lines
+(function(){let h='';const W=[96,88,92,70, 94,90,85,60, 92,86,94,78,52, 90,95,72, 88,92,64];
+ const HL=[4,5,6,7,13,14,15];
+ W.forEach((w,i)=>{h+=`<div class="ln${HL.includes(i)?' hlx':''}" style="width:${w}%"></div>`; if(i===7)h+='<div style="font-weight:600;font-size:16px;margin:22px 0 4px">§ 4.3 — Verrouillage des comptes</div>'; if(i===12)h+='<div style="font-weight:600;font-size:16px;margin:22px 0 4px">§ 6.1 — Revue des accès</div>';});
+ $('#doclines').innerHTML=h;})();
+const JUST="La politique impose au moins 12 caractères combinant lettres et chiffres (§ 4.2, p. 3), avec verrouillage après 10 tentatives (§ 4.3). Les critères de l'exigence 8.3.6 sont satisfaits.";
+
+// S8 mapping
+const ML=[['1.2.1','Règles de flux réseau','#19c447'],['3.5.1','Chiffrement du PAN stocké','#19c447'],['8.3.6','Complexité des mots de passe','#19c447'],['8.4.2','MFA pour l\'accès au CDE','#f2b33d'],['10.2.1','Journaux d\'audit activés','#19c447'],['11.3.1','Scans de vulnérabilités internes','#ef4444']];
+const MR=[['NET-02','Filtrage des flux réseau'],['CRY-01','Protection des données carte'],['IAM-05','Authentification des accès'],['LOG-03','Traçabilité des opérations'],['VUL-01','Gestion des vulnérabilités']];
+const LINKS=[[0,0,'#19c447'],[1,1,'#19c447'],[2,2,'#f2b33d'],[3,2,'#1ba6d2'],[4,3,'#19c447'],[5,4,'#f2b33d']];
+const LY=i=>320+i*96, RY=i=>360+i*106;
+ML.forEach((m,i)=>$('#mapL').insertAdjacentHTML('beforeend',`<div class="mrow" id="ml${i}" style="left:170px;top:${LY(i)}px"><span class="id">${m[0]}</span><span class="lb">${m[1]}</span><span class="st" style="background:${m[2]}"></span></div>`));
+MR.forEach((m,i)=>$('#mapR').insertAdjacentHTML('beforeend',`<div class="mrow" id="mr${i}" style="left:1230px;top:${RY(i)}px"><span class="id" style="color:#a56a00">${m[0]}</span><span class="lb">${m[1]}</span><span class="st" id="mrs${i}" style="background:#e3e7ec"></span></div>`));
+$('#mapsvg').innerHTML=LINKS.map(([a,b,c],i)=>{const x1=690,y1=LY(a)+38,x2=1230,y2=RY(b)+38;return `<path id="lk${i}" d="M${x1},${y1} C${x1+260},${y1} ${x2-260},${y2} ${x2},${y2}" fill="none" stroke="${c}" stroke-width="3.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><circle id="lkd${i}" r="7" fill="${c}" cx="${x1}" cy="${y1}"/>`}).join('');
+const RSTAT=['#19c447','#19c447','#f2b33d','#19c447','#f2b33d'];
+
+// S9 chart
+const PTS=[['Audit initial',41],['Retest 1',58],['Retest 2',74],['Recertification',87]];
+(function(){const W=760,H=260,x=i=>20+i*(W-40)/3,y=v=>H-(v/100)*H+20;
+ let d=PTS.map((p,i)=>`${i?'L':'M'}${x(i)},${y(p[1])}`).join(' ');
+ let h=`<line x1="0" y1="${y(0)}" x2="${W}" y2="${y(0)}" stroke="rgba(255,255,255,.12)"/>`;
+ [25,50,75].forEach(v=>h+=`<line x1="0" y1="${y(v)}" x2="${W}" y2="${y(v)}" stroke="rgba(255,255,255,.06)" stroke-dasharray="4 6"/>`);
+ h+=`<path id="s9area" d="${d} L${x(3)},${y(0)} L${x(0)},${y(0)} Z" fill="url(#s9grad)" opacity="0"/>`;
+ h+=`<defs><linearGradient id="s9grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1ba6d2" stop-opacity=".35"/><stop offset="1" stop-color="#1ba6d2" stop-opacity="0"/></linearGradient></defs>`;
+ h+=`<path id="s9line" d="${d}" fill="none" stroke="#7fd6f5" stroke-width="4" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`;
+ PTS.forEach((p,i)=>h+=`<g id="s9p${i}" opacity="0"><circle cx="${x(i)}" cy="${y(p[1])}" r="9" fill="#061a2e" stroke="${scoreColor(p[1])}" stroke-width="4"/><text x="${x(i)}" y="${y(p[1])-22}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="20" fill="#fff">${p[1]}%</text><text x="${x(i)}" y="${y(0)+34}" text-anchor="middle" font-family="Inter" font-size="16" fill="#9fbdd1">${p[0]}</text></g>`);
+ $('#s9chart').innerHTML=h;})();
+
+// S10 excel grid
+(function(){const rows=[['1.2.1','Flux réseau','C'],['3.5.1','Chiffrement PAN','C'],['6.4.3','Scripts paiement','P'],['8.3.6','Mots de passe','C'],['8.3.9','Rotation MDP','NC'],['8.4.2','MFA CDE','P'],['9.4.7','Supports','NA'],['10.2.1','Journaux','C'],['11.3.1','Scans internes','NC'],['12.10.1','Incidents','C']];
+ const col={C:['#ddf9e5','#0d8a2c','Conforme'],P:['#fff1d6','#a56a00','Partiel'],NC:['#fde4e4','#c22','Non conf.'],NA:['#eef0f3','#5b6775','N/A']};
+ let h='';rows.forEach(r=>{const c=col[r[2]];h+=`<div style="padding:9px 12px;border-bottom:1px solid #eef0f3;font-family:Mono;color:#0f86b3">${r[0]}</div><div style="padding:9px 8px;border-bottom:1px solid #eef0f3;color:#3a4756">${r[1]}</div><div style="padding:6px 8px;border-bottom:1px solid #eef0f3"><span style="background:${c[0]};color:${c[1]};padding:3px 8px;border-radius:6px;font-weight:600;font-size:12px">${c[2]}</span></div>`});
+ $('#xlsgrid').innerHTML=h;})();
+
+// S11 chips
+const SCH=[['lock','Isolation physique par organisation'],['cpu','IA 100 % locale'],['key','Connexion sans mot de passe · OTP'],['bug','Antivirus sur chaque preuve'],['hash','Empreinte SHA-256 des preuves'],['list','Journal d\'audit complet'],['users','RBAC contextuel'],['shield','Secrets dans un coffre OpenBao'],['box','On-premise · Docker']];
+SCH.forEach(([k,t],i)=>$('#schips').insertAdjacentHTML('beforeend',`<div class="schip" id="sch${i}"><span class="ic">${ic(k,'#7fd6f5')}</span>${t}</div>`));
+$('#rings').innerHTML=[0,1,2].map(i=>`<circle class="ring" cx="0" cy="0" r="200" fill="none" stroke="#1ba6d2" stroke-width="2"/>`).join('');
+
+// logos
+const L3=logo($('#s3logo')), L9=logo($('#s9logo')), L11=logo($('#s11logo')), L13=logo($('#s13logo'));
+
+/* ======================= TIMELINE ======================= */
+const S=[]; function scene(id,start,end,fn,{wipe=null,fade=0}={}){S.push({el:$('#'+id),start,end,fn,wipe,fade});}
+const cursor=$('#cursor'), ripple=$('#ripple');
+let cursorUsed=false;
+function cur(x,y,o=1,click=0){cursorUsed=true;tf(cursor,{x,y,o,s:1-click*.15});}
+function rip(x,y,k){ripple.style.left=x+'px';ripple.style.top=y+'px';ripple.style.opacity=k>0&&k<1?(1-k):0;ripple.style.transform=`scale(${.3+k*1.4})`;}
+function chap(sc,lt){const c=$('.chap',sc);if(!c)return;const a=EP(lt,.5,1.5);tf(c,{x:(1-a)*-30,o:a});$('i',c).style.transform=`scaleX(${EP(lt,.8,1.8)})`;}
+
+// S1 — intro
+scene('s1',0,7.8,lt=>{
+  words('#s1a',lt,.5,{st:.09,d:1.1,out:3.2,od:.7});
+  words('#s1b',lt,3.7,{st:.12,d:1.2,out:6.4,od:.6});
+  const b=$('#s1b');tf(b,{s:1+lt*.006});
+});
+// S2 — problème
+scene('s2',7,15.6,lt=>{
+  chap($('#s2'),lt);
+  const col=EP(lt,6.6,7.9,E.in); // collapse
+  words('#s2h',lt,.6,{st:.06,d:1.1});
+  ['#st1','#st2','#st3'].forEach((s,i)=>{const a=EP(lt,2.4+i*.25,3.6+i*.25);tf($(s),{y:(1-a)*40,o:a*(1-col)});});
+  const n1=Math.round(lerp(0,350,EP(lt,2.4,4.2,E.out)));$('#st1 .n').firstChild.textContent=n1;
+  tf($('#s2h'),{o:1-col,blur:col*8});
+  const fr=[['#fx',0,-3],['#fm',.3,4],['#fc1',.6,-6],['#fc2',.8,5],['#fc3',1,-4],['#fc4',1.2,6],['#fc5',1.4,8]];
+  fr.forEach(([s,d,r],i)=>{const el=$(s);const a=EP(lt,.4+d,1.6+d,E.out5);
+    const fl=Math.sin(lt*.9+i*1.7)*10, dr=lt*(i%2?-4:4);
+    const box=el.getBoundingClientRect?{l:parseFloat(el.style.left),t:parseFloat(el.style.top)}:{l:0,t:0};
+    const cx=960-(box.l+(el.offsetWidth/2)), cy=540-(box.t+(el.offsetHeight/2));
+    tf(el,{x:(1-a)*120+dr+cx*col,y:(1-a)*60+fl+cy*col,r:r*(1-col*2)+(1-a)*8+col*40*(i%2?1:-1),s:(.9+.1*a)*(1-col*.92),o:a*(1-EP(lt,7.4,7.9)),blur:col*6});});
+  $('#s2').style.backgroundColor=rgbMix('f5f3ee','061a2e',EP(lt,7.2,8.3,E.inOut));
+  $('#s2').style.backgroundImage=lt>7.2?'none':'';
+},{wipe:[960,540]});
+// S3 — logo reveal
+scene('s3',14.9,22.8,lt=>{
+  const f=EP(lt,0,.25)*(1-EP(lt,.25,1.1,E.out));tf($('#flash'),{s:1+lt*40,o:f});
+  const gp=EP(lt,.3,1.9,E.inOut), cp=EP(lt,1.6,2.4,E.out), glow=EP(lt,1.8,2.3)*(1-EP(lt,2.6,4))*.9+.15*EP(lt,2.4,3);
+  L3.set(gp,cp,glow);
+  const ls=$$('#s3wm .lt');ls.forEach((l,i)=>{const a=EP(lt,2.2+i*.07,3.2+i*.07);tf(l,{y:(1-a)*80,o:a,blur:(1-a)*10});});
+  $$('#s3tag span').forEach((l,i)=>{const a=EP(lt,3.1+i*.18,4.0+i*.18);tf(l,{y:(1-a)*24,o:a});});
+  words('#s3sub',lt,4.3,{st:.05,d:1.0});
+  const out=EP(lt,6.8,7.9,E.inOut);
+  const lx=(1-EP(lt,.3,2.6,E.inOut))*290; // logo slides from center to its place
+  tf($('#s3logo'),{x:lx,s:1+(1-EP(lt,.3,2.2))*.25});
+  tf($('#lockup'),{s:1+lt*.008+out*.12,o:1-out,blur:out*10});
+  tf($('#s3sub'),{o:1-out,y:-out*20});
+},{fade:.5});
+// S4 — dashboard
+scene('s4',22,34.8,lt=>{
+  chap($('#s4'),lt);words('#s4h',lt,.4,{st:.06});
+  const w=$('#s4win');const a=EP(lt,.5,2.2,E.out5);const push=EP(lt,7.6,11.5,E.inOut);
+  tf(w,{y:(1-a)*500-push*140,rx:(1-a)*28,s:.98+push*.12,x:push*-60,o:EP(lt,.5,1)});
+  $$('.s4k').forEach((k,i)=>{const b=EP(lt,1.6+i*.12,2.6+i*.12);tf(k,{y:(1-b)*30,o:b});});
+  const c=EP(lt,2.0,4.4,E.out);
+  $('#k1').textContent=Math.round(87*c);$('#k1ring').style.strokeDashoffset=100-87*c;
+  $('#k2').textContent=Math.round(312*c);$('#k3').textContent=Math.round(14*c);$('#k4').textContent=Math.round(1284*c).toLocaleString('fr-FR');
+  $$('.s4c').forEach((k,i)=>{const b=EP(lt,2.2+i*.15,3.2+i*.15);tf(k,{y:(1-b)*30,o:b});});
+  $$('.bar').forEach((b,i)=>{b.style.transform=`scaleY(${EP(lt,2.6+i*.06,3.8+i*.06,E.out5)})`;});
+  $$('.dseg').forEach((s,i)=>{const k=EP(lt,2.8,4.2,E.inOut);const st=+s.dataset.a,l=+s.dataset.l;const shown=clamp(k-st,0,l);s.setAttribute('stroke-dasharray',`${shown} 1`);s.setAttribute('stroke-dashoffset',`${-st}`);});
+  $$('#actcard .act').forEach((r,i)=>{const b=EP(lt,4+i*.35,5+i*.35);tf(r,{x:(1-b)*40,o:b});});
+  tf($("#s4h"),{o:1-EP(lt,7.4,8.4,E.inOut),y:-EP(lt,7.4,8.6,E.inOut)*30});
+},{wipe:[960,1080]});
+// S5 — clients
+scene('s5',34,44.8,lt=>{
+  chap($('#s5'),lt);words('#s5h',lt,.5,{st:.08});words('#s5p',lt,1.2,{st:.025,d:.9});
+  ['#cc1','#cc2','#cc3'].forEach((s,i)=>{const a=EP(lt,1+i*.25,2.4+i*.25);const fl=Math.sin(lt*.8+i)*6;
+    tf($(s),{x:(1-a)*300,y:fl,ry:-16+(1-a)*-30,o:a,blur:(1-a)*6});});
+  const pa=EP(lt,3.2,4.2);tf($('#pipe'),{o:pa,y:(1-pa)*30});
+  const pk=EP(lt,4.2,9.6,E.inOut);const x=210+pk*1500;
+  $('#pipeLine').setAttribute('x2',x);$('#pipeDot').setAttribute('cx',x);
+  STAGES.forEach((s,i)=>{const sx=210+i*250;const on=x>=sx-2;const el=$('#sp'+i);
+    el.style.background=on?'rgba(25,224,74,.14)':'rgba(255,255,255,.06)';el.style.borderColor=on?'rgba(25,224,74,.6)':'rgba(255,255,255,.16)';el.style.color=on?'#a8f5bd':'#cfe6f2';
+    const a=EP(lt,3.3+i*.08,4.1+i*.08);el.style.opacity=a;el.style.transform=`translateX(-50%) translateY(${(1-a)*16}px)`;});
+},{wipe:[1500,200]});
+// S6 — méthodes
+scene('s6',44,58.8,lt=>{
+  chap($('#s6'),lt);words('#s6h',lt,.4,{st:.06});
+  const k=EP(lt,4.2,5.6,E.inOut); // grid -> list
+  for(let i=0;i<4;i++){const el=$('#m'+i);const a=EP(lt,1+i*.2,2.2+i*.2);
+    const A={x:120+i*425,y:330,w:405,h:400}, B={x:120,y:270+i*178,w:580,h:160};
+    el.style.left=lerp(A.x,B.x,k)+'px';el.style.top=lerp(A.y,B.y,k)+'px';el.style.width=lerp(A.w,B.w,k)+'px';el.style.height=lerp(A.h,B.h,k)+'px';
+    const hi=i===0;const dim=k*(hi?0:.55);
+    tf(el,{y:(1-a)*60,o:a*(1-dim)});
+    el.style.borderColor=hi&&k>0?`rgba(15,134,179,${k})`:'';el.style.boxShadow=hi&&k>0?`0 0 0 ${2*k}px rgba(15,134,179,${k*.6}), 0 30px 60px -30px rgba(13,27,42,.3)`:'';
+    $('.tt',el).style.marginTop=lerp(58,16,k)+'px';$('.tt',el).style.fontSize=lerp(30,25,k)+'px';$('.dd',el).style.fontSize=lerp(18,16,k)+'px';$('.dd',el).style.marginTop=lerp(14,6,k)+'px';
+    $('.ico',el).style.transform=`scale(${lerp(1,.8,k)})`;$('.dd',el).style.paddingRight=k*60+'px';}
+  const ta=EP(lt,5.2,6.4);tf($('#term'),{x:(1-ta)*200,o:ta,ry:(1-ta)*-12});
+  termRender(Math.max(0,lt-6.3));
+},{wipe:[200,900]});
+// S7 — IA
+scene('s7',58,72.8,lt=>{
+  chap($('#s7'),lt);words('#s7h',lt,.4,{st:.08});
+  const da=EP(lt,.8,2);tf($('#doc'),{y:(1-da)*80,o:da,rx:(1-da)*10});
+  for(let i=0;i<4;i++){const el=$('#sc'+i);const a=EP(lt,1.2+i*.12,2+i*.12);tf(el,{y:(1-a)*20,o:a});
+    const t0=2.2+i*.9,p=P(lt,t0,t0+.9);$('.pb',el).style.width=(p*100)+'%';const done=p>=1;
+    const ck=$('.ck',el);ck.style.background=done?'#19e04a':'transparent';ck.style.borderColor=done?'#19e04a':'#4a6a80';ck.textContent=done?'✓':'';
+    el.style.borderColor=p>0&&!done?'rgba(25,224,74,.5)':'';}
+  const sp=P(lt,2.4,5.6);$('#scan').style.top=(lerp(-120,700,E.inOut(sp)))+'px';$('#scan').style.opacity=sp>0&&sp<1?1:0;
+  $$('#doclines .hlx').forEach((l,i)=>{const h=EP(lt,3.4+i*.12,3.9+i*.12);l.style.background=rgbMix('e3e7ec','b7ecc9',h);});
+  const va=EP(lt,5.4,6.6);tf($('#verdict'),{x:(1-va)*120,o:va,ry:(1-va)*-10});
+  const bb=EP(lt,6.2,6.8,E.back);tf($('#vbadge'),{s:bb,o:bb});
+  const cf=EP(lt,6.2,7.4,E.out);$('#conf').textContent=(0.92*cf).toFixed(2).replace('.',',');$('#confbar').style.width=(92*cf)+'%';
+  const n=Math.floor(clamp((lt-6.6)/3.0)*JUST.length);$('#just').textContent=JUST.slice(0,n)+(n>0&&n<JUST.length?'▍':'');
+  $$('#cites .cite').forEach((c,i)=>{const a=EP(lt,9.6+i*.2,10.3+i*.2);tf(c,{y:(1-a)*12,o:a});});
+  // cursor → Valider
+  const vx=800+1000-40-90, vy=330+640-36-30; // approx button centre
+  const ca=EP(lt,9.8,11.0,E.inOut);const click=P(lt,11.0,11.15)-P(lt,11.15,11.35);
+  if(lt>9.6&&lt<13.5) cur(lerp(1500,vx,ca),lerp(1050,vy,ca),EP(lt,9.6,10)*(1-EP(lt,12.6,13.2)),Math.max(0,click));
+  rip(vx,vy,P(lt,11.05,11.7));
+  const sa=EP(lt,11.2,11.7);$('#vstamp').style.opacity=sa;$('#vbtns').style.opacity=1-sa;$('#vstamp').style.transform=`scale(${.96+.04*sa})`;
+  const la=EP(lt,11.8,12.8);tf($('#s7local'),{y:(1-la)*-20,o:la});
+},{wipe:[960,540]});
+// S8 — mapping
+scene('s8',72,83.8,lt=>{
+  chap($('#s8'),lt);words('#s8h',lt,.4,{st:.06});
+  [['#ch1',.9],['#ch2',1.1]].forEach(([s,d])=>{const a=EP(lt,d,d+.8);tf($(s),{y:(1-a)*14,o:a})});
+  ML.forEach((m,i)=>{const a=EP(lt,1+i*.1,1.9+i*.1);tf($('#ml'+i),{x:(1-a)*-60,o:a});});
+  MR.forEach((m,i)=>{const a=EP(lt,1.3+i*.1,2.2+i*.1);tf($('#mr'+i),{x:(1-a)*60,o:a});});
+  LINKS.forEach(([a,b],i)=>{const t0=2.8+i*.45,p=EP(lt,t0,t0+1.1,E.inOut);const pth=$('#lk'+i);pth.style.strokeDashoffset=1-p;
+    const L=pth.getTotalLength();const pt=pth.getPointAtLength(L*p);const d=$('#lkd'+i);d.setAttribute('cx',pt.x);d.setAttribute('cy',pt.y);d.style.opacity=p>0?1:0;
+    if(p>=1){const s=$('#mrs'+b);s.style.background=RSTAT[b];}
+  });
+  MR.forEach((m,i)=>{const used=LINKS.filter(l=>l[1]===i).map((l,k)=>LINKS.indexOf(l));const done=used.some(u=>lt>=2.8+u*.45+1.1);if(!done)$('#mrs'+i).style.background='#e3e7ec';
+    const pulse=used.reduce((m,u)=>Math.max(m,1-Math.abs(lt-(2.8+u*.45+1.1))*3),0);$('#mr'+i).style.boxShadow=pulse>0?`0 0 0 ${pulse*4}px rgba(27,166,210,${pulse*.35}),0 14px 30px -20px rgba(13,27,42,.3)`:'';});
+  const la=EP(lt,5.6,6.6);tf($('#mapLegend'),{o:la,y:(1-la)*14});
+  const ca=EP(lt,6,7);tf($('#cov'),{o:ca,y:(1-ca)*20});$('#covn').textContent=Math.round(72*EP(lt,6,8.4,E.out));
+},{wipe:[1800,100]});
+// S9 — remédiation
+scene('s9',83,93.8,lt=>{
+  chap($('#s9'),lt);words('#s9h',lt,.4,{st:.06});
+  for(let i=0;i<3;i++){const a=EP(lt,.8+i*.12,1.8+i*.12);tf($('#kc'+i),{y:(1-a)*40,o:a});}
+  // card positions: [col,row] start -> end
+  const colX=c=>138+c*270, rowY=r=>330+r*150;
+  const KP=[[[0,0],[0,0]],[[0,1],[1,1]],[[1,0],[2,1]],[[1,1],[1,0]],[[2,0],[2,0]]];
+  const mv=[null,EP(lt,5.2,6.2,E.inOut),EP(lt,3.4,4.4,E.inOut),EP(lt,3.4,4.4,E.inOut),null];
+  // order: kk2 (col1 row0) -> done; kk3 moves up in col1; kk1 todo->in progress later
+  KP.forEach(([s,e],i)=>{const el=$('#kk'+i);const a=EP(lt,1.3+i*.12,2.3+i*.12);const k=mv[i]??0;
+    const lift=Math.sin(Math.PI*k);
+    el.style.left=lerp(colX(s[0]),colX(e[0]),k)+'px';el.style.top=lerp(rowY(s[1]),rowY(e[1]),k)+'px';
+    tf(el,{y:(1-a)*30-lift*24,r:lift*-4,s:1+lift*.06,o:a});el.style.zIndex=lift>0?5:1;
+    if(i===2){const g=P(lt,4.4,4.6)*(1-P(lt,5.2,6));el.style.boxShadow=g>0?`0 0 0 ${3*g}px #19e04a, 0 20px 40px -20px rgba(0,0,0,.6)`:'';}
+  });
+  $('#kn0').textContent=lt>6.2?1:2;$('#kn1').textContent=lt>4.4&&lt<=6.2?1:2;$('#kn2').textContent=lt>4.4?2:1;
+  const sa=EP(lt,1,2.2);tf($('#s9score'),{o:sa,x:(1-sa)*60});
+  const ch=EP(lt,1.6,2.4);$('#s9chart').style.opacity=ch;
+  const lp=P(lt,2.4,8.4);const seg=lp*3;$('#s9line').style.strokeDashoffset=1-E.sine(lp);
+  $('#s9area').setAttribute('opacity',(EP(lt,7.8,9)*.9).toFixed(2));
+  PTS.forEach((p,i)=>{const a=EP(lt,2.4+i*2-.1,2.9+i*2);$('#s9p'+i).setAttribute('opacity',a.toFixed(3));});
+  // score follows the line
+  const idx=Math.min(2,Math.floor(seg));const fr=E.inOut(clamp(seg-idx));
+  const sc=lp<=0?41:lerp(PTS[idx][1],PTS[Math.min(3,idx+1)][1],fr);
+  $('#s9n').textContent=Math.round(sc);L9.set(1,1,.35,scoreColor(sc));
+},{wipe:[400,1000]});
+// S10 — rapports
+scene('s10',93,101.8,lt=>{
+  chap($('#s10'),lt);words('#s10h',lt,.4,{st:.08});
+  const ba=EP(lt,.8,1.6,E.back);const gone=EP(lt,3.9,4.5,E.inOut);
+  tf($('#genbtn'),{s:ba*(1-gone*.3),o:Math.min(EP(lt,.8,1.2),1-gone)});
+  const cx=960,cy=542;const ca=EP(lt,.9,2.0,E.inOut);const click=P(lt,2.0,2.12)-P(lt,2.12,2.3);
+  if(lt>.8&&lt<3.4) cur(lerp(1350,cx+40,ca),lerp(900,cy+10,ca),EP(lt,.8,1.1)*(1-EP(lt,2.8,3.3)),Math.max(0,click));
+  rip(cx,cy,P(lt,2.05,2.7));
+  const gp=P(lt,2.2,3.9);$('#genbar').style.width=(E.inOut(gp)*100)+'%';$('#genlbl').textContent=gp<=0?'⤓ Générer le rapport':gp<1?`Génération… ${Math.round(gp*100)} %`:'✓ Rapport généré';
+  const steps=['Consolidation des résultats validés','Calcul des KPI et des tendances','Mise en page aux couleurs MNA'];
+  $('#genstep').textContent=gp>0&&gp<1?steps[Math.min(2,Math.floor(gp*3))]+'…':'';$('#genstep').style.opacity=1-gone;
+  [0,1,2].forEach(i=>{const a=EP(lt,4.1+(i===1?0:.18),5.3+(i===1?0:.18),E.out5);const dx=(1-a)*(i===0?430:i===2?-430:0);
+    const fl=Math.sin(lt*1.1+i*2)*6;
+    tf($('#pg'+i),{x:dx,y:(1-a)*120+fl+(i===1?-10:0),r:(i-1)*(1-a)*-12+(i-1)*a*2.5,s:(i===1?1.06:.96)*(.85+.15*a),o:a});
+    const la=EP(lt,5.2+i*.12,6+i*.12);tf($('#pl'+i),{y:(1-la)*14,o:la});});
+},{wipe:[960,540]});
+// S11 — sécurité
+scene('s11',101,110.8,lt=>{
+  chap($('#s11'),lt);words('#s11h',lt,.4,{st:.1});
+  const la=EP(lt,.8,2);tf($('#s11core'),{s:.8+.2*la,o:la});L11.set(EP(lt,.8,2.2,E.inOut),EP(lt,1.9,2.6),.3+.2*Math.sin(lt*2));
+  $$('#rings .ring').forEach((r,i)=>{const ph=((lt*.45+i/3)%1);r.setAttribute('r',150+ph*330);r.setAttribute('opacity',(lt>1.5?(1-ph)*.35:0).toFixed(3));});
+  SCH.forEach((c,i)=>{const ang=(-90+i*40+lt*2.2)*Math.PI/180;const rx=660,ry=300;const x=960+rx*Math.cos(ang),y=600+ry*Math.sin(ang);
+    const a=EP(lt,2+i*.16,3+i*.16);const el=$('#sch'+i);el.style.left=x+'px';el.style.top=y+'px';
+    el.style.opacity=a;el.style.transform=`translate(-50%,-50%) scale(${.8+.2*a})`;});
+},{wipe:[960,600]});
+// S12 — modes
+scene('s12',110,117.8,lt=>{
+  chap($('#s12'),lt);words('#s12h',lt,.4,{st:.07});
+  [0,1].forEach(i=>{const a=EP(lt,1+i*.3,2.3+i*.3);tf($('#md'+i),{y:(1-a)*120+Math.sin(lt+i*2)*5,o:a,rx:(1-a)*14});
+    $$('.tags span',$('#md'+i)).forEach((t,j)=>{const b=EP(lt,2.4+i*.3+j*.1,3.2+i*.3+j*.1);tf(t,{y:(1-b)*12,o:b});});});
+},{wipe:[1400,700]});
+// S13 — finale
+scene('s13',117,127,lt=>{
+  words('#fw0',lt,.5,{st:.1,d:.9,out:1.6,od:.5});
+  words('#fw1',lt,2.0,{st:.1,d:.9,out:3.1,od:.5});
+  words('#fw2',lt,3.5,{st:.1,d:.9,out:4.8,od:.5});
+  const la=EP(lt,5.1,6.2);
+  L13.set(EP(lt,5.0,6.3,E.inOut),EP(lt,5.9,6.6),EP(lt,6,6.5)*(1-EP(lt,6.6,7.6))*.9+.15);
+  tf($('#flock'),{o:EP(lt,5,5.4),s:1.04-.04*la});
+  $$('#flock .wordmark, #flock .tagline').forEach((e,i)=>{const a=EP(lt,5.8+i*.3,6.8+i*.3);tf(e,{y:(1-a)*30,o:a,blur:(1-a)*8});});
+  const sa=EP(lt,7,7.8);tf($('#fsub'),{o:sa,y:(1-sa)*14});const ma=EP(lt,7.5,8.3);tf($('#fmna'),{o:ma});
+},{wipe:[960,540]});
+const DUR=127;
+
+function render(t){
+  cursorUsed=false; ripple.style.opacity=0;
+  S.forEach(sc=>{
+    const on=t>=sc.start&&t<sc.end; sc.el.style.display=on?'block':'none'; if(!on) return;
+    const lt=t-sc.start;
+    if(sc.wipe){const k=EP(lt,0,1.1,E.inOut);sc.el.style.clipPath=k<1?`circle(${(k*2300).toFixed(1)}px at ${sc.wipe[0]}px ${sc.wipe[1]}px)`:'none';}
+    if(sc.fade){sc.el.style.opacity=EP(lt,0,sc.fade,E.inOut);}
+    const bg=$('.bgfx',sc.el); if(bg) bg.style.transform=`rotate(${(t*1.2).toFixed(2)}deg) scale(1.05)`;
+    sc.fn(lt);
+  });
+  if(!cursorUsed) cursor.style.opacity=0;
+  $('#fade').style.opacity=EP(t,DUR-1.2,DUR-.1,E.inOut)+ (1-EP(t,0,.6));
+}
+
+/* ======================= PLAYBACK ======================= */
+const params=new URLSearchParams(location.search);
+const RENDER=params.has('render');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${s})`;}
+window.seek=t=>render(t); window.DUR=DUR;
+if(RENDER){ $('#hud').remove(); document.body.style.background='#000'; }
+else{
+  fit(); addEventListener('resize',fit);
+  let t0=performance.now()-(+params.get('t')||0)*1000, paused=false, pt=0;
+  addEventListener('keydown',e=>{
+    if(e.code==='Space'){paused=!paused; if(!paused) t0=performance.now()-pt*1000;}
+    if(e.code==='ArrowRight'){t0-=5000} if(e.code==='ArrowLeft'){t0+=5000}
+    if(e.code==='KeyR'){t0=performance.now()}
+  });
+  const loop=()=>{ if(!paused){pt=(performance.now()-t0)/1000; if(pt>DUR+1){t0=performance.now();pt=0;}}
+    render(pt); $('#hud').textContent=`${pt.toFixed(1)}s / ${DUR}s  ·  espace = pause · ← → = ±5 s · R = début`; requestAnimationFrame(loop);};
+  document.fonts.ready.then(loop);
+}
+</script>
+</body>
+</html>

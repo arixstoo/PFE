@@ -24,43 +24,65 @@
 \contentsline {section}{\numberline {2.1}Introduction}{7}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Foundations of Compliance Auditing}{7}{section.2.2}%
 \contentsline {subsection}{\numberline {2.2.1}Information Security and Cybersecurity}{7}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Security Standards, Frameworks, and Regulations}{7}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.2}Security Standards, Frameworks, and Regulations}{8}{subsection.2.2.2}%
 \contentsline {subsection}{\numberline {2.2.3}Requirements and Security Controls}{8}{subsection.2.2.3}%
 \contentsline {subsection}{\numberline {2.2.4}Compliance and Conformity}{8}{subsection.2.2.4}%
-\contentsline {subsection}{\numberline {2.2.5}Information Security Audit}{8}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.2.5}Information Security Audit}{9}{subsection.2.2.5}%
 \contentsline {subsection}{\numberline {2.2.6}Audit Evidence}{9}{subsection.2.2.6}%
 \contentsline {subsection}{\numberline {2.2.7}Gap Analysis, Findings, and Remediation}{9}{subsection.2.2.7}%
 \contentsline {subsection}{\numberline {2.2.8}Payment Card Data and the Cardholder Data Environment}{9}{subsection.2.2.8}%
-\contentsline {section}{\numberline {2.3}Payment Card Industry Data Security Standard (PCI DSS)}{9}{section.2.3}%
-\contentsline {section}{\numberline {2.4}The GIE Monétique Security Reference Framework}{10}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Cross-Mapping between Reference Frameworks}{10}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Compliance Assessment Process and Its Limitations}{10}{section.2.6}%
-\contentsline {section}{\numberline {2.7}Artificial Intelligence for Compliance Auditing}{10}{section.2.7}%
-\contentsline {section}{\numberline {2.8}Conclusion}{10}{section.2.8}%
-\contentsline {chapter}{\numberline {3}Comparative Study \ph {title to be defined}}{11}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Introduction}{11}{section.3.1}%
-\contentsline {section}{\numberline {3.2}\ph {Comparative study sections to be defined}}{11}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Conclusion}{11}{section.3.3}%
-\contentsline {chapter}{\numberline {4}System Design and Architecture of Audit Nostra}{12}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Introduction}{12}{section.4.1}%
-\contentsline {section}{\numberline {4.2}\ph {System design sections to be defined}}{12}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Conclusion}{12}{section.4.3}%
-\contentsline {chapter}{\numberline {5}Implementation of Audit Nostra}{13}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Introduction}{13}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Implementation Environment}{13}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Hardware Setup}{13}{subsection.5.2.1}%
-\contentsline {paragraph}{Target server requirements.}{13}{paragraph*.12}%
-\contentsline {subsection}{\numberline {5.2.2}Programming Languages}{15}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Software Technologies and Libraries}{16}{subsection.5.2.3}%
-\contentsline {section}{\numberline {5.3}Implemented Architecture and Dataflow}{19}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Modules Implementation}{19}{section.5.4}%
-\contentsline {section}{\numberline {5.5}User Interface Implementation}{19}{section.5.5}%
-\contentsline {section}{\numberline {5.6}Security Mechanisms}{19}{section.5.6}%
-\contentsline {section}{\numberline {5.7}System Deployment}{20}{section.5.7}%
-\contentsline {section}{\numberline {5.8}Testing and Validation}{20}{section.5.8}%
-\contentsline {section}{\numberline {5.9}Implementation Challenges}{20}{section.5.9}%
-\contentsline {section}{\numberline {5.10}Future Work}{20}{section.5.10}%
-\contentsline {section}{\numberline {5.11}Conclusion}{20}{section.5.11}%
-\contentsline {chapter}{General Conclusion}{21}{chapter*.18}%
-\contentsline {chapter}{Bibliography}{22}{chapter*.19}%
-\contentsline {chapter}{\numberline {A}\ph {Appendix title to be defined}}{25}{appendix.A}%
+\contentsline {section}{\numberline {2.3}Payment Card Industry Data Security Standard (PCI DSS)}{10}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Origin and Scope}{10}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Structure of the Standard}{10}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Evolution from Version 3.2.1 to Version 4.0.1}{12}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}Validation of Compliance}{12}{subsection.2.3.4}%
+\contentsline {section}{\numberline {2.4}The GIE Monétique Security Reference Framework}{13}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}The GIE Monétique}{13}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}The Security Framework}{13}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Algerian Regulatory Context}{14}{subsection.2.4.3}%
+\contentsline {section}{\numberline {2.5}Cross-Mapping between Reference Frameworks}{15}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Compliance Assessment Process and Its Limitations}{16}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}General Audit Process}{16}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Current Assessment Practice at MNA}{16}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Limitations of the Current Process}{17}{subsection.2.6.3}%
+\contentsline {section}{\numberline {2.7}Artificial Intelligence for Compliance Auditing}{19}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Large Language Models and Retrieval-Augmented Generation}{19}{subsection.2.7.1}%
+\contentsline {subsection}{\numberline {2.7.2}Applications to Compliance}{19}{subsection.2.7.2}%
+\contentsline {subsection}{\numberline {2.7.3}Risks and Constraints}{19}{subsection.2.7.3}%
+\contentsline {section}{\numberline {2.8}Conclusion}{20}{section.2.8}%
+\contentsline {chapter}{\numberline {3}Comparative Study of Compliance Tools and Research Works}{21}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{21}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Evaluation Criteria}{21}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Families of Existing Solutions}{22}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Comparative Analysis of the Selected Tools}{22}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Research Works on AI-Assisted Compliance}{25}{section.3.5}%
+\contentsline {paragraph}{LLM judgment on documentary evidence.}{25}{paragraph*.19}%
+\contentsline {paragraph}{Agents and auditor validation.}{26}{paragraph*.20}%
+\contentsline {paragraph}{Predefined commands for technical settings.}{26}{paragraph*.21}%
+\contentsline {paragraph}{Citations and number of passages.}{26}{paragraph*.22}%
+\contentsline {paragraph}{Prompt injection.}{26}{paragraph*.23}%
+\contentsline {section}{\numberline {3.6}Positioning of Audit Nostra}{26}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Conclusion}{27}{section.3.7}%
+\contentsline {chapter}{\numberline {4}System Design and Architecture of Audit Nostra}{28}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{28}{section.4.1}%
+\contentsline {section}{\numberline {4.2}\ph {System design sections to be defined}}{28}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Conclusion}{28}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Implementation of Audit Nostra}{29}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{29}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Implementation Environment}{29}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Hardware Setup}{29}{subsection.5.2.1}%
+\contentsline {paragraph}{Target server requirements.}{29}{paragraph*.26}%
+\contentsline {subsection}{\numberline {5.2.2}Programming Languages}{31}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Software Technologies and Libraries}{32}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Implemented Architecture and Dataflow}{35}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Modules Implementation}{35}{section.5.4}%
+\contentsline {section}{\numberline {5.5}User Interface Implementation}{35}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Security Mechanisms}{35}{section.5.6}%
+\contentsline {section}{\numberline {5.7}System Deployment}{36}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Testing and Validation}{36}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Implementation Challenges}{36}{section.5.9}%
+\contentsline {section}{\numberline {5.10}Future Work}{36}{section.5.10}%
+\contentsline {section}{\numberline {5.11}Conclusion}{36}{section.5.11}%
+\contentsline {chapter}{General Conclusion}{37}{chapter*.32}%
+\contentsline {chapter}{Bibliography}{38}{chapter*.33}%
+\contentsline {chapter}{\numberline {A}\ph {Appendix title to be defined}}{43}{appendix.A}%

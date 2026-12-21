@@ -32,6 +32,8 @@
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{tocbibind}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
 \usepackage[hidelinks]{hyperref}
 
 \renewcommand{\arraystretch}{1.25}
@@ -177,15 +179,18 @@ ACID & Atomicity, Consistency, Isolation, Durability \\
 AD & Active Directory \\
 AGPL & GNU Affero General Public License \\
 AI & Artificial Intelligence \\
+ANPDP & Autorité Nationale de Protection des Données à caractère Personnel \\
 AOC & Attestation of Compliance \\
 API & Application Programming Interface \\
 ASV & Approved Scanning Vendor \\
 ASVS & Application Security Verification Standard \\
+ATM & Automated Teller Machine \\
 BCMS & Business Continuity Management System \\
 BSL & Business Source License \\
 CDE & Cardholder Data Environment \\
 CHD & Cardholder Data \\
 CI & Continuous Integration \\
+CIB & Carte Interbancaire \\
 CIS & Center for Internet Security \\
 COO & Chief Operating Officer \\
 CPU & Central Processing Unit \\
@@ -193,6 +198,7 @@ CSP & Customer Security Programme (SWIFT) \\
 CSRF & Cross-Site Request Forgery \\
 CSS & Cascading Style Sheets \\
 CSV & Comma-Separated Values \\
+DESV & Designated Entities Supplemental Validation \\
 DOCX & Office Open XML Word Document \\
 DORA & Digital Operational Resilience Act \\
 DRF & Django REST Framework \\
@@ -201,14 +207,15 @@ GB & Gigabyte \\
 GDPR & General Data Protection Regulation \\
 GIE & Groupement d'Intérêt Économique \\
 GPU & Graphics Processing Unit \\
+GRC & Governance, Risk and Compliance \\
 HNSW & Hierarchical Navigable Small World \\
 HSTS & HTTP Strict Transport Security \\
 HTML & HyperText Markup Language \\
 HTTP & HyperText Transfer Protocol \\
 HTTPS & HyperText Transfer Protocol Secure \\
+I/O & Input/Output \\
 IDOR & Insecure Direct Object Reference \\
 IEC & International Electrotechnical Commission \\
-I/O & Input/Output \\
 ISMS & Information Security Management System \\
 ISO & International Organization for Standardization \\
 IT & Information Technology \\
@@ -222,9 +229,12 @@ MIME & Multipurpose Internet Mail Extensions \\
 MNA & Mare Nostrum Advising \\
 NIS 2 & Network and Information Security Directive 2 \\
 NIST & National Institute of Standards and Technology \\
+NLP & Natural Language Processing \\
 OCR & Optical Character Recognition \\
+OLIR & Online Informative References \\
 ORM & Object-Relational Mapping \\
 OS & Operating System \\
+OSCAL & Open Security Controls Assessment Language \\
 OSINT & Open Source Intelligence \\
 OTP & One-Time Password \\
 OWASP & Open Worldwide Application Security Project \\
@@ -233,6 +243,8 @@ PCI DSS & Payment Card Industry Data Security Standard \\
 PCI SSC & Payment Card Industry Security Standards Council \\
 PDF & Portable Document Format \\
 PECB & Professional Evaluation and Certification Board \\
+POI & Point of Interaction \\
+POS & Point of Sale \\
 QSA & Qualified Security Assessor \\
 RAG & Retrieval-Augmented Generation \\
 RAM & Random Access Memory \\
@@ -250,6 +262,7 @@ SOC & Security Operations Center \\
 SPA & Single-Page Application \\
 SQL & Structured Query Language \\
 SSD & Solid-State Drive \\
+SSL & Secure Sockets Layer \\
 SWIFT & Society for Worldwide Interbank Financial Telecommunication \\
 TLS & Transport Layer Security \\
 TSX & TypeScript XML \\
@@ -391,7 +404,7 @@ This chapter presented the host organization, its geographic presence, structure
 \label{ch:fundamentals}
 
 \section{Introduction}
-\phsection
+The previous chapter presented the host organization and showed that compliance assessment against PCI DSS and the GIE Monétique requirements is one of its core activities. This chapter lays the theoretical foundations on which the rest of the work relies. It first defines the main notions of compliance auditing. It then presents the two reference frameworks addressed by the project, PCI DSS v4.0.1 and the GIE Monétique security framework, together with the Algerian regulatory context, and introduces the principle of cross-mapping between frameworks. It then describes how a compliance assessment is conducted, first in the general model of ISO 19011 and then in the current practice of MNA, in order to identify the limitations that motivate the project. It closes with the contribution that artificial intelligence, and in particular large language models combined with retrieval, can bring to compliance auditing, and with the risks that this contribution introduces.
 
 \section{Foundations of Compliance Auditing}
 \label{sec:foundations}
@@ -434,37 +447,366 @@ PCI DSS defines several notions that delimit the scope of a payment card securit
 \end{itemize}
 
 \section{Payment Card Industry Data Security Standard (PCI DSS)}
-\phsection
+\label{sec:pcidss}
+
+\subsection{Origin and Scope}
+PCI DSS is the security standard of the payment card industry. It is maintained by the PCI Security Standards Council (PCI SSC), a body founded by the major card brands, and its aim is to protect payment account data wherever it is stored, processed, or transmitted \cite{pcidss}. The standard applies to every entity that stores, processes, or transmits cardholder data or sensitive authentication data, and to every entity that can affect the security of the cardholder data environment: merchants, issuing and acquiring banks, processors, and service providers. PCI DSS is not a law. It is imposed through contracts by the card brands, which also decide, for each type and size of entity, how compliance must be validated \cite{pcidss}.
+
+\subsection{Structure of the Standard}
+PCI DSS v4.0.1 is organized into six goals and twelve principal requirements, summarized in Table~\ref{tab:pci-structure} \cite{pcidss}. Each principal requirement is broken down hierarchically into sub-requirements (for example, requirement 8, then 8.3, then 8.3.6), which brings the total to several hundred detailed requirements. Three appendices complete the standard: Appendix~A1 for multi-tenant service providers, Appendix~A2 for entities that still use SSL or early TLS on card-present POS POI terminals, and Appendix~A3 for the Designated Entities Supplemental Validation (DESV), which applies only when a card brand or an acquirer requires it.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.6cm} L{0.9cm} Y@{}}
+\toprule
+\textbf{Goal} & \textbf{Req.} & \textbf{Subject} \\
+\midrule
+\multirow{2}{4.6cm}{Build and maintain a secure network and systems} & 1 & Install and maintain network security controls \\
+ & 2 & Apply secure configurations to all system components \\
+\midrule
+\multirow{2}{4.6cm}{Protect account data} & 3 & Protect stored account data \\
+ & 4 & Protect cardholder data with strong cryptography during transmission over open, public networks \\
+\midrule
+\multirow{2}{4.6cm}{Maintain a vulnerability management program} & 5 & Protect all systems and networks from malicious software \\
+ & 6 & Develop and maintain secure systems and software \\
+\midrule
+\multirow{3}{4.6cm}{Implement strong access control measures} & 7 & Restrict access to system components and cardholder data by business need to know \\
+ & 8 & Identify users and authenticate access to system components \\
+ & 9 & Restrict physical access to cardholder data \\
+\midrule
+\multirow{2}{4.6cm}{Regularly monitor and test networks} & 10 & Log and monitor all access to system components and cardholder data \\
+ & 11 & Test the security of systems and networks regularly \\
+\midrule
+Maintain an information security policy & 12 & Support information security with organizational policies and programs \\
+\bottomrule
+\end{tabularx}
+\caption{Goals and principal requirements of PCI DSS v4.0.1}
+\label{tab:pci-structure}
+\end{table}
+
+Each requirement of the standard is described by the same set of elements, which is important for the platform because each element becomes a field of the data model \cite{pcidss}:
+\begin{itemize}
+  \item the \textbf{defined approach requirement}, that is, the text of the requirement itself;
+  \item the \textbf{defined approach testing procedures}, which tell the assessor how to verify the requirement. They rely on four testing methods: \emph{examine} documents, configurations or settings; \emph{observe} processes or actions; \emph{interview} personnel; and \emph{test} system components;
+  \item the \textbf{customized approach objective}, which states the security outcome that the requirement must achieve;
+  \item the \textbf{applicability notes}, which specify when and how the requirement applies;
+  \item the \textbf{guidance}: purpose, good practice, definitions, and examples.
+\end{itemize}
+
+\subsection{Evolution from Version 3.2.1 to Version 4.0.1}
+Version 4.0 of PCI DSS was published in March 2022 to replace version 3.2.1, which was retired on 31 March 2024. Version 4.0.1, published in June 2024, is a limited revision that corrects and clarifies version 4.0, which was itself retired on 31 December 2024 \cite{pcidss,pcidss-changes}. The new requirements that version 4.0 had marked as \emph{future-dated} became mandatory on 31 March 2025.
+
+This evolution matters directly for the project, because the GIE Monétique framework is based on PCI DSS 3.2 (Section~\ref{sec:gie}). A GIE requirement derived from version 3.2 must therefore be related to its counterpart in version 4.0.1, which may be numbered differently and may be more demanding. The main changes, documented by the PCI SSC in its \emph{Summary of Changes} \cite{pcidss-changes}, are summarized in Table~\ref{tab:pci-changes}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.2cm} Y@{}}
+\toprule
+\textbf{Change} & \textbf{Description} \\
+\midrule
+Reorganization and renumbering & Requirements were reworded, merged, split, and renumbered; a requirement of version 3.2.1 cannot be matched to version 4.0 by its number alone. \\
+Roles and responsibilities & Each principal requirement now starts with sub-requirements on documented policies and procedures and on assigned roles and responsibilities. \\
+Customized approach & In addition to the defined approach, an entity may meet a requirement with its own controls, provided that it demonstrates that the customized approach objective is achieved. \\
+Targeted risk analysis & For several requirements, the entity itself sets the frequency of an activity on the basis of a documented targeted risk analysis. \\
+Stronger authentication & Multi-factor authentication is extended to all access into the cardholder data environment (8.4.2), and the minimum password length rises from seven to twelve characters (8.3.6). \\
+Future-dated requirements & New requirements that were best practices until 31 March 2025 and have been mandatory since then. \\
+\bottomrule
+\end{tabularx}
+\caption{Main changes between PCI DSS 3.2.1 and PCI DSS 4.0}
+\label{tab:pci-changes}
+\end{table}
+
+\subsection{Validation of Compliance}
+Compliance with PCI DSS is validated in one of two ways, depending on the requirements of the card brands and of the acquirer \cite{pcidss,pci-roc}:
+\begin{itemize}
+  \item a \textbf{Report on Compliance (ROC)}, written after an on-site assessment by a Qualified Security Assessor (QSA) or by a certified internal assessor;
+  \item a \textbf{Self-Assessment Questionnaire (SAQ)}, completed by the entity itself; several SAQ types exist, depending on how the entity handles card data.
+\end{itemize}
+In both cases, the result is formalized in an \textbf{Attestation of Compliance (AOC)}. External vulnerability scans must in addition be carried out every quarter by an Approved Scanning Vendor (ASV).
+
+In a ROC, each requirement receives one of four results: \emph{In Place}, \emph{Not Applicable}, \emph{Not Tested}, or \emph{Not in Place} \cite{pci-roc}. A requirement met through a compensating control or through the customized approach is reported as \emph{In Place}, with the corresponding documentation. PCI DSS has no ``partially compliant'' result: a requirement is either in place or not. This point has a direct consequence for the platform, in which an internal ``partial'' status must be exported as \emph{Not in Place} in any PCI DSS report.
+
+Finally, the PCI SSC publishes the \emph{Prioritized Approach}, a spreadsheet that assigns each requirement to one of six milestones, from the removal of sensitive authentication data and the protection of the perimeter to the completion of the remaining controls \cite{pci-prioritized}. It is useful both for importing the standard into a tool and for prioritizing remediation.
 
 \section{The GIE Monétique Security Reference Framework}
-\phsection
+\label{sec:gie}
+
+\subsection{The GIE Monétique}
+The GIE Monétique is the economic interest grouping (\emph{Groupement d'Intérêt Économique}) that organizes interbank electronic payment in Algeria. Its members are the Algerian banks and Algérie Poste, and its main missions are the management of the interbank card payment system (CIB), the interoperability between the actors of the ecosystem, including the EDAHABIA card of Algérie Poste, and the standardization and security of cards, terminals, interfaces, routing, and processing \cite{gie-site}. The GIE also approves the payment terminals and the service providers that operate in the ecosystem.
+
+\subsection{The Security Framework}
+To align all the banks of the market on a single security reference, the GIE Monétique has defined its own security framework, which its member entities must comply with and which is verified through external audits carried out by specialized firms \cite{indjazat-gie}. This framework is not public. According to the information published by the GIE's risk, security and compliance managers, it contains more than 350 security requirements and is inspired by PCI DSS and by the ISO/IEC 27000 family of standards; it covers in particular the security of cards, ATMs, payment terminals, interfaces, routing, and processing \cite{indjazat-gie}. The host organization confirmed that the framework is based on PCI DSS version 3.2.
+
+Three consequences follow for the project:
+\begin{itemize}
+  \item a strong overlap with PCI DSS is expected, so many GIE requirements should have a full or partial counterpart in PCI DSS v4.0.1; however, since version 4.0.1 renumbered and strengthened many requirements, a GIE requirement derived from version 3.2 is often less demanding than its PCI DSS v4.0.1 counterpart;
+  \item requirements that are specific to the Algerian interbank ecosystem, such as those on ATMs, terminals, or interfaces with the interbank switch, may have no PCI DSS counterpart at all;
+  \item requirements inherited from ISO/IEC 27001 and 27002, mainly on governance and the management of information security, are at best partially covered by requirement~12 of PCI DSS.
+\end{itemize}
+Unlike PCI DSS, the assessment of GIE requirements uses a graded maturity scale (Chapter~\ref{ch:host}), which explains why the platform must support intermediate statuses such as ``partially compliant'' while still exporting PCI DSS results in the four official values.
+
+Because the GIE framework and the assessment data handled by MNA are confidential, this thesis describes the framework only from public sources and at the level needed to design the platform. No requirement text, client name, or assessment result is reproduced, and the development of the platform relies on fictitious data.
+
+\subsection{Algerian Regulatory Context}
+The evidence collected during an assessment (policies, configuration exports, user lists, logs) contains personal data and information on the security of banking systems. In Algeria, its processing falls under Law No.~18-07 of 10 June 2018 on the protection of natural persons in the processing of personal data, as amended and supplemented by Law No.~25-11 of 24 July 2025 \cite{law18-07}. This law requires the data controller to implement appropriate technical and organizational measures to protect the data, and it restricts transfers abroad. Its application is supervised by the national authority for the protection of personal data (ANPDP). Together with the sensitivity of banking information, this framework rules out sending evidence to public cloud AI services, and it is the main reason why the platform must be deployable on-premise with locally hosted AI models.
 
 \section{Cross-Mapping between Reference Frameworks}
-\phsection
+\label{sec:mapping}
+When an organization must comply with several frameworks that overlap, the same control is often verified several times. \emph{Cross-mapping} consists of establishing, requirement by requirement, the correspondences between two frameworks, so that the result of an assessment against one of them can be reused to estimate compliance with the other.
+
+The NIST Online Informative References (OLIR) program provides a rigorous basis for describing these correspondences. It characterizes the relationship between a source element and a target element with set-theory relationships: \emph{equal}, \emph{subset of}, \emph{superset of}, \emph{intersects with}, and \emph{not related to} \cite{nist-olir}. For the needs of an audit, these relationships can be simplified into four types of mapping:
+\begin{itemize}
+  \item \textbf{full}: the source requirement covers the whole target requirement;
+  \item \textbf{partial}: the source requirement covers only part of the target requirement;
+  \item \textbf{multiple}: the target requirement is covered only by a combination of several source requirements, all of which must be satisfied;
+  \item \textbf{none}: the target requirement has been analyzed and has no counterpart; it must be assessed directly.
+\end{itemize}
+
+Three properties of mappings must be respected. First, a mapping is not symmetric: the fact that a PCI DSS requirement fully covers a GIE requirement does not mean that the GIE requirement fully covers the PCI DSS requirement, in particular when the GIE requirement is less demanding. Each direction must therefore be stored explicitly. Second, the estimated coverage must remain conservative: a partial mapping can never lead to a ``covered'' result, and a multiple mapping is covered only when all its source requirements are compliant. Third, a mapping depends on the versions of the two frameworks, so it must itself be versioned and validated by a domain expert. In the case of the GIE framework, which is based on PCI DSS 3.2, the \emph{Summary of Changes} between versions 3.2.1 and 4.0 \cite{pcidss-changes} provides a bridge to find the PCI DSS v4.0.1 requirement that corresponds to each PCI DSS 3.2 reference of the GIE framework.
 
 \section{Compliance Assessment Process and Its Limitations}
-\phsection
+\label{sec:process}
+
+\subsection{General Audit Process}
+ISO 19011 describes the conduct of an audit as a sequence of activities \cite{iso19011}: initiating the audit (objectives, scope, criteria, and first contact with the auditee); preparing the audit activities (review of documented information, audit plan, assignment of the audit team, and preparation of work documents); conducting the audit activities (opening meeting, collection and verification of information, generation of findings, determination of conclusions, and closing meeting); preparing and distributing the audit report; completing the audit; and, when needed, following up on the corrective actions. Throughout these activities, the conclusions of the auditor must rest on verifiable evidence.
+
+A PCI DSS assessment follows the same logic, with two specific activities \cite{pcidss}. The first is \emph{scoping}: before any test, the assessor identifies the cardholder data environment, the data flows, and the connected systems, and verifies the effectiveness of any segmentation that reduces the scope. The second is \emph{sampling}: when many similar components exist, the assessor tests a representative sample of them, so that the result of a requirement may aggregate several systems.
+
+\subsection{Current Assessment Practice at MNA}
+The current practice of MNA was studied through working meetings with the supervisors and through the analysis of the internal toolkit that MNA uses for PCI DSS and GIE Monétique assessments. Only the structure of the process and of the toolkit is described here; no client data is reproduced. Figure~\ref{fig:asis} summarizes the resulting workflow.
+
+\begin{enumerate}
+  \item \textbf{Preparation and scoping.} The engagement is defined with the client: the framework to assess (PCI DSS, GIE Monétique, or both), the scope, and the organizational units concerned by each requirement (for example, IT operations, information security, or the payment department).
+  \item \textbf{Evidence request and collection.} The auditors ask the client for evidence: policies, procedures, configuration exports, screenshots, reports, and inventories. The evidence is exchanged as files, by e-mail or through shared folders. Its volume varies widely; according to the supervisors, a single evidence file can reach about 3~GB, although such cases are rare.
+  \item \textbf{Analysis and assessment.} The auditor reads each piece of evidence, links it to the requirements it supports, and records the assessment in a spreadsheet workbook. The workbook contains one worksheet per framework, in which each row is a requirement with its reference, its text, its testing procedures and guidance, the units concerned, the finding of MNA, a status chosen from a predefined list (a maturity scale for GIE controls, the four PCI DSS results for PCI DSS requirements), the response or action plan of the client, a due date, and the references of the supporting evidence. For GIE controls, the workbook also records the related PCI DSS references, which constitutes a manual and partial form of cross-mapping.
+  \item \textbf{Consolidation and reporting.} A summary worksheet counts the statuses per domain and compares the current assessment with a previous one (for example, a self-assessment of the client), in order to produce a gap analysis with charts. The final report is then written by hand from the workbook.
+  \item \textbf{Follow-up.} The action plan, with its due dates, is followed until the next assessment, which repeats the same steps.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.45cm,
+  box/.style={rectangle, rounded corners=3pt, draw=black!70, fill=gray!8, align=center, text width=2.85cm, minimum height=1.25cm, font=\footnotesize},
+  pain/.style={rectangle, draw=red!70, fill=red!6, align=left, text width=2.6cm, font=\scriptsize, inner sep=3pt},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, black!70},
+  parr/.style={dashed, red!70}
+]
+\node[box] (s1) {1. Preparation\\and scoping};
+\node[box, right=of s1] (s2) {2. Evidence request\\and collection};
+\node[box, right=of s2] (s3) {3. Reading, linking\\and assessment\\(spreadsheet)};
+\node[box, right=of s3] (s4) {4. Consolidation,\\gap analysis\\and report};
+\node[box, below=1.9cm of s4] (s5) {5. Follow-up of\\the action plan};
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\draw[arr] (s4) -- (s5);
+\draw[arr] (s5.west) -| node[pos=0.25, below, font=\scriptsize] {next assessment} (s1.south);
+\node[pain, below=0.45cm of s2] (p2) {Files scattered across e-mails and folders};
+\node[pain, below=0.45cm of s3] (p3) {Every document read by hand and linked to each control; PCI DSS and GIE verified twice};
+\node[pain, above=0.45cm of s4] (p4) {Statistics, history and report produced by hand};
+\draw[parr] (p2) -- (s2);
+\draw[parr] (p3) -- (s3);
+\draw[parr] (p4) -- (s4);
+\end{tikzpicture}
+\caption{Current assessment workflow at MNA and its main pain points}
+\label{fig:asis}
+\end{figure}
+
+\subsection{Limitations of the Current Process}
+The spreadsheet-based approach is flexible and well known by the auditors, but its limitations grow with the number of clients, frameworks, and successive assessments. They are summarized in Table~\ref{tab:limits}, together with the need that each of them creates for the platform.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{6.4cm} Y@{}}
+\toprule
+\textbf{Limitation observed} & \textbf{Resulting need} \\
+\midrule
+Reading every piece of evidence and linking it to the relevant controls is the most time-consuming task, as confirmed by the supervisors. & Automatic extraction of the evidence and AI-assisted linking of evidence passages to controls, with a final validation by the auditor. \\
+Evidence is scattered across e-mails, shared folders, and workbooks. & Centralized evidence repository with metadata, integrity hash, and links to controls. \\
+PCI DSS and GIE requirements that overlap are verified twice, and the existing correspondences are maintained by hand. & Versioned cross-mapping and automatic estimation of the coverage of the other framework. \\
+Technical settings (password policy, account lockout, logging) are checked by reading screenshots or exports. & Optional collection of technical settings through predefined read-only commands. \\
+Statistics, comparisons between assessments, and the final report are produced by hand. & Automatic computation of indicators, history of campaigns, and report generation. \\
+A spreadsheet does not record who decided what and when, and it offers no fine-grained access control. & Normalized statuses, mandatory justifications, role-based access control, and an audit trail. \\
+Evidence is sensitive and subject to Law No.~18-07. & On-premise deployment, strict isolation between clients, and locally hosted AI models. \\
+\bottomrule
+\end{tabularx}
+\caption{Limitations of the current assessment process and resulting needs}
+\label{tab:limits}
+\end{table}
+
+These limitations converge on the problem addressed by this thesis: how to reduce the dependence of PCI DSS and GIE Monétique assessments on manual work, while keeping the validation of the auditor and complete traceability. Among the tasks of the process, the supervisors identified the reading of evidence and its linking to controls as the main source of effort, rather than the compliance decision itself. This observation directs the effort of the project towards the evidence processing pipeline, in which the platform prepares the work and the auditor validates it.
 
 \section{Artificial Intelligence for Compliance Auditing}
-\phsection
+\label{sec:ai}
+
+\subsection{Large Language Models and Retrieval-Augmented Generation}
+Large language models (LLMs) are neural networks trained on large text corpora, which can understand and generate natural language. Their ability to read a document and to judge it against a stated requirement makes them relevant for documentary evidence, which represents a large share of compliance work: policies, procedures, reports, and inventories. However, an LLM cannot read the whole evidence of an assessment at once, and its answers are not reliable when they rely only on its internal knowledge.
+
+Retrieval-Augmented Generation (RAG) addresses both limits \cite{lewis-rag}. The documents are first split into passages, and each passage is converted into a vector, called an embedding, that represents its meaning. For a given requirement, the most similar passages are retrieved from a vector index, and only these passages are given to the model, which bases its answer on them. Applied to compliance, this pipeline allows the model to propose a status for a requirement together with the passages that justify it, so that the auditor can verify the proposal at its source.
+
+\subsection{Applications to Compliance}
+Several recent works apply this approach to compliance checking. CTRAG extracts control questions from a framework and confronts them with the documents of a company through retrieval; deployed in a large audit firm, it reaches an F1 score of about 78\% and a recall of about 85\%, which shows both the value of the approach and the continued need for human validation \cite{ctrag}. Hassani et al.\ show that an LLM judging whole paragraphs rather than isolated sentences performs much better at assessing legal compliance \cite{hassani-llm}, and IntelliAudit uses several LLM agents to decide whether the evidence of an audit control is sufficient, with a status, cited evidence, and an explanation that a human reviews \cite{intelliaudit}. These works are compared in detail in Chapter~\ref{ch:comparative}.
+
+\subsection{Risks and Constraints}
+The use of LLMs in an audit introduces specific risks. LLMs can \emph{hallucinate}, that is, produce fluent statements that are not supported by their input \cite{huang-hallucination}; in an audit, the most serious consequence would be a false ``compliant'' status. Since the evidence is supplied by the audited entity, a document may also contain hidden instructions intended to manipulate the model, an attack known as indirect prompt injection \cite{greshake-injection,liu-injection}. These risks are listed among the main threats to LLM applications by OWASP \cite{owasp-llm}. They lead to three principles for the platform: every proposal of the model must cite passages that are verified against the source document, the model must have no tools and no network access so that a successful injection can only affect the proposed status and justification, and every proposal must be validated by an auditor. Finally, the sensitivity of the evidence and the regulatory context (Section~\ref{sec:gie}) require the models to run locally, on the infrastructure of the organization, instead of through a public API.
 
 \section{Conclusion}
-\phsection
+This chapter defined the concepts of compliance auditing and presented the two frameworks addressed by the project: PCI DSS v4.0.1, whose structure, evolution, and validation process were described, and the GIE Monétique security framework, which is based on PCI DSS 3.2 and is not public. It introduced cross-mapping as the means to avoid verifying the same requirement twice, and showed that a mapping must be directional, conservative, and versioned. The analysis of the current practice at MNA showed that assessments rely on spreadsheets and manual work, and that reading evidence and linking it to controls is the most time-consuming task. Finally, it showed that LLMs combined with retrieval can assist this task, provided that their proposals are justified, verified, validated by an auditor, and produced locally. The next chapter compares the existing solutions and research works against these needs, in order to position the proposed platform.
 
 % =====================================================================
 %  CHAPTER 3 -- COMPARATIVE STUDY (placeholder)
 % =====================================================================
-\chapter{Comparative Study \texorpdfstring{\ph{title to be defined}}{(title to be defined)}}
+\chapter{Comparative Study of Compliance Tools and Research Works}
 \label{ch:comparative}
 
 \section{Introduction}
-\phsection
+The previous chapter established the concepts of compliance auditing, presented the PCI DSS and GIE Monétique frameworks, and identified the limitations of the current assessment process at MNA. Based on these foundations, this chapter studies what already exists from two angles: the software solutions available on the market and the research works on the use of language models for compliance. For each of them, it analyzes strengths and limitations in order to position \platform{} and to give a basis to its main design choices.
 
-\section{\texorpdfstring{\ph{Comparative study sections to be defined}}{Comparative study sections to be defined}}
-\phsection
+\section{Evaluation Criteria}
+\label{sec:criteria}
+The solutions were compared on criteria derived from the needs identified in Chapter~\ref{ch:fundamentals} and from the decisions taken with the host organization:
+\begin{itemize}
+  \item \textbf{Deployment model:} the solution must be deployable on-premise and work without Internet access, since evidence cannot leave the infrastructure of the organization.
+  \item \textbf{Framework support:} native support of PCI DSS v4.0.1 and the possibility of importing the GIE Monétique framework.
+  \item \textbf{Multi-client use:} MNA audits several clients, and in the licensed SaaS mode several organizations share the same service, so the data of each client must be strictly isolated.
+  \item \textbf{Cross-mapping:} ability to relate two frameworks and to reuse assessment results.
+  \item \textbf{Technical evidence collection:} automated and read-only checks of system settings.
+  \item \textbf{AI analysis of evidence:} whether an AI analyzes the evidence, whether it runs locally, and whether it is integrated into the audit workflow.
+  \item \textbf{Reporting and licence:} report generation and exports, and a licence compatible with a product sold by MNA.
+\end{itemize}
+
+\section{Families of Existing Solutions}
+Existing solutions fall into several families, summarized in Table~\ref{tab:families}. Five tools, representative of the most relevant families, were then selected for a detailed study: two open-source GRC (Governance, Risk and Compliance) platforms, CISO Assistant and Eramba; two commercial compliance automation services, Vanta and Drata; and one technical scanner, Prowler. They were studied through their official documentation, and Eramba was also deployed in a test environment, where a PCI DSS test package and a fictitious GIE package were imported and assessed.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.3cm} L{3.4cm} Y@{}}
+\toprule
+\textbf{Family} & \textbf{Examples} & \textbf{What they offer and what they lack} \\
+\midrule
+Spreadsheets and documents & Excel, Word, shared folders & Current practice at MNA: flexible, but manual, without traceability, history, or computed indicators. \\
+Open-source GRC platforms & CISO Assistant, Eramba, MONARC & Framework libraries, controls, assessments, risks, and evidence; little or no automation of evidence analysis. \\
+Enterprise GRC suites & ServiceNow GRC, Archer & Very complete governance and audit workflows; costly, heavy to deploy, and not specialized in PCI DSS or GIE assessments. \\
+Compliance automation services & Vanta, Drata, Secureframe & Automated evidence collection through cloud integrations; delivered only as cloud services. \\
+Technical scanners & Prowler, OpenSCAP, Wazuh & Automated configuration checks mapped to benchmarks and frameworks; no audit workflow and no documentary evidence. \\
+Exchange standards & NIST OSCAL, NIST OLIR & Machine-readable formats for catalogs, assessment results, and mappings \cite{oscal,nist-olir}. \\
+\bottomrule
+\end{tabularx}
+\caption{Families of existing compliance solutions}
+\label{tab:families}
+\end{table}
+
+\section{Comparative Analysis of the Selected Tools}
+\label{sec:tools}
+Table~\ref{tab:tools-features} compares the five selected tools with \platform{} on the criteria that differentiate them most, and Table~\ref{tab:tools-strengths} assesses each tool on its own merits.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{1.7cm} L{1.6cm} L{1.9cm} L{1.4cm} L{1.2cm} Y L{2.3cm}@{}}
+\toprule
+\textbf{Tool} & \textbf{Type} & \textbf{Deployment} & \textbf{PCI DSS v4.0.1} & \textbf{GIE} & \textbf{Technical collection} & \textbf{AI on evidence} \\
+\midrule
+CISO Assistant \cite{ciso-assistant} & Open-source GRC & Cloud or on-premise & Native & None & None & General chatbot, local model possible \\
+Eramba \cite{eramba} & Open-source GRC & On-premise, not fully offline & CSV package & None & Experimental PHP scripts (Enterprise, at most 5) & None \\
+Vanta \cite{vanta} & Commercial SaaS & Cloud only & Native & None & Hourly tests through integrations & Cloud AI agent \\
+Drata \cite{drata} & Commercial SaaS & Cloud only & Native & None & Daily tests, read-only agent & Cloud AI summaries \\
+Prowler \cite{prowler} & Open-source scanner & Cloud or on-premise & v4.0, technical checks & None & Read-only cloud, SaaS, and Kubernetes checks & Chatbot on findings, local model possible \\
+\midrule
+\textbf{\platform} & Audit platform & SaaS or on-premise & Native & Native & Optional read-only commands & Local, integrated into the audit workflow \\
+\bottomrule
+\end{tabularx}
+\caption{Comparison of the studied tools with \platform}
+\label{tab:tools-features}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{1.9cm} L{2.4cm} Y Y@{}}
+\toprule
+\textbf{Tool} & \textbf{Orientation} & \textbf{Strengths} & \textbf{Main limitations} \\
+\midrule
+CISO Assistant \cite{ciso-assistant} & Governance, risk, and compliance across many frameworks & Large library of declarative YAML frameworks (PCI DSS v4 included) with predefined and custom cross-mappings. Multi-domain isolation with RBAC. Detailed per-framework reports, extensive exports (CSV, XLSX, DOCX), custom indicators. Same technical base as \platform{} (Django, PostgreSQL, Docker). & No native evidence collectors. The AI is an early general-purpose chatbot that does not analyze evidence. Multi-tenancy is logical only. The AGPL-3.0 licence constrains proprietary reuse. \\
+\midrule
+Eramba \cite{eramba} & Classic GRC: internal controls, policies, risks, audit trails & Mature self-hosted platform. Ready-to-import compliance packages (PCI DSS v4.0.1 as CSV). Many built-in charts and widget-based reports. & Not fully offline (outbound access to its support server). No multi-tenancy: one licence per organization, and the Enterprise licence forbids serving third parties. Manual cross-mapping through shared controls, a feature being decommissioned. No built-in AI. Customization and REST API reserved for the Enterprise edition. \\
+\midrule
+Vanta \cite{vanta} & Compliance automation and security monitoring & More than 400 integrations with hourly automated tests. Evidence pre-mapped across frameworks. A cloud AI agent reviews uploaded evidence against requirements. & Cloud only, with no self-hosted option. The AI runs in the cloud. Everything outside the integrations is uploaded by hand. Exports per section only. \\
+\midrule
+Drata \cite{drata} & Continuous compliance monitoring & Daily automated tests and a read-only agent on endpoints. Custom tests pushed through an API. Native PCI DSS v4.0.1 and AI-assisted mapping. Pre-audit evidence package. & Cloud only. The AI summarizes tests but takes no compliance decision on evidence. Custom frameworks are a paid add-on. \\
+\midrule
+Prowler \cite{prowler} & Technical cloud security posture and compliance checks & Read-only checks on cloud, SaaS, and Kubernetes APIs; one check is mapped to several frameworks through declarative files. Isolated organizations with RBAC and a console for managed service providers. Many output formats. & Technical scope only: no organizational or documentary evidence and no audit workflow. PCI DSS mapping targets version 4.0 and covers only its technical requirements. \\
+\bottomrule
+\end{tabularx}
+\caption{Strengths and limitations of the studied tools}
+\label{tab:tools-strengths}
+\end{table}
+
+The comparison leads to four observations. First, the commercial leaders, Vanta and Drata, are delivered only as cloud services, which rules them out for banking evidence that must remain in Algeria under Law No.~18-07 \cite{law18-07}. Second, the open-source GRC platforms manage frameworks, assessments, and reports well, but they neither collect nor analyze evidence. CISO Assistant is nevertheless the closest peer of \platform{}, and its declarative framework libraries and mapping sets are a model for decoupling the frameworks from the code. Third, Prowler shows the value of read-only checks mapped to requirements, but it has no audit workflow and handles no documentary evidence. Fourth, none of the studied tools supports the GIE Monétique framework, and none offers an analysis of evidence that is both local and integrated into the audit workflow, with a proposed status, verified citations, and a validation by the auditor.
+
+\section{Research Works on AI-Assisted Compliance}
+\label{sec:papers}
+Five research works were selected for their direct relevance to the two automated evaluation methods of the platform: predefined technical commands for configuration settings, and AI analysis of documentary evidence. Table~\ref{tab:papers} summarizes them and what \platform{} takes from each.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.2cm} L{2.4cm} Y@{}}
+\toprule
+\textbf{Work} & \textbf{Venue} & \textbf{What \platform{} takes from it} \\
+\midrule
+Legal compliance automation with LLMs \cite{hassani-llm} & IEEE RE 2024 & An LLM judgment on paragraph-level (or larger) passages rather than isolated sentences. \\
+IntelliAudit \cite{intelliaudit} & arXiv preprint, 2026 & Evidence normalized and indexed by passage; a second opinion on every verdict; status rules; re-evaluation at the request of the auditor. \\
+Windows security-configuration guides \cite{stockle-config} & IEEE/ACM ASE 2020 & A closed library of predefined, verified read-only commands rather than commands generated from the text of the standard. \\
+ALCE: text with citations \cite{gao-alce} & EMNLP 2023 & A small number of retrieved passages (three to five) per prompt. \\
+Prompt injection attacks and defenses \cite{liu-injection} & USENIX Security 2024 & An impact bounded by design, and a protocol to measure the residual risk. \\
+\bottomrule
+\end{tabularx}
+\caption{Research works studied and their contribution to \platform}
+\label{tab:papers}
+\end{table}
+
+\paragraph{LLM judgment on documentary evidence.} Hassani et al.\ show that rule-based checks, similarity matching, and classifiers cannot distinguish partial from full compliance and do not explain their decisions, whereas an LLM can do both \cite{hassani-llm}. They also show that the granularity of the input matters: when the model judges whole paragraphs instead of isolated sentences, the score of GPT-4 rises from 41\% to 81\%. In \platform{}, a passage therefore corresponds to a section or a paragraph together with its heading.
+
+\paragraph{Agents and auditor validation.} IntelliAudit uses LLM agents to decide whether the evidence of an audit control is sufficient; the output is a status, the cited evidence, and an explanation reviewed by a human \cite{intelliaudit}. In the original design, only unfavorable verdicts receive a second opinion, so the system can only become more lenient, yet most human corrections reported by the authors were stricter. Since a false ``compliant'' status is the most serious error in a PCI DSS assessment, \platform{} adopts a symmetric variant in which every verdict, including ``compliant'', is challenged, and a judge decides when the two agents disagree. The auditor can request a re-evaluation with a comment, and every decision is logged.
+
+\paragraph{Predefined commands for technical settings.} Stöckle et al.\ automated the verification of Windows security-configuration guides from their text; even with a dedicated pipeline, only 207 of 274 rules could be checked automatically, and some official checks were found to be wrong \cite{stockle-config}. This result justifies the choice of a closed library of predefined, verified, and read-only commands, which is more reliable and easier to audit than commands generated automatically.
+
+\paragraph{Citations and number of passages.} The ALCE benchmark evaluates the ability of language models to generate answers with citations; it shows that adding more retrieved passages does not improve citation quality \cite{gao-alce}. \platform{} therefore keeps three to five passages per prompt.
+
+\paragraph{Prompt injection.} Liu et al.\ formalize prompt injection attacks and show that no existing defense prevents them completely \cite{liu-injection}. Rather than stacking defenses, \platform{} limits the impact of a successful injection by design: the model has no tools and no network access, its output is constrained to a fixed schema, its citations are checked against the document, and an auditor validates every result. The residual risk, a misleading proposal with real but irrelevant citations, is measured with the protocol of the authors on deliberately trapped evidence.
+
+\section{Positioning of \platform}
+Table~\ref{tab:positioning} summarizes what \platform{} takes from the study of the existing and where it differs.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm} Y L{3.0cm}@{}}
+\toprule
+\textbf{Aspect} & \textbf{Design choice} & \textbf{Source} \\
+\midrule
+Positioning & Native GIE Monétique support, local AI analysis of evidence integrated into the audit workflow, multi-client use: none of the studied tools covers these points. & Tool study \\
+Frameworks & Frameworks and mappings stored as declarative, versioned data. & CISO Assistant, OLIR \\
+Technical collection & A closed library of predefined, read-only commands mapped to requirements. & Stöckle et al., Prowler, Drata \\
+Evidence preparation & Documents split by section and spreadsheets by row, with the origin of each passage kept; local multilingual embeddings. & IntelliAudit, Hassani et al. \\
+AI judgment & Section-level passages, three to five per prompt; symmetric second opinion and status rules. & Hassani et al., ALCE, IntelliAudit \\
+Human in the loop & The auditor validates every proposal and can request a re-evaluation; every decision is logged. & IntelliAudit, Vanta \\
+AI security & Impact bounded by design and residual risk measured with an adversarial protocol. & Liu et al. \\
+Deployment & On-premise or SaaS, fully offline, with strict isolation between organizations. & Law No.~18-07, tool study \\
+\bottomrule
+\end{tabularx}
+\caption{Positioning of \platform{} with respect to the study of the existing}
+\label{tab:positioning}
+\end{table}
 
 \section{Conclusion}
-\phsection
+This chapter compared the existing compliance solutions and the research works on AI-assisted compliance. It showed that the commercial compliance services are limited to the cloud, that the open-source GRC platforms manage assessments without analyzing evidence, and that the technical scanners have no audit workflow, while none of the studied tools supports the GIE Monétique framework. The research works provided a scientific basis for the main design choices: predefined commands for technical settings, judgment of documentary evidence on section-level passages with verified citations, a symmetric second opinion, auditor validation, and a bounded exposure to prompt injection. On this basis, the next chapter specifies the requirements of \platform{} and presents its design and architecture.
 
 % =====================================================================
 %  CHAPTER 4 -- SYSTEM DESIGN (placeholder)
@@ -701,6 +1043,52 @@ Code quality and security testing & ruff, mypy, pytest, ESLint, Vitest, Playwrig
 \bibitem{nist-glossary} NIST Computer Security Resource Center, ``Glossary: cybersecurity'' (source: CNSSI 4009). [Online]. Available: \url{https://csrc.nist.gov/glossary/term/cybersecurity}
 
 \bibitem{pcidss} PCI Security Standards Council, \emph{Payment Card Industry Data Security Standard: Requirements and Testing Procedures}, Version 4.0.1, June 2024.
+
+\bibitem{pcidss-changes} PCI Security Standards Council, \emph{PCI DSS: Summary of Changes from PCI DSS Version 3.2.1 to 4.0}, March 2022. [Online]. Available: \url{https://www.pcisecuritystandards.org/document_library/}
+
+\bibitem{pci-roc} PCI Security Standards Council, \emph{ROC Template for PCI DSS v4.0.1} and \emph{ROC Reporting Instructions}. [Online]. Available: \url{https://www.pcisecuritystandards.org/document_library/}
+
+\bibitem{pci-prioritized} PCI Security Standards Council, \emph{PCI DSS Prioritized Approach for v4.0.1}. [Online]. Available: \url{https://www.pcisecuritystandards.org/document_library/}
+
+\bibitem{gie-site} GIE Monétique, official website. [Online]. Available: \url{https://giemonetique.dz/}
+
+\bibitem{indjazat-gie} Indjazat, interviews with the risk, security and compliance managers of the GIE Monétique, 2022.
+
+\bibitem{law18-07} Law No.~18-07 of 10 June 2018 on the protection of natural persons in the processing of personal data, \emph{Journal Officiel de la République Algérienne}, amended and supplemented by Law No.~25-11 of 24 July 2025. [Online]. Available: \url{https://www.joradp.dz/}
+
+\bibitem{nist-olir} National Institute of Standards and Technology, \emph{NIST IR 8278 Rev.~1: National Online Informative References (OLIR) Program: Program Overview and Integration Guidelines}, February 2024. [Online]. Available: \url{https://csrc.nist.gov/pubs/ir/8278/r1/final}
+
+\bibitem{oscal} National Institute of Standards and Technology, ``Open Security Controls Assessment Language (OSCAL)''. [Online]. Available: \url{https://pages.nist.gov/OSCAL/}
+
+\bibitem{owasp-llm} OWASP GenAI Security Project, \emph{OWASP Top 10 for LLM Applications}, 2025. [Online]. Available: \url{https://genai.owasp.org/llm-top-10/}
+
+\bibitem{lewis-rag} P. Lewis, E. Perez, A. Piktus et al., ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks'', in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2020, arXiv:2005.11401.
+
+\bibitem{ctrag} M. Roman, K. Rafferty, B. Devereux, ``CTRAG: An In-Context Retrieval-based Framework for Automated Compliance Checking using LLMs'', arXiv:2608.02472, 2026.
+
+\bibitem{hassani-llm} S. Hassani et al., ``Rethinking Legal Compliance Automation: Opportunities with Large Language Models'', in \emph{Proc. IEEE International Requirements Engineering Conference (RE)}, 2024, arXiv:2404.14356.
+
+\bibitem{intelliaudit} Wilson et al., ``IntelliAudit: Using Large Language Models to Evaluate Audit Controls'', arXiv:2608.07688, 2026.
+
+\bibitem{stockle-config} P. Stöckle et al., ``Automated Implementation of Windows-related Security-Configuration Guides'', in \emph{Proc. IEEE/ACM International Conference on Automated Software Engineering (ASE)}, 2020, arXiv:2209.08936.
+
+\bibitem{gao-alce} T. Gao, H. Yen, J. Yu, D. Chen, ``Enabling Large Language Models to Generate Text with Citations'', in \emph{Proc. EMNLP}, 2023, arXiv:2305.14627.
+
+\bibitem{liu-injection} Y. Liu et al., ``Formalizing and Benchmarking Prompt Injection Attacks and Defenses'', in \emph{Proc. USENIX Security Symposium}, 2024, arXiv:2310.12815.
+
+\bibitem{greshake-injection} K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, M. Fritz, ``Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection'', in \emph{Proc. ACM Workshop on Artificial Intelligence and Security (AISec)}, 2023, arXiv:2302.12173.
+
+\bibitem{huang-hallucination} L. Huang, W. Yu et al., ``A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions'', arXiv:2311.05232, 2023.
+
+\bibitem{ciso-assistant} intuitem, ``CISO Assistant documentation'' and ``CISO Assistant Community'' repository. [Online]. Available: \url{https://intuitem.gitbook.io/ciso-assistant}
+
+\bibitem{eramba} Eramba, ``Eramba learning portal and editions''. [Online]. Available: \url{https://www.eramba.org/}
+
+\bibitem{vanta} Vanta, ``Vanta Help Center''. [Online]. Available: \url{https://help.vanta.com/}
+
+\bibitem{drata} Drata, ``Drata Help Center''. [Online]. Available: \url{https://help.drata.com/}
+
+\bibitem{prowler} Prowler, ``Prowler documentation''. [Online]. Available: \url{https://docs.prowler.com/}
 
 \bibitem{ubuntu-req} Canonical, ``Ubuntu Server documentation: System requirements''. [Online]. Available: \url{https://ubuntu.com/server/docs/reference/installation/system-requirements/}
 

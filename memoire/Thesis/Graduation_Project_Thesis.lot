@@ -1,13 +1,21 @@
 \babel@toc {english}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Goals and principal requirements of PCI DSS v4.0.1}}{11}{table.caption.11}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Main changes between PCI DSS 3.2.1 and PCI DSS 4.0}}{12}{table.caption.12}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Limitations of the current assessment process and resulting needs}}{18}{table.caption.14}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Families of existing compliance solutions}}{22}{table.caption.15}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Comparison of the studied tools with Audit Nostra}}{23}{table.caption.16}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Strengths and limitations of the studied tools}}{24}{table.caption.17}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Research works studied and their contribution to Audit Nostra}}{25}{table.caption.18}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Positioning of Audit Nostra{} with respect to the study of the existing}}{27}{table.caption.24}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Hardware setup used for the development of the platform}}{13}{table.caption.11}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces Estimated CPU and memory allocation per service}}{14}{table.caption.13}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces Benchmark of local language models on a simplified control evaluation workflow}}{15}{table.caption.14}%
-\contentsline {table}{\numberline {5.4}{\ignorespaces Recommended configuration of the target server}}{15}{table.caption.15}%
-\contentsline {table}{\numberline {5.5}{\ignorespaces Programming and configuration languages used in the platform}}{16}{table.caption.16}%
-\contentsline {table}{\numberline {5.6}{\ignorespaces Software technologies and libraries used in the platform}}{19}{table.5.6}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Hardware setup used for the development of the platform}}{29}{table.caption.25}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Estimated CPU and memory allocation per service}}{30}{table.caption.27}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Benchmark of local language models on a simplified control evaluation workflow}}{31}{table.caption.28}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Recommended configuration of the target server}}{31}{table.caption.29}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Programming and configuration languages used in the platform}}{32}{table.caption.30}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Software technologies and libraries used in the platform}}{35}{table.5.6}%
 \addvspace {10\p@ }
