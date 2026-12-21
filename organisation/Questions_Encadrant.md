@@ -10,7 +10,7 @@
 
 ### Restées ouvertes après la réunion n°1
 - [ ] **CDC § 5.1** — « Documents généraux pouvant être réutilisés selon validation » : quels **exemples** de documents ?
-- [ ] **CDC § 9** — Où sont les **étapes et le processus de remédiation** dans le diagramme de démarche d'une campagne ? (Proposition : boucle Remédiation → Retest avant clôture.)
+- [x] **CDC § 9** — Où sont les **étapes et le processus de remédiation** dans le diagramme de démarche d'une campagne ? (Proposition : boucle Remédiation → Retest avant clôture.)
 - [ ] **CDC § 11.4** — Preuves « anciennes ou potentiellement obsolètes » : **obsolètes en quel sens** ? (fréquence dépassée, nouvelle version du document, changement de périmètre, ancienne campagne…)
 - [ ] **CDC § 12.2** — Qu'est-ce que le **« taux de satisfaction interne »** ?
 - [ ] **CDC § 14** — L'**antivirus** sera-t-il **fourni par MNA** ou utilise-t-on un **open source** (ClamAV) ?
@@ -19,24 +19,38 @@
 ### Nouvelles (suite aux réponses du 05/11)
 - [ ] Livrable 10 — Rapport de sécurité : vue **développeur** (sécurité by design, SAST/DAST, ASVS) ou **test d'intrusion** validé par MNA ? (à négocier, D12)
 - [ ] **Mode SaaS** : hébergement mutualisé par MNA ou **instance dédiée** par client licencié ? Modèle de licence (par utilisateur, par module PCI/GIE, par durée) ? La gestion de la facturation est-elle dans le périmètre ? (proposition : non)
-- [ ] **Mode SaaS** : dans un audit interne, qui joue les rôles « responsable de mission » / « auditeur » ? (l'équipe conformité de l'entreprise ?)
+- [x] **Mode SaaS** : dans un audit interne, qui joue les rôles « responsable de mission » / « auditeur » ? (l'équipe conformité de l'entreprise ?)
 - [ ] **Assister à un audit** : quand, quel type d'audit, sous quelles conditions de confidentialité ? (D1)
 - [ ] **Référentiel GIE** : quand le recevra-t-on, sous quel format, et conditions de confidentialité (dépôt Git, mémoire, assistant IA) ?
 - [ ] Date de **fin de stage** exacte (début juin 2027 ?) et date de **soutenance** ?
 - [ ] Réception de l'**estimation du VPS** (envoyée le 16/11 : 8–12 vCPU, 48–64 Go RAM, 512 Go SSD, GPU 24–32 Go) : niveau retenu (Minimum / Confortable) ? délai d'acquisition ? GPU possible ?
 - [ ] Peut-on obtenir un **échantillon anonymisé de preuves réelles** ? (estimer le stockage client, valider le benchmark IA sur des données réelles)
 
+### Nouvelles (tâche 2.1 — acteurs et cas d'utilisation, 21/12/2026)
+> Voir [2.1_Acteurs_Cas_Utilisation.md](../specifications/2.1_Acteurs_Cas_Utilisation.md) § 5.
+- [x] **Rôles** : peut-on scinder le « super administrateur » du CDC en **opérateur de la plateforme** (licences, sans accès aux audits) et **administrateur d'organisation** ?
+- [x] **Mode B** : une organisation licenciée peut-elle **importer ses propres référentiels**, ou seulement utiliser la bibliothèque publiée par MNA ?
+- [x] **Mode A** : les comptes des contributeurs clients sont-ils **désactivés à la clôture** de la campagne ?
+- [x] La **validation des N/A** par le responsable de mission est-elle obligatoire ?
+
+### Nouvelles (tâche 2.2 — exigences fonctionnelles, 21/12/2026)
+> Voir [2.2_Exigences_Fonctionnelles.md](../specifications/2.2_Exigences_Fonctionnelles.md) § 4 (8 propositions Must à valider).
+- [ ] **EF-607** : une campagne peut-elle être clôturée avec une non-conformité de criticité élevée ou critique encore ouverte ?
+- [x] **EF-105** : licence expirée ou suspendue ⇒ organisation en lecture seule (consultation et export seulement) ?
+- [x] **EF-513** : une proposition IA dont une citation est introuvable dans la preuve est-elle écartée ?
+- [ ] **EF-315** : après réouverture par l'administrateur d'organisation, la campagne repart à quel statut (« En cours » ou « En validation ») ?
+
 ## 🟠 Toujours à poser (liste initiale, non encore traitée)
 - [ ] Existe-t-il chez MNA un **mapping PCI ↔ GIE** (même partiel) ou PCI ↔ ISO 27001 ?
 - [ ] **Modèles réels anonymisés** : fichier Excel de suivi d'audit, rapport type, plan d'action type ?
 - [ ] **Modèle de rapport Word / charte graphique MNA** ?
 - [ ] Qui sera notre **référent métier** pour valider le mapping, les règles et la recette ? (Noor ou Rabah ?)
-- [ ] **Criticité** des écarts : échelle (3 ou 4 niveaux) ? Calcul ?
+- [x] **Criticité** des écarts : échelle (3 ou 4 niveaux) ? Calcul ?
 - [ ] Pondération du statut **« Partiellement conforme »** dans le taux de conformité ?
-- [ ] **Transitions** entre statuts de campagne (proposition dans [01_Sujet_Detaille.md](../01_Sujet_Detaille.md) § 5.2) ?
-- [ ] Qui peut **rouvrir** une campagne clôturée ?
+- [x] **Transitions** entre statuts de campagne (proposition dans [01_Sujet_Detaille.md](../01_Sujet_Detaille.md) § 5.2) ?
+- [x] Qui peut **rouvrir** une campagne clôturée ?
 - [ ] **Contrôle compensatoire** et **approche personnalisée** PCI à gérer ?
-- [ ] Le contributeur client voit-il les **résultats** et **rapports** ?
+- [x] Le contributeur client voit-il les **résultats** et **rapports** ?
 - [ ] **Systèmes cibles** prioritaires pour les commandes fixes (AD ? Linux ? autres ?)
 - [ ] Langues : interface en **français** uniquement ? Rapports FR / EN ?
 - [ ] Usage du **texte intégral PCI DSS** dans la plateforme couvert par la licence PCI SSC (surtout en mode SaaS commercial) ?
@@ -49,6 +63,17 @@
 
 | Date | Question | Réponse | CR |
 |---|---|---|---|
+| 21/12/2026 | EF-105 : licence expirée ou suspendue ? | **Lecture seule** (consultation et export) | [2.2](../specifications/2.2_Exigences_Fonctionnelles.md) |
+| 21/12/2026 | Transitions entre statuts de campagne ? | **Diagramme d'états proposé validé** | 2.2 |
+| 21/12/2026 | Qui peut rouvrir une campagne clôturée ? | L'**administrateur d'organisation** | 2.2 |
+| 21/12/2026 | EF-410 : N/A refusé ? | Le contrôle devient **Non conforme** (pas « Non évalué ») | 2.2 |
+| 21/12/2026 | EF-513 : citation IA introuvable ? | La proposition est **écartée** | 2.2 |
+| 21/12/2026 | Échelle de criticité ? | **4 niveaux** : faible, moyenne, élevée, critique | 2.2 |
+| 21/12/2026 | Scinder le super administrateur ? | **Oui** : opérateur de la plateforme + administrateur d'organisation | [2.1](../specifications/2.1_Acteurs_Cas_Utilisation.md) |
+| 21/12/2026 | Mode B : qui tient responsable de mission / auditeur ? | L'**équipe conformité** de l'entreprise | 2.1 |
+| 21/12/2026 | Le contributeur client voit-il résultats et rapport ? | **Non** : seulement ses **demandes** et ses **actions** ; comptes **désactivés à la clôture** | 2.1 |
+| 21/12/2026 | Mode B : référentiels propres ? | **Oui**, une organisation licenciée peut importer ses propres référentiels | 2.1 |
+| 21/12/2026 | Remédiation (retest) et validation des N/A ? | **Conservées** ; validation des N/A par le responsable de mission **obligatoire** | 2.1 |
 | 05/11/2026 | Assister à des audits ? | **Oui**, côté MNA (pas chez les clients) | [CR n°1](Comptes_Rendus/CR_2026-11-05_Reunion_lancement.md) D1 |
 | 05/11/2026 | Acquisition du VPS ? | Plus tard ; **estimation des ressources** à fournir **avant le 16/11/2026** (Rahim) | D2 |
 | 05/11/2026 | Jours de présence ? | **Lundi**, chaque semaine | D3 |

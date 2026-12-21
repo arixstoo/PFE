@@ -1,0 +1,56 @@
+@startuml UC_04_Evaluation
+!include _style.iuml
+title M4 — Évaluation des contrôles (4 méthodes)
+left to right direction
+
+actor "Auditeur" as AUD
+actor "Responsable\nde mission" as RM
+actor "Contributeur" as CTB
+actor "Système cible\n(AD, Linux)\n<<système>>" as SYS
+
+RM --|> AUD
+
+rectangle "M4 — Évaluation des contrôles" {
+  usecase "UC-4.1 Parcourir la campagne\n(domaine → contrôle → preuve)" as UC41
+  usecase "UC-4.2 Évaluer manuellement\nun contrôle (méthode 3)" as UC42
+  usecase "Saisir constat\net recommandation" as UC42a
+  usecase "UC-4.3 Déclarer un N/A justifié\n(méthode 4)" as UC43
+  usecase "UC-4.4 Valider ou refuser un N/A\n(obligatoire)" as UC44
+  usecase "UC-4.5 Évaluer par commande fixe\n(méthode 1 : observé / attendu)" as UC45
+  usecase "Appliquer le moteur\nde règles" as UC45a
+  usecase "UC-4.6 Exécuter le script de commandes\net déposer son résultat" as UC46
+  usecase "UC-4.7 Valider une proposition\n(accepter, modifier, rejeter)" as UC47
+  usecase "UC-4.8 Valider en lot\nles propositions conformes" as UC48 <<S>>
+  usecase "UC-4.9 Consulter l'historique\nd'un contrôle" as UC49
+  usecase "UC-4.10 Documenter un\ncontrôle compensatoire" as UC410 <<C>>
+}
+
+AUD --> UC41
+AUD --> UC42
+AUD --> UC43
+AUD --> UC45
+AUD --> UC47
+AUD --> UC49
+RM --> UC44
+CTB --> UC46
+UC46 --> SYS
+
+UC42 .> UC42a : <<include>>
+UC45 .> UC45a : <<include>>
+UC48 .> UC47 : <<extend>>
+UC410 .> UC42 : <<extend>>
+
+note right of UC47
+  Toute proposition (commande fixe ou IA, cf. M5)
+  reste « À vérifier » tant que l'auditeur ne l'a pas
+  validée. KPI et mapping n'utilisent que le statut validé.
+end note
+note right of UC46
+  Script autonome en lecture seule, liste blanche
+  de commandes, jeton à usage unique, sortie JSON hachée.
+end note
+note right of UC42
+  Commentaire obligatoire si
+  Partiellement conforme ou Non conforme.
+end note
+@enduml

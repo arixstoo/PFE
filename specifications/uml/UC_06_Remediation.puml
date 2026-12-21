@@ -1,0 +1,42 @@
+@startuml UC_06_Remediation
+!include _style.iuml
+title M6 — Remédiation : non-conformités, actions correctives, retest
+left to right direction
+
+actor "Auditeur" as AUD
+actor "Responsable\nde mission" as RM
+actor "Contributeur" as CTB
+actor "Lecteur /\nDirection" as LEC
+actor "Planificateur\n<<temps>>" as CLK
+
+RM --|> AUD
+
+rectangle "M6 — Remédiation" {
+  usecase "UC-6.1 Enregistrer une non-conformité\n(criticité, constat)" as UC61
+  usecase "UC-6.2 Définir les actions correctives\n(responsable, échéance)" as UC62
+  usecase "UC-6.3 Mettre à jour une action\net joindre une preuve de correction" as UC63
+  usecase "UC-6.4 Réaliser le retest" as UC64
+  usecase "UC-6.5 Clôturer la non-conformité" as UC65
+  usecase "UC-6.6 Suivre le plan d'action\n(contributeur : ses actions)" as UC66
+  usecase "UC-6.7 Signaler les actions en retard" as UC67
+}
+
+AUD --> UC61
+RM --> UC62
+CTB --> UC63
+AUD --> UC64
+LEC --> UC66
+CTB --> UC66
+CLK --> UC67
+
+UC65 .> UC64 : <<extend>>
+
+note right of UC61
+  Créée automatiquement quand un contrôle est
+  validé Non conforme ou Partiellement conforme.
+end note
+note bottom of UC64
+  Retest KO ⇒ retour en remédiation ;
+  retest OK ⇒ non-conformité clôturée.
+end note
+@enduml

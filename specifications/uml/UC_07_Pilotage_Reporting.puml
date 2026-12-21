@@ -1,0 +1,49 @@
+@startuml UC_07_Pilotage_Reporting
+!include _style.iuml
+title M7 — Pilotage : KPI, historique, couverture croisée et rapports
+left to right direction
+
+actor "Auditeur" as AUD
+actor "Responsable\nde mission" as RM
+actor "Lecteur /\nDirection" as LEC
+actor "Service IA locale\n<<système>>" as IA
+
+RM --|> AUD
+
+rectangle "M7 — Pilotage et reporting" {
+  usecase "UC-7.1 Consulter le tableau de bord KPI" as UC71
+  usecase "UC-7.2 Comparer avec la\ncampagne précédente" as UC72
+  usecase "UC-7.3 Calculer la couverture croisée\nestimée de l'autre référentiel" as UC73
+  usecase "Appliquer les règles\nde mapping (CDC § 8.1)" as UC73a
+  usecase "UC-7.4 Consulter la couverture croisée\n(mention « estimée »)" as UC74
+  usecase "UC-7.5 Générer le rapport\n(PDF, Word, Excel)" as UC75
+  usecase "UC-7.6 Pré-rédiger la\nsynthèse exécutive" as UC76 <<C>>
+  usecase "UC-7.7 Exporter les résultats\n(CSV, JSON)" as UC77 <<S>>
+  usecase "UC-7.8 Télécharger un rapport" as UC78
+  usecase "UC-7.9 Vue consolidée\nmulti-entités" as UC79 <<C>>
+}
+
+AUD --> UC71
+LEC --> UC71
+LEC --> UC72
+AUD --> UC73
+LEC --> UC74
+AUD --> UC75
+AUD --> UC77
+LEC --> UC78
+LEC --> UC79
+
+UC73 .> UC73a : <<include>>
+UC76 .> UC75 : <<extend>>
+UC76 --> IA
+
+note right of UC73
+  Partiel ⇒ jamais « Conforme » sur la cible ;
+  multiple ⇒ tous les contrôles requis ;
+  non mappé ⇒ non couvert ; périmètre douteux ⇒ « À vérifier ».
+end note
+note right of UC75
+  12 sections du CDC § 13.1, dont la section 11
+  « Résultat du mapping ». Génération journalisée.
+end note
+@enduml

@@ -1,0 +1,55 @@
+@startuml UC_05_Preuves_IA
+!include _style.iuml
+title M5 — Preuves et analyse par IA locale (méthode 2)
+left to right direction
+
+actor "Contributeur" as CTB
+actor "Auditeur" as AUD
+actor "Planificateur\n<<temps>>" as CLK
+actor "Service IA locale\n<<système>>" as IA
+
+rectangle "M5 — Preuves et analyse IA" {
+  package "Dépôt et traitement automatique (asynchrone)" {
+    usecase "UC-5.2 Déposer une preuve" as UC52
+    usecase "Contrôler le fichier\n(type réel, taille, antivirus,\nSHA-256, chiffrement)" as UC52a
+    usecase "UC-5.3 Extraire et indexer\nle contenu" as UC53
+    usecase "UC-5.4 Proposer les liens\npreuve ↔ contrôles" as UC54
+    usecase "UC-5.6 Proposer un statut par contrôle\n(statut + justification + citations\n+ confiance)" as UC56
+  }
+  package "Revue par l'auditeur" {
+    usecase "UC-5.1 Demander une preuve" as UC51
+    usecase "UC-5.5 Lier ou délier une preuve\nà des contrôles" as UC55
+    usecase "UC-5.7 Traiter la proposition IA\n(accepter, modifier, rejeter,\ndemander un complément)" as UC57
+    usecase "UC-5.8 Changer le statut d'une preuve\n(validée, rejetée, obsolète)" as UC58
+    usecase "UC-5.9 Réutiliser une preuve\nd'une campagne précédente" as UC59 <<S>>
+    usecase "UC-5.10 Signaler les preuves\nanciennes / obsolètes" as UC510 <<S>>
+  }
+  usecase "UC-5.11 Consulter ses\ndemandes de preuve" as UC511
+}
+
+CTB --> UC52
+CTB --> UC511
+AUD --> UC52
+UC52 .> UC52a : <<include>>
+UC52 .> UC53 : <<include>>
+UC53 .> UC54 : <<include>>
+UC54 .> UC56 : <<include>>
+UC53 --> IA
+UC54 --> IA
+UC56 --> IA
+
+AUD --> UC51
+AUD --> UC55
+AUD --> UC57
+AUD --> UC58
+AUD --> UC59
+CLK --> UC510
+
+legend bottom right
+  <b>Cœur du besoin MNA</b> (CR du 23/11/2026) : la plateforme lit les preuves
+  et les relie aux contrôles ; l'auditeur ne fait que valider (UC-5.5, UC-5.7).
+  Pas de chatbot (D10) ; citations vérifiées dans le texte source ; aucun envoi externe.
+  « Demander un complément » (UC-5.7) déclenche UC-5.1 ; une preuve réutilisée (UC-5.9)
+  doit être revalidée (UC-5.8). Fond gris : Should / Could.
+endlegend
+@enduml

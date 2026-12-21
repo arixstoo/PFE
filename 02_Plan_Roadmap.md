@@ -128,9 +128,9 @@ gantt
 
 | # | Tâche | Comment faire | Durée | Qui | Claude |
 |---|---|---|---|---|---|
-| 2.1 | Acteurs & cas d'utilisation — **dans les deux modes** (A : cabinet ↔ clients ; B : organisation licenciée ↔ ses entités internes) | UML cas d'utilisation global + par module | 2 j | A | 🤖 |
-| 2.2 | **Exigences fonctionnelles numérotées** (EF-xx) depuis le CDC + décisions des CR | Une exigence = une phrase testable ; traçabilité CDC/CR → EF | 3 j | A+B | 🤖 Premier jet |
-| 2.3 | User stories + critères d'acceptation, MoSCoW | [Backlog_User_Stories.md](conception/Backlog_User_Stories.md) | 2 j | B | 🤖 |
+| 2.1 | Acteurs & cas d'utilisation — **dans les deux modes** (A : cabinet ↔ clients ; B : organisation licenciée ↔ ses entités internes) | UML cas d'utilisation global + par module | 2 j | A | ✅ Fait (21/12) : [2.1_Acteurs_Cas_Utilisation.md](specifications/2.1_Acteurs_Cas_Utilisation.md) — 10 acteurs, 7 modules, 62 UC, diagrammes PlantUML ; à valider en 2.8 |
+| 2.2 | **Exigences fonctionnelles numérotées** (EF-xx) depuis le CDC + décisions des CR | Une exigence = une phrase testable ; traçabilité CDC/CR → EF | 3 j | A+B | ✅ Premier jet (21/12) : [2.2_Exigences_Fonctionnelles.md](specifications/2.2_Exigences_Fonctionnelles.md) — 122 EF (106 Must), traçabilité CDC/CR → EF → UC ; propositions tranchées par MNA sauf EF-607 et EF-703 |
+| 2.3 | User stories + critères d'acceptation, MoSCoW | [Backlog_User_Stories.md](conception/Backlog_User_Stories.md) | 2 j | B | ✅ Fait (21/12) : backlog v2 — 72 stories (54 Must), critères d'acceptation, traçabilité EF/UC, sprint cible |
 | 2.4 | ENF & exigences de sécurité mesurables (ASVS L2 [S10]) | | 1 j | A | 🤖 |
 | 2.5 | Diagrammes de séquence clés | | 2 j | A+B | 🤖 |
 | 2.6 | **Matrice exigence PCI → méthode** (commande fixe / IA / manuel / N/A) | Tableur ; valider avec un auditeur MNA (lien avec 1.2) | 3 j | A+B | 🤝 Proposition ; 🙋 validation |

@@ -1,0 +1,54 @@
+@startuml UC_03_Entites_Campagnes
+!include _style.iuml
+title M3 — Entités auditées et campagnes
+left to right direction
+
+actor "Responsable\nde mission" as RM
+actor "Auditeur" as AUD
+actor "Lecteur /\nDirection" as LEC
+actor "Administrateur\nd'organisation" as ADM
+
+rectangle "M3 — Entités auditées et campagnes" {
+  usecase "UC-3.1 Gérer une entité auditée\n(fiche, contacts, actifs)" as UC31
+  usecase "UC-3.2 Gérer les documents généraux\nréutilisables de l'entité" as UC32 <<S>>
+  usecase "UC-3.3 Créer une campagne\n(entité, référentiel + version, dates)" as UC33
+  usecase "UC-3.4 Constituer l'équipe\n(auditeurs, contributeurs)" as UC34
+  usecase "UC-3.5 Définir le périmètre et\nles contrôles applicables" as UC35
+  usecase "Appliquer les règles\nd'applicabilité" as UC35a
+  usecase "UC-3.6 Faire évoluer le statut\nde la campagne" as UC36
+  usecase "UC-3.7 Clôturer la campagne\n(gel des résultats)" as UC37
+  usecase "UC-3.8 Créer la campagne N+1\nà partir de N" as UC38 <<S>>
+  usecase "UC-3.10 Rouvrir une campagne\nclôturée (justifiée)" as UC310
+  usecase "UC-3.9 Consulter les campagnes\nd'une entité" as UC39
+}
+
+RM --> UC31
+RM --> UC32
+RM --> UC33
+RM --> UC34
+RM --> UC35
+RM --> UC36
+RM --> UC37
+AUD --> UC39
+LEC --> UC39
+ADM --> UC310
+
+UC33 .> UC34 : <<include>>
+UC35 .> UC35a : <<include>>
+UC38 .> UC33 : <<extend>>
+
+note right of UC36
+  8 statuts : Brouillon → En préparation → En cours
+  ⇄ En attente de preuves → En validation
+  → En remédiation ⇄ En retest → Clôturée.
+  Seules les transitions autorisées sont proposées.
+end note
+note right of UC37
+  Lecture seule, rapport final haché (SHA-256),
+  comptes contributeurs externes désactivés.
+end note
+legend bottom right
+  Chacun ne voit que les entités et campagnes où il est affecté (RBAC contextuel).
+  Fond gris : Should / Could.
+endlegend
+@enduml
