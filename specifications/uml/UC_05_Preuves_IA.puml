@@ -3,8 +3,8 @@
 title M5 — Preuves et analyse par IA locale (méthode 2)
 left to right direction
 
-actor "Contributeur" as CTB
-actor "Auditeur" as AUD
+actor "Contributeur\nMISSION_CONTRIBUTOR" as CTB
+actor "Auditeur\nMISSION_AUDITOR" as AUD
 actor "Planificateur\n<<temps>>" as CLK
 actor "Service IA locale\n<<système>>" as IA
 

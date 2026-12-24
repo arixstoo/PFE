@@ -1,31 +1,38 @@
 @startuml UC_01_Organisations_Comptes
 !include _style.iuml
-title M1 — Organisations, licences et comptes
+title M1 — Plateforme, organisations d'audit et comptes
 left to right direction
 
 actor "Utilisateur\nauthentifié" as U
-actor "Opérateur de\nla plateforme" as OP
-actor "Administrateur\nd'organisation" as ADM
+actor "Administrateur de\nla plateforme\nPLATFORM_ADMIN" as OP
+actor "Administrateur\nd'organisation\nORGANIZATION_ADMIN" as ADM
 actor "Annuaire d'entreprise\n(OIDC)\n<<système>>" as IDP
 
-rectangle "M1 — Organisations, licences et comptes" {
+rectangle "M1 — Plateforme, organisations d'audit et comptes" {
   usecase "UC-1.1 S'authentifier\n(mot de passe + MFA TOTP)" as UC11
   usecase "UC-1.2 Gérer son compte\n(mot de passe, MFA)" as UC12
-  usecase "UC-1.3 Créer une organisation\n(prestataire ou licenciée)" as UC13
+  usecase "UC-1.13 Gérer les administrateurs\nde la plateforme" as UC113
+  usecase "UC-1.3 Créer une AUDIT_ORG\n(nouvelle instance + base)" as UC13
+  usecase "Nommer l'unique\nORGANIZATION_ADMIN" as UC13a
   usecase "UC-1.4 Gérer la licence\net les modules activés" as UC14
-  usecase "UC-1.5 Gérer les utilisateurs\net leurs rôles" as UC15
-  usecase "UC-1.6 Paramétrer l'organisation\n(politique, modèle de rapport)" as UC16 <<S>>
+  usecase "UC-1.12 S'ajouter soi-même\nà une AUDIT_ORG (journalisé)" as UC112 <<S>>
+  usecase "UC-1.5 Gérer les comptes\nde l'AUDIT_ORG" as UC15
+  usecase "UC-1.11 Enrôler un compte\nsur des CLIENT_ORG" as UC111
+  usecase "UC-1.6 Paramétrer l'AUDIT_ORG\n(politique, modèle de rapport)" as UC16 <<S>>
   usecase "UC-1.7 Se connecter par SSO" as UC17 <<C>>
   usecase "UC-1.8 Consulter le journal d'audit" as UC18
   usecase "UC-1.9 Vérifier l'intégrité\ndu journal (chaînage)" as UC19 <<C>>
-  usecase "Créer le premier\nadministrateur" as UC13a
 }
 
 U --> UC11
 U --> UC12
+OP --> UC113
 OP --> UC13
 OP --> UC14
+OP --> UC112
+OP --> UC15
 ADM --> UC15
+ADM --> UC111
 ADM --> UC16
 ADM --> UC18
 UC17 .> UC11 : <<extend>>
@@ -35,13 +42,17 @@ UC19 .> UC18 : <<extend>>
 
 note right of UC14
   Modules PCI DSS / GIE, nombre d'utilisateurs,
-  quotas (stockage, analyses IA), échéance.
-  Licence expirée ⇒ organisation en lecture seule.
+  échéance. Licence expirée ⇒ AUDIT_ORG en lecture seule.
 end note
 note right of OP
-  Séparation des tâches : l'opérateur gère
-  organisations et licences, mais n'accède
-  jamais au contenu des audits (US-155).
+  Aucun accès aux données d'audit par défaut.
+  Peut créer un compte dans toute AUDIT_ORG
+  (y compris pour lui-même : journalisé et
+  notifié à l'ORGANIZATION_ADMIN).
+end note
+note right of UC111
+  Un compte doit être enrôlé sur le CLIENT_ORG
+  avant de recevoir un rôle dans ses campagnes.
 end note
 legend right
   Fond blanc : Must (MVP) · fond gris : Should / Could

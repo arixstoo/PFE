@@ -3,9 +3,10 @@
 title M2 — Référentiels, versions et mappings
 left to right direction
 
-actor "Opérateur de\nla plateforme" as OP
-actor "Administrateur\nd'organisation" as ADM
-actor "Auditeur" as AUD
+actor "Administrateur de\nla plateforme\nPLATFORM_ADMIN" as OP
+actor "Administrateur\nd'organisation\nORGANIZATION_ADMIN" as ADM
+actor "Auditeur\nMISSION_AUDITOR" as AUD
+actor "Responsable\nde mission\nMISSION_MANAGER" as RM
 actor "Service IA locale\n<<système>>" as IA
 
 rectangle "M2 — Référentiels, versions et mappings" {
@@ -27,6 +28,7 @@ ADM --> UC22
 OP --> UC25
 ADM --> UC25
 AUD --> UC24
+RM --> UC24
 UC21 .> UC21a : <<include>>
 UC23 .> UC22 : <<extend>>
 UC25 .> UC26 : <<include>>
@@ -35,8 +37,8 @@ UC27 --> IA
 OP --> UC28
 
 legend bottom right
-  <b>Opérateur</b> : bibliothèque globale (PCI DSS v4.0.1, GIE, mapping GIE ↔ PCI),
-  visible des organisations ayant le module. <b>Admin d'organisation</b> : référentiels propres.
+  <b>Admin plateforme</b> : bibliothèque globale (PCI DSS v4.0.1, GIE, mapping GIE ↔ PCI),
+  visible des AUDIT_ORG ayant le module. <b>Admin d'organisation</b> : référentiels propres.
   Une version publiée est immuable ; une campagne garde sa version jusqu'à la clôture.
   Une correspondance suggérée (UC-2.7) n'est jamais publiée sans validation humaine.
   Fond gris : Should / Could.

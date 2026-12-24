@@ -13,7 +13,7 @@
 | K1 | **Deux modes de déploiement** : (A) *service* — MNA audite ses clients ; (B) *SaaS sous licence* — des entreprises font leurs audits internes | Réunion 05/11, D11 |
 | K2 | **On-premise / environnement privé possible**, fonctionnement **sans Internet** (IA locale, pas de CDN) | CDC § 14–15 |
 | K3 | **IA locale** : aucune preuve envoyée à une API publique | CDC § 10.2, § 14 ; loi 18-07 [S12] |
-| K4 | **Multi-tenant strict** : aucune fuite entre clients — et, en SaaS, entre **organisations licenciées** | CDC § 14 ; [A14], [D2] |
+| K4 | **Multi-tenant strict** : aucune fuite entre **AUDIT_ORG** (organisations d'audit), entre **CLIENT_ORG** d'une même AUDIT_ORG, ni entre campagnes | CDC § 14 ; [A14], [D2] |
 | K5 | **Référentiels = données** (rien de PCI/GIE dans le code) | CDC § 6 |
 | K6 | **Sécurité by design**, bonnes pratiques | Réunion 05/11, D12 ; [S10] |
 | K7 | **Produit vendable** → licences des dépendances compatibles avec une distribution commerciale (éviter l'AGPL dans le cœur, sauf accord MNA) | D11 + D7 |
@@ -72,9 +72,9 @@ Notes de 1 (mauvais) à 5 (excellent). Score = Σ (note × poids). **À ajuster 
 |---|---|---|---|---|
 | **Pool** (base partagée + `tenant_id` + RLS) | Toutes les organisations dans la même base, filtrage applicatif **et** RLS | Simple, économique, une seule migration | Une erreur de filtrage = fuite → tests IDOR obligatoires | **Par défaut** (MVP, SaaS mutualisé) |
 | **Bridge** (un schéma PostgreSQL par organisation, ex. `django-tenants`) | Même base, schémas séparés | Isolation plus forte, export/suppression d'un tenant facile | Migrations × N schémas | Option si MNA l'exige |
-| **Silo** (une instance/base par organisation) | Déploiement dédié | Isolation maximale, adapté aux banques exigeantes | Coût et exploitation | Mode A on-prem et clients SaaS « premium » |
+| **Silo** (une instance/base par organisation) | Déploiement dédié | Isolation maximale, adapté aux banques exigeantes | Coût et exploitation | **Retenu** (CR 23/11, hiérarchie du 24/12) : une instance par AUDIT_ORG, en SaaS comme on-premise |
 
-→ **Concevoir le code pour le modèle Pool**, mais **packager** la plateforme (Docker Compose) pour pouvoir aussi la livrer en **Silo**. Les deux modes de la réunion sont ainsi couverts sans deux bases de code.
+→ *Recommandation initiale (09/11) : coder pour le modèle Pool et packager en Silo.* **Décision finale : Silo** — chaque AUDIT_ORG a sa propre instance et sa propre base (comptes + preuves) ; vendre en SaaS = créer une nouvelle instance. Dans une instance, les CLIENT_ORG sont isolés de façon applicative (enrôlement + rôles de campagne + RLS). Les 4 cas (SaaS / on-premise × audit interne / cabinet) sont couverts sans deux bases de code.
 
 ## 6. Tâches asynchrones
 
@@ -111,7 +111,7 @@ Notes de 1 (mauvais) à 5 (excellent). Score = Σ (note × poids). **À ajuster 
 ### 9.1 Runtime
 | Option | Atout | Limite | Usage |
 |---|---|---|---|
-| **Ollama** | Installation triviale, catalogue de modèles, API HTTP | Débit faible sous charge concurrente (41 vs 793 tokens/s pour vLLM dans [G1]) | **Développement**, mode A mono-cabinet |
+| **Ollama** | Installation triviale, catalogue de modèles, API HTTP | Débit faible sous charge concurrente (41 vs 793 tokens/s pour vLLM dans [G1]) | **Développement**, petite instance unique |
 | **vLLM** | PagedAttention, débit ×2–4 [A8], API compatible OpenAI | Nécessite un GPU NVIDIA, plus de VRAM pré-allouée | **Production SaaS** avec GPU |
 | **llama.cpp (server)** | Très léger, CPU ou GPU, format GGUF quantifié | Moins de fonctions de service | Serveur **sans GPU** |
 

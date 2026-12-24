@@ -1,8 +1,10 @@
 # Modèle de données (proposition)
 
-> Points délicats : **versioning immuable** des référentiels, **multi-tenant à deux niveaux**, distinction **statut proposé / validé**, **historique**. Ce modèle couvre les 4 lots ; on implémente les tables au fil des sprints mais on les **conçoit toutes dès la Phase 3 (conception)**.
+> Points délicats : **versioning immuable** des référentiels, **isolation à trois niveaux** (AUDIT_ORG → CLIENT_ORG → campagne), distinction **statut proposé / validé**, **historique**. Ce modèle couvre les 4 lots ; on implémente les tables au fil des sprints mais on les **conçoit toutes dès la Phase 3 (conception)**.
 >
-> **Mise à jour 09/11/2026 (réunion du 05/11, D11) :** ajout du niveau **Organisation** (tenant) au-dessus du **Client** pour le **mode SaaS sous licence**, et des entités **License** / **LicensedModule**. En mode A (service), il n'y a qu'une organisation : MNA. Pas d'import d'anciennes versions PCI (D8) : seules PCI DSS v4.0.1 et le GIE (basé sur PCI DSS 3.2) sont chargés.
+> **Mise à jour 24/12/2026 — hiérarchie et rôles :** le *tenant* est l'**AUDIT_ORG** (organisation d'audit), qui a **sa propre instance et sa propre base** (comptes + preuves) ; elle contient des **CLIENT_ORG** (organisations auditées : une seule, elle-même, en audit interne ; une par client pour un cabinet). Les comptes appartiennent à l'AUDIT_ORG, sont **enrôlés** sur des CLIENT_ORG (`ClientOrgMembership`) et reçoivent des **rôles de mission par campagne** (`CampaignRole`). Un registre central (plan de contrôle) ne contient que les AUDIT_ORG, leurs licences et les administrateurs de la plateforme. Voir les 4 cas dans [2.1](../specifications/2.1_Acteurs_Cas_Utilisation.md) § 1.
+>
+> *Mise à jour 09/11/2026 (D11) : licences et modules (`License`, `LicensedModule`). Pas d'import d'anciennes versions PCI (D8) : seules PCI DSS v4.0.1 et le GIE (basé sur PCI DSS 3.2) sont chargés.*
 
 ---
 
@@ -12,23 +14,40 @@
 classDiagram
     direction LR
 
-    class Organization {
-      id, name, type "service_provider|licensee"
-      status, deployment "shared|dedicated"
+    %% ---- Registre plateforme (plan de contrôle) ----
+    class PlatformAdmin { id, email, mfa_secret, status }
+    class AuditOrg {
+      id, name, deployment "saas|on_prem"
+      instance_url, db_name, storage_bucket
+      organization_admin_email
+      status "active|suspended"
     }
     class License {
-      id, organization_id, plan
+      id, audit_org_id, plan
       start_date, end_date, max_users
       status "active|suspended|expired"
     }
     class LicensedModule { license_id, framework_id }
-    Organization "1" --> "*" License
+    AuditOrg "1" --> "*" License
     License "1" --> "*" LicensedModule
+
+    %% ---- Base propre à chaque AUDIT_ORG ----
+    class User {
+      id, email (unique dans l'AUDIT_ORG)
+      is_organization_admin (un seul vrai)
+      is_external, created_by_platform_admin
+      status, mfa_secret
+    }
+    class ClientOrgMembership {
+      user_id, client_org_id
+      granted_by, granted_at
+    }
+    User "1" --> "*" ClientOrgMembership
 
     class Framework {
       id, code "PCI-DSS | GIE | ..."
       name, publisher, description
-      owner_organization_id (null = bibliothèque globale)
+      origin "global_library|own"
     }
     class FrameworkVersion {
       id, framework_id, version "4.0.1"
@@ -55,29 +74,36 @@ classDiagram
     Domain "1" --> "*" Control
     Control "0..1" --> "*" Control : parent
 
-    class Client {
-      id, organization_id, name, legal_info, sector
+    class ClientOrg {
+      id, name, legal_info, sector
+      is_self (audit interne : l'AUDIT_ORG elle-même)
       status
     }
-    Organization "1" --> "*" Client
-    class Contact { id, client_id, name, role, email }
-    class Asset { id, client_id, type, name, criticality, in_cde }
-    Client "1" --> "*" Contact
-    Client "1" --> "*" Asset
+    ClientOrg "1" --> "*" ClientOrgMembership
+    class Contact { id, client_org_id, name, role, email }
+    class Asset { id, client_org_id, type, name, criticality, in_cde }
+    ClientOrg "1" --> "*" Contact
+    ClientOrg "1" --> "*" Asset
 
     class Campaign {
-      id, client_id, name
+      id, client_org_id, name
       framework_version_id
+      created_by (ORGANIZATION_ADMIN)
       mapping_set_id (nullable)
       status (8 états)
       start_date, end_date, scope_description
       closed_at, closed_by
       previous_campaign_id
     }
-    class CampaignMember { campaign_id, user_id, role }
+    class CampaignRole {
+      campaign_id, user_id
+      role "MISSION_MANAGER|MISSION_AUDITOR|MISSION_CONTRIBUTOR|MISSION_READER"
+      assigned_by, assigned_at
+    }
     class CampaignAsset { campaign_id, asset_id }
-    Client "1" --> "*" Campaign
-    Campaign "1" --> "*" CampaignMember
+    ClientOrg "1" --> "*" Campaign
+    Campaign "1" --> "*" CampaignRole
+    User "1" --> "*" CampaignRole
     Campaign "1" --> "*" CampaignAsset
     Campaign --> FrameworkVersion
 
@@ -86,6 +112,9 @@ classDiagram
       applicable (bool), method
       proposed_status, proposed_by "script|ai|user"
       validated_status, validated_by, validated_at
+      review_status "pending|approved|returned"
+      reviewed_by (MISSION_MANAGER), reviewed_at
+      review_comment, self_validated (bool)
       comment, finding_text, recommendation
       criticality
       na_reason, na_review_status
@@ -99,7 +128,7 @@ classDiagram
     ControlAssessment "1" --> "*" AssessmentHistory
 
     class Evidence {
-      id, client_id, campaign_id
+      id, client_org_id, campaign_id
       filename, mime_type, size, sha256
       storage_key, source "upload|collector"
       document_date, uploaded_by, uploaded_at
@@ -171,7 +200,8 @@ classDiagram
     Campaign "1" --> "*" Report
 
     class AuditLog {
-      id, at, user_id, client_id, campaign_id
+      id, at, user_id, actor_kind "user|platform_admin"
+      client_org_id, campaign_id
       action, object_type, object_id
       before (JSON), after (JSON), ip, user_agent
       prev_hash, hash
@@ -187,19 +217,26 @@ classDiagram
 - Comparer deux campagnes sur deux versions différentes → table optionnelle `ControlEquivalence(old_control_id, new_control_id, type)` (ex. PCI v4.0.1 → future v5).
 - Le GIE étant basé sur PCI DSS 3.2, le **MappingSet GIE ↔ PCI v4.0.1** peut stocker dans `rationale` la référence 3.2 d'origine et le lien vers le *Summary of Changes* [S2] — utile pour justifier chaque correspondance.
 
-### 2.2 Multi-tenant (isolation à deux niveaux)
-- **Niveau 1 — Organisation** (mode SaaS) : toutes les tables métier portent `organization_id` (directement ou par jointure) ; une organisation n'a jamais connaissance d'une autre. Les référentiels de la **bibliothèque globale** (`owner_organization_id = null`) sont lisibles par les organisations qui ont le **module sous licence**.
-- **Niveau 2 — Client** : toutes les tables « client » portent `client_id` (directement ou via `campaign_id`).
-- Modèle « pool » par défaut (base partagée) ; le même schéma fonctionne en « silo » (une instance par organisation) — voir [Choix_Technologiques.md](Choix_Technologiques.md) § 5 et [D2].
+### 2.2 Isolation à trois niveaux et rôles
+- **Niveau 1 — AUDIT_ORG (physique, modèle Silo)** : chaque AUDIT_ORG a sa **propre instance, sa propre base PostgreSQL et son propre stockage de preuves** ; aucune table n'est partagée, donc aucune colonne `audit_org_id` n'est nécessaire dans la base métier. Vendre en SaaS = créer une nouvelle instance. Le **registre plateforme** (`PlatformAdmin`, `AuditOrg`, `License`) est une base séparée qui ne contient aucune donnée d'audit. Les référentiels de la **bibliothèque globale** sont copiés dans les instances qui ont le **module sous licence** (`origin = global_library`).
+- **Niveau 2 — CLIENT_ORG (applicatif)** : toutes les tables « client » portent `client_org_id` (directement ou via `campaign_id`). Un compte ne voit un CLIENT_ORG que s'il y est **enrôlé** (`ClientOrgMembership`, créé par l'ORGANIZATION_ADMIN).
+- **Niveau 3 — Campagne (rôles)** : les droits sur une campagne viennent uniquement de `CampaignRole`. Un compte peut avoir **plusieurs lignes** (cumul de rôles, plusieurs campagnes) ; **aucun héritage** entre rôles.
+- **Contraintes d'intégrité :**
+  1. `CampaignRole` unique sur `(campaign_id, user_id, role)` ; insertion refusée si le compte n'a pas de `ClientOrgMembership` sur le `client_org_id` de la campagne ;
+  2. une campagne garde toujours **au moins un** `MISSION_MANAGER` (vérifié à la création et à chaque retrait) ; seuls les MISSION_MANAGER sont nommés par l'ORGANIZATION_ADMIN, les autres rôles par un MISSION_MANAGER de la campagne ;
+  3. retirer un `ClientOrgMembership` supprime les `CampaignRole` du compte dans les campagnes de ce CLIENT_ORG ;
+  4. exactement un `User.is_organization_admin = true` par instance (index unique partiel) ;
+  5. un compte créé par l'admin plateforme pour lui-même (`created_by_platform_admin`) est journalisé et notifié à l'ORGANIZATION_ADMIN.
 - **Défense en profondeur** :
-  1. Manager Django par défaut qui filtre sur les clients autorisés de l'utilisateur courant ;
-  2. Vérification de permission objet dans chaque vue (DRF `has_object_permission`) ;
-  3. **PostgreSQL Row-Level Security** [D1] avec `SET app.current_organization_id` et `app.current_client_ids` par requête (fortement recommandé en mode SaaS) ;
-  4. Tests automatiques d'IDOR : pour chaque endpoint, un utilisateur du client A (ou de l'organisation 1) tente d'accéder à un objet du client B (ou de l'organisation 2) → 404.
+  1. Manager Django par défaut qui filtre sur les CLIENT_ORG où l'utilisateur est enrôlé et les campagnes où il a un rôle ;
+  2. Vérification de permission objet dans chaque vue (DRF `has_object_permission`), selon le rôle tenu **dans la campagne de l'objet** ;
+  3. **PostgreSQL Row-Level Security** [D1] avec `SET app.current_client_org_ids` et `app.current_campaign_ids` par requête ;
+  4. Tests automatiques d'IDOR : pour chaque endpoint, un compte enrôlé sur le CLIENT_ORG A (ou sans rôle dans la campagne X) tente d'accéder à un objet du CLIENT_ORG B (ou de la campagne Y) → 404.
 - Les identifiants exposés sont des **UUID** (non devinables), pas des entiers séquentiels.
 
-### 2.3 Statut proposé vs validé
-- `proposed_status` (script, IA ou saisie) et `validated_status` (décision de l'auditeur).
+### 2.3 Statut proposé, validé, approuvé
+- `proposed_status` (script, IA ou saisie) et `validated_status` (décision du MISSION_AUDITOR).
+- `review_status` : approbation par **au moins un** MISSION_MANAGER de la campagne (OU) ; `returned` renvoie le résultat à l'auditeur avec un commentaire. La campagne ne quitte « En validation » que si tous les résultats sont `approved`. `self_validated = true` quand l'approbateur est aussi l'auteur du résultat (cumul de rôles).
 - Les KPI et le mapping n'utilisent **que** `validated_status` ; un contrôle avec proposition non validée compte comme « À vérifier ».
 - Chaque changement → `AssessmentHistory` + `AuditLog`.
 
@@ -221,8 +258,11 @@ classDiagram
 | Type mapping | FULL, PARTIAL, MULTIPLE, NONE |
 | Indicateur couverture | COVERED, PARTIAL, NOT_COVERED, NOT_MAPPED, TO_VERIFY |
 | Criticité | CRITICAL, HIGH, MEDIUM, LOW |
-| Rôle | PLATFORM_OPERATOR, ORG_ADMIN, MISSION_MANAGER, AUDITOR, CLIENT_CONTRIBUTOR, READER |
-| Type d'organisation | SERVICE_PROVIDER (ex. MNA, mode A), LICENSEE (mode B) |
+| Rôle plateforme | PLATFORM_ADMIN |
+| Rôle d'AUDIT_ORG | ORGANIZATION_ADMIN (un par AUDIT_ORG) |
+| Rôle de mission (par campagne) | MISSION_MANAGER, MISSION_AUDITOR, MISSION_CONTRIBUTOR, MISSION_READER |
+| Déploiement d'une AUDIT_ORG | SAAS, ON_PREM |
+| Revue d'un résultat | PENDING, APPROVED, RETURNED |
 | Statut de licence | ACTIVE, SUSPENDED, EXPIRED |
 
 ## 4. Format d'import d'un référentiel (extrait)

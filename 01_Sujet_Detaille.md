@@ -156,19 +156,21 @@ Centraliser · automatiser les collectes techniques · analyser localement les p
 | **Contributeur client** | Dépôt de preuves, réponses aux demandes, suivi des actions affectées | Client | Uploader la politique de mots de passe, répondre à une demande, mettre à jour une action |
 | **Direction / lecteur** | Consultation KPI, synthèses, historique, rapports | MNA ou client | Voir le dashboard, télécharger le rapport |
 
-> 💡 **Interprétation :** les rôles se combinent avec le **périmètre** : un auditeur n'a accès qu'aux campagnes où il est affecté ; un contributeur client ne voit **que son client** et seulement les demandes qui le concernent. C'est un **RBAC contextuel** (rôle × client × campagne × action) → voir [conception/Securite_Plateforme.md](conception/Securite_Plateforme.md).
+> ✅ **Adaptation retenue (24/12/2026) :** le super administrateur est scindé en **PLATFORM_ADMIN** (gère la plateforme, crée les AUDIT_ORG, sans accès aux audits par défaut) et **ORGANIZATION_ADMIN** (un par AUDIT_ORG : crée les CLIENT_ORG, les comptes, les enrôle, lance les campagnes et nomme leurs managers). Les autres rôles deviennent des **rôles de mission, valables dans une seule campagne** et cumulables : MISSION_MANAGER (constitue l'équipe, valide les résultats des auditeurs — un manager suffit pour avancer), MISSION_AUDITOR, MISSION_CONTRIBUTOR, MISSION_READER. C'est un **RBAC contextuel** (AUDIT_ORG × enrôlement CLIENT_ORG × rôle dans la campagne × action) → [2.1](specifications/2.1_Acteurs_Cas_Utilisation.md) § 2, [Securite_Plateforme.md](conception/Securite_Plateforme.md).
 
 ```mermaid
 flowchart TB
-    SA[Super admin] -->|gère| REF[Référentiels & mapping]
-    SA -->|gère| USR[Utilisateurs]
-    RM[Responsable de mission] -->|crée / clôture| CAMP[Campagne]
-    RM -->|affecte| AUD[Auditeur]
-    AUD -->|évalue| CTRL[Contrôles]
-    AUD -->|demande preuve| CC[Contributeur client]
+    PA[PLATFORM_ADMIN] -->|crée + nomme l'admin| AO[AUDIT_ORG]
+    PA -->|gère| REF[Bibliothèque de référentiels]
+    OA[ORGANIZATION_ADMIN] -->|crée, enrôle les comptes| CO[CLIENT_ORG]
+    OA -->|lance + nomme les managers| CAMP[Campagne]
+    RM[MISSION_MANAGER] -->|ajoute auditeurs, contributeurs, lecteurs| CAMP
+    RM -->|valide les résultats| CTRL
+    AUD[MISSION_AUDITOR] -->|évalue| CTRL[Contrôles]
+    AUD -->|demande preuve| CC[MISSION_CONTRIBUTOR]
     CC -->|dépose| PRV[Preuves]
     CC -->|met à jour| ACT[Actions correctives]
-    DIR[Direction / lecteur] -->|consulte| KPI[KPI & rapports]
+    DIR[MISSION_READER] -->|consulte| KPI[Résultats, KPI & rapports]
 ```
 
 ---
@@ -490,7 +492,9 @@ Création/modification/clôture de campagne · ajout/suppression/remplacement de
 > | **A. Service** | MNA (auditeurs) + contributeurs de ses clients | MNA **audite ses clients** | Multi-clients au sein d'une organisation (MNA) — ce que décrit le CDC |
 > | **B. SaaS sous licence** | Des **entreprises** qui achètent une licence | Leurs **audits internes** | **Multi-organisation** : chaque entreprise licenciée est un *tenant* isolé avec ses propres utilisateurs, entités, campagnes ; gestion des **licences et modules** (PCI DSS, GIE…) ; isolation inter-organisations ; déploiement mutualisé **ou** dédié |
 >
-> → Conception : un **modèle à deux niveaux** *Organisation (tenant) → Entité auditée (client) → Campagne*. Dans le mode A, l'organisation est MNA et les entités sont ses clients ; dans le mode B, l'organisation est l'entreprise licenciée et les entités sont ses filiales/périmètres. Un seul code, deux usages. Références : [A14], [D2], [D3]. Détails : [Architecture_Technique.md](conception/Architecture_Technique.md), [Modele_de_Donnees.md](conception/Modele_de_Donnees.md), [Choix_Technologiques.md](conception/Choix_Technologiques.md).
+> → Conception : un **modèle à deux niveaux** *Organisation (tenant) → Entité auditée (client) → Campagne*. Dans le mode A, l'organisation est MNA et les entités sont ses clients ; dans le mode B, l'organisation est l'entreprise licenciée et les entités sont ses filiales/périmètres. Un seul code, deux usages. Références : [A14], [D2], [D3].
+>
+> ✅ **Mise à jour 24/12/2026 :** les deux modes deviennent **4 cas** d'un même modèle *PLATFORM_ADMIN → AUDIT_ORG → CLIENT_ORG → Campagne* : SaaS ou on-premise × audit interne (un seul CLIENT_ORG : elle-même) ou cabinet d'audit (un CLIENT_ORG par client). Chaque AUDIT_ORG a sa propre instance et sa propre base ; vendre en SaaS = créer une nouvelle instance. Voir [2.1](specifications/2.1_Acteurs_Cas_Utilisation.md) § 1. Détails : [Architecture_Technique.md](conception/Architecture_Technique.md), [Modele_de_Donnees.md](conception/Modele_de_Donnees.md), [Choix_Technologiques.md](conception/Choix_Technologiques.md).
 
 ---
 

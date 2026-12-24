@@ -1,54 +1,65 @@
 @startuml UC_03_Entites_Campagnes
 !include _style.iuml
-title M3 — Entités auditées et campagnes
+title M3 — Organisations auditées (CLIENT_ORG) et campagnes
 left to right direction
 
-actor "Responsable\nde mission" as RM
-actor "Auditeur" as AUD
-actor "Lecteur /\nDirection" as LEC
-actor "Administrateur\nd'organisation" as ADM
+actor "Administrateur\nd'organisation\nORGANIZATION_ADMIN" as ADM
+actor "Responsable\nde mission\nMISSION_MANAGER" as RM
+actor "Auditeur\nMISSION_AUDITOR" as AUD
+actor "Lecteur\nMISSION_READER" as LEC
 
-rectangle "M3 — Entités auditées et campagnes" {
-  usecase "UC-3.1 Gérer une entité auditée\n(fiche, contacts, actifs)" as UC31
-  usecase "UC-3.2 Gérer les documents généraux\nréutilisables de l'entité" as UC32 <<S>>
-  usecase "UC-3.3 Créer une campagne\n(entité, référentiel + version, dates)" as UC33
-  usecase "UC-3.4 Constituer l'équipe\n(auditeurs, contributeurs)" as UC34
-  usecase "UC-3.5 Définir le périmètre et\nles contrôles applicables" as UC35
-  usecase "Appliquer les règles\nd'applicabilité" as UC35a
-  usecase "UC-3.6 Faire évoluer le statut\nde la campagne" as UC36
-  usecase "UC-3.7 Clôturer la campagne\n(gel des résultats)" as UC37
+rectangle "M3 — CLIENT_ORG et campagnes" {
+  usecase "UC-3.1 Gérer un CLIENT_ORG\n(fiche, contacts, actifs)" as UC31
+  usecase "UC-3.3 Lancer une campagne\n(CLIENT_ORG, référentiel + version, dates)" as UC33
+  usecase "Nommer un ou plusieurs\nMISSION_MANAGER" as UC33a
   usecase "UC-3.8 Créer la campagne N+1\nà partir de N" as UC38 <<S>>
   usecase "UC-3.10 Rouvrir une campagne\nclôturée (justifiée)" as UC310
-  usecase "UC-3.9 Consulter les campagnes\nd'une entité" as UC39
+  usecase "UC-3.2 Gérer les documents généraux\nréutilisables du CLIENT_ORG" as UC32 <<S>>
+  usecase "UC-3.4 Constituer l'équipe\n(auditeurs, contributeurs, lecteurs\nparmi les comptes enrôlés)" as UC34
+  usecase "UC-3.5 Définir le périmètre et\nles contrôles applicables" as UC35
+  usecase "Appliquer les règles\nd'applicabilité" as UC35a
+  usecase "UC-3.11 Valider les résultats\ndes auditeurs" as UC311
+  usecase "UC-3.6 Faire évoluer le statut\nde la campagne" as UC36
+  usecase "UC-3.7 Clôturer la campagne\n(gel des résultats)" as UC37
+  usecase "UC-3.9 Consulter les campagnes\nd'un CLIENT_ORG" as UC39
 }
 
-RM --> UC31
+ADM --> UC31
+ADM --> UC33
+ADM --> UC38
+ADM --> UC310
+ADM --> UC39
 RM --> UC32
-RM --> UC33
 RM --> UC34
 RM --> UC35
+RM --> UC311
 RM --> UC36
 RM --> UC37
+RM --> UC39
 AUD --> UC39
 LEC --> UC39
-ADM --> UC310
 
-UC33 .> UC34 : <<include>>
+UC33 .> UC33a : <<include>>
 UC35 .> UC35a : <<include>>
 UC38 .> UC33 : <<extend>>
 
+note right of UC311
+  Approbation d'au moins un MISSION_MANAGER
+  de la campagne (OU) avant de quitter
+  « En validation » ; renvoi avec commentaire.
+end note
 note right of UC36
   8 statuts : Brouillon → En préparation → En cours
   ⇄ En attente de preuves → En validation
   → En remédiation ⇄ En retest → Clôturée.
-  Seules les transitions autorisées sont proposées.
 end note
 note right of UC37
   Lecture seule, rapport final haché (SHA-256),
-  comptes contributeurs externes désactivés.
+  comptes externes sans autre mission désactivés.
 end note
 legend bottom right
-  Chacun ne voit que les entités et campagnes où il est affecté (RBAC contextuel).
+  Chacun ne voit que les CLIENT_ORG où il est enrôlé et les campagnes où il a un rôle.
+  L'ORGANIZATION_ADMIN voit les métadonnées de toutes les campagnes.
   Fond gris : Should / Could.
 endlegend
 @enduml

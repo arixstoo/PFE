@@ -158,7 +158,7 @@ gantt
 |---|---|---|---|---|---|
 | 3.1 | ADR des choix technologiques (issus de U.2) | 1 page par décision | 1 j | A+B | 🤖 |
 | 3.2 | **Architecture logique & physique** — **deux modes de déploiement** (service / SaaS mutualisé / SaaS dédié) | C4 niveaux 1–3 | 2 j | A | 🤖 |
-| 3.3 | **Modèle de données** : organisation (tenant) → entités auditées → campagnes ; licences ; versioning | [Modele_de_Donnees.md](conception/Modele_de_Donnees.md) | 3 j | A | 🤖 |
+| 3.3 | **Modèle de données** : AUDIT_ORG (tenant, instance dédiée) → CLIENT_ORG → campagnes → rôles de mission ; licences ; versioning | [Modele_de_Donnees.md](conception/Modele_de_Donnees.md) | 3 j | A | 🤖 |
 | 3.4 | Format d'import référentiel + mapping (JSON Schema) | Inspiré OSCAL [S7] | 1 j | A | 🤖 |
 | 3.5 | Format des **commandes fixes** et des règles | [Methodes_Evaluation_et_IA_Locale.md](connaissances/Methodes_Evaluation_et_IA_Locale.md) | 1 j | A | 🤖 |
 | 3.6 | Conception IA (pipeline, prompts, schéma de sortie) | idem | 2 j | B | 🤖 |
@@ -188,7 +188,7 @@ gantt
 | Tâche | Détails | Claude |
 |---|---|---|
 | Authentification + MFA (TOTP) + politique de mots de passe | | 🤖 |
-| **Organisations (tenants) + licences + modules activés** (mode SaaS) | Une organisation = MNA (mode A) ou une entreprise licenciée (mode B) | 🤖 |
+| **AUDIT_ORG + licences + modules activés, enrôlements CLIENT_ORG, rôles de mission** | 4 cas : SaaS / on-premise × audit interne / cabinet d'audit | 🤖 |
 | RBAC contextuel (rôle × organisation × entité auditée × campagne × action) | Vérifié côté serveur | 🤖 |
 | Isolation multi-niveaux + tests IDOR « organisation A ne voit jamais B » et « client X ne voit jamais Y » | | 🤖 |
 | CRUD entités auditées (fiche client), contacts, actifs | | 🤖 |

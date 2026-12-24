@@ -80,7 +80,7 @@
 - **PingCastle**, **Purple Knight** : audit de sécurité AD (score de risque) — vous pouvez comparer vos collecteurs AD à leurs résultats.
 - **OpenSCAP / CIS-CAT / Lynis / Wazuh SCA** : conformité de configuration système. Idée de perspective : **importer leurs résultats** comme preuves automatiques.
 
-### 2.8 Modèles SaaS et licences (mode B, D11)
+### 2.8 Modèles SaaS et licences (cas SaaS ① ②, D11)
 - Comment les éditeurs GRC vendent leurs offres : par utilisateur, par module/référentiel, par organisation, auto-hébergé vs SaaS (comparer CISO Assistant community/pro, Eramba community/enterprise, offres SaaS).
 - Architecture multi-tenant : modèles pool / bridge / silo [D2], [D3] ; risques de maintenance et d'isolation [A14].
 
@@ -88,8 +88,8 @@
 
 | Critère | Excel/Word | CISO Assistant | Eramba | Vanta/Drata | **Notre plateforme** |
 |---|---|---|---|---|---|
-| Multi-clients (cabinet) cloisonné — mode A | ❌ | ⚠️ (à vérifier) | ⚠️ | ❌ (mono-entreprise) | ✅ |
-| SaaS multi-organisation sous licence — mode B | ❌ | ⚠️ (à vérifier) | ⚠️ | ✅ (SaaS) | ✅ |
+| Multi-clients (cabinet) cloisonné — cas ② ④ | ❌ | ⚠️ (à vérifier) | ⚠️ | ❌ (mono-entreprise) | ✅ |
+| SaaS multi-organisation sous licence — cas ① ② | ❌ | ⚠️ (à vérifier) | ⚠️ | ✅ (SaaS) | ✅ |
 | PCI DSS v4.0.1 | manuel | ✅ | ⚠️ | ✅ | ✅ |
 | Référentiel GIE Monétique | manuel | ❌ | ❌ | ❌ | ✅ |
 | Référentiels génériques et versionnés | ❌ | ✅ | ⚠️ | ❌ | ✅ |

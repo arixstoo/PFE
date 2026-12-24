@@ -3,12 +3,11 @@
 title M7 — Pilotage : KPI, historique, couverture croisée et rapports
 left to right direction
 
-actor "Auditeur" as AUD
-actor "Responsable\nde mission" as RM
-actor "Lecteur /\nDirection" as LEC
+actor "Auditeur\nMISSION_AUDITOR" as AUD
+actor "Responsable\nde mission\nMISSION_MANAGER" as RM
+actor "Lecteur\nMISSION_READER" as LEC
 actor "Service IA locale\n<<système>>" as IA
 
-RM --|> AUD
 
 rectangle "M7 — Pilotage et reporting" {
   usecase "UC-7.1 Consulter le tableau de bord KPI" as UC71
@@ -37,6 +36,11 @@ UC73 .> UC73a : <<include>>
 UC76 .> UC75 : <<extend>>
 UC76 --> IA
 
+RM --> UC71
+RM --> UC72
+RM --> UC74
+RM --> UC78
+RM --> UC79
 note right of UC73
   Partiel ⇒ jamais « Conforme » sur la cible ;
   multiple ⇒ tous les contrôles requis ;

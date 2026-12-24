@@ -83,13 +83,17 @@
 
 | Terme | Définition |
 |---|---|
-| **Multi-tenant** | Une seule instance logicielle sert plusieurs clients (tenants) avec isolation des données. Ici, **deux niveaux** : organisation (tenant SaaS) → client / entité auditée. |
-| **SaaS** | Software as a Service : logiciel fourni en service (souvent hébergé par l'éditeur), vendu par abonnement / **licence**. Mode B de la plateforme (réunion du 05/11/2026). |
-| **Organisation (tenant)** | Dans la plateforme : MNA (mode service) ou une entreprise **licenciée** (mode SaaS), totalement isolée des autres. |
-| **Licence / module** | Droit d'usage d'une organisation : durée, nombre d'utilisateurs, **modules** référentiels activés (PCI DSS, GIE…). |
+| **Multi-tenant** | Une seule plateforme sert plusieurs clients (tenants) avec isolation des données. Ici, **trois niveaux** : AUDIT_ORG (instance et base dédiées) → CLIENT_ORG → campagne. |
+| **SaaS** | Software as a Service : logiciel fourni en service (souvent hébergé par l'éditeur), vendu par abonnement / **licence**. Ici : MNA héberge une instance par AUDIT_ORG cliente (cas ① et ②). |
+| **On-premise** | Logiciel installé sur les serveurs de l'acheteur (cas ③ et ④) ; son DSI est alors PLATFORM_ADMIN. |
+| **AUDIT_ORG** | Organisation d'audit, *tenant* de la plateforme : celle qui audite (cabinet, ou entreprise qui s'audite elle-même). Une instance et une base par AUDIT_ORG (comptes + preuves) ; un seul ORGANIZATION_ADMIN. |
+| **CLIENT_ORG** | Organisation auditée, rattachée à une AUDIT_ORG : un par client pour un cabinet ; un seul (elle-même) en audit interne. Toute AUDIT_ORG peut en créer plusieurs. |
+| **Enrôlement** | Autorisation, donnée par l'ORGANIZATION_ADMIN, d'un compte sur un CLIENT_ORG ; préalable à tout rôle dans ses campagnes. |
+| **Rôles** | PLATFORM_ADMIN (plateforme, sans accès aux audits par défaut) · ORGANIZATION_ADMIN (une AUDIT_ORG) · rôles de mission valables dans **une seule campagne** et cumulables : MISSION_MANAGER, MISSION_AUDITOR, MISSION_CONTRIBUTOR, MISSION_READER. |
+| **Licence / module** | Droit d'usage d'une AUDIT_ORG : durée, nombre d'utilisateurs, **modules** référentiels activés (PCI DSS, GIE…). |
 | **Pool / Bridge / Silo** | Modèles d'isolation SaaS : base partagée filtrée (pool), schéma par tenant (bridge), instance dédiée (silo). |
 | **RBAC** | Role-Based Access Control : droits attribués selon le rôle. |
-| **ABAC** | Attribute-Based Access Control : droits selon des attributs (client, campagne…). Le CDC décrit un RBAC contextuel proche de l'ABAC. |
+| **ABAC** | Attribute-Based Access Control : droits selon des attributs (client, campagne…). La plateforme applique un RBAC contextuel proche de l'ABAC : AUDIT_ORG × enrôlement CLIENT_ORG × rôle dans la campagne × action. |
 | **IDOR** | Insecure Direct Object Reference : accès à un objet d'un autre utilisateur en changeant un ID — **la** faille à tester en multi-tenant. |
 | **RLS** | Row-Level Security (PostgreSQL) : filtrage des lignes au niveau de la base. |
 | **MFA / TOTP** | Authentification multifacteur / mot de passe à usage unique basé sur le temps (Google Authenticator…). |

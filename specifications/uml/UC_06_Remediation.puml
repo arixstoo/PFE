@@ -3,13 +3,12 @@
 title M6 — Remédiation : non-conformités, actions correctives, retest
 left to right direction
 
-actor "Auditeur" as AUD
-actor "Responsable\nde mission" as RM
-actor "Contributeur" as CTB
-actor "Lecteur /\nDirection" as LEC
+actor "Auditeur\nMISSION_AUDITOR" as AUD
+actor "Responsable\nde mission\nMISSION_MANAGER" as RM
+actor "Contributeur\nMISSION_CONTRIBUTOR" as CTB
+actor "Lecteur\nMISSION_READER" as LEC
 actor "Planificateur\n<<temps>>" as CLK
 
-RM --|> AUD
 
 rectangle "M6 — Remédiation" {
   usecase "UC-6.1 Enregistrer une non-conformité\n(criticité, constat)" as UC61
@@ -31,6 +30,7 @@ CLK --> UC67
 
 UC65 .> UC64 : <<extend>>
 
+RM --> UC66
 note right of UC61
   Créée automatiquement quand un contrôle est
   validé Non conforme ou Partiellement conforme.

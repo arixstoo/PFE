@@ -1,25 +1,23 @@
 @startuml UC_00_Global
 !include _style.iuml
-title Diagramme de cas d'utilisation global — Audit Nostra (modes A et B)
+title Diagramme de cas d'utilisation global — Nostra (4 cas : SaaS / on-prem × interne / cabinet)
 left to right direction
 
-actor "Opérateur de\nla plateforme" as OP
-actor "Administrateur\nd'organisation" as ADM
-actor "Auditeur" as AUD
-actor "Responsable\nde mission" as RM
-actor "Contributeur" as CTB
-actor "Lecteur /\nDirection" as LEC
+actor "Administrateur de\nla plateforme\nPLATFORM_ADMIN" as OP
+actor "Administrateur\nd'organisation\nORGANIZATION_ADMIN" as ADM
+actor "Responsable\nde mission\nMISSION_MANAGER" as RM
+actor "Auditeur\nMISSION_AUDITOR" as AUD
+actor "Contributeur\nMISSION_CONTRIBUTOR" as CTB
+actor "Lecteur\nMISSION_READER" as LEC
 
 actor "Service IA locale\n<<système>>" as IA
 actor "Système cible\n(AD, Linux)\n<<système>>" as SYS
 actor "Planificateur\n<<temps>>" as CLK
 
-RM --|> AUD
-
-rectangle "Audit Nostra" {
-  usecase "M1 — Gérer les organisations,\nlicences et comptes" as G1
+rectangle "Nostra" {
+  usecase "M1 — Gérer la plateforme, les AUDIT_ORG,\nles comptes et les enrôlements" as G1
   usecase "M2 — Gérer les référentiels,\nversions et mappings" as G2
-  usecase "M3 — Gérer les entités auditées\net les campagnes" as G3
+  usecase "M3 — Gérer les CLIENT_ORG,\nles campagnes et les équipes" as G3
   usecase "M4 — Évaluer les contrôles\n(4 méthodes)" as G4
   usecase "M5 — Gérer les preuves\net l'analyse IA" as G5
   usecase "M6 — Suivre la remédiation\n(non-conformités, actions, retest)" as G6
@@ -30,7 +28,10 @@ OP --> G1
 ADM --> G1
 OP --> G2
 ADM --> G2
+ADM --> G3
 RM --> G3
+RM --> G6
+RM --> G7
 AUD --> G4
 AUD --> G5
 CTB --> G5
@@ -45,14 +46,17 @@ G6 --> CLK
 G5 --> CLK
 
 note right of RM
-  Hérite de tous les cas de l'Auditeur.
-  Tous les acteurs humains s'authentifient
-  (mot de passe + MFA, voir M1).
+  Rôles de mission (MANAGER, AUDITOR,
+  CONTRIBUTOR, READER) : valables dans
+  une seule campagne, cumulables, sans héritage.
+  Au moins un MANAGER valide les résultats
+  de l'auditeur pour avancer (OU).
 end note
 
 note bottom of G1
-  Mode A : une seule organisation (MNA, prestataire).
-  Mode B : une organisation par entreprise licenciée
-  (instance « silo »), modules PCI DSS / GIE sous licence.
+  PLATFORM_ADMIN crée chaque AUDIT_ORG (instance + base dédiées)
+  et nomme son unique ORGANIZATION_ADMIN ; aucun accès aux audits
+  par défaut. ORGANIZATION_ADMIN crée comptes et CLIENT_ORG,
+  enrôle les comptes, lance les campagnes et nomme leurs managers.
 end note
 @enduml

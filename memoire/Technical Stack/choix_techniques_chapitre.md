@@ -12,7 +12,7 @@ Chaque technologie retenue répond à au moins une de ces contraintes :
 
 | # | Contrainte | Conséquence technique |
 |---|---|---|
-| K1 | **Deux modes** : service (MNA audite ses clients) et SaaS sous licence | Un seul code, livré en **une instance dédiée par organisation** (modèle Silo) |
+| K1 | **Quatre cas** : SaaS ou on-premise × audit interne ou cabinet d'audit | Un seul code, livré en **une instance dédiée par AUDIT_ORG** (modèle Silo) |
 | K2 | **On-premise, sans Internet** | Tout en conteneurs Docker, aucun CDN ni API cloud |
 | K3 | **IA locale** : aucune preuve envoyée à une API publique (loi 18-07) | LLM, embeddings et extraction exécutés sur le serveur |
 | K4 | **Isolation stricte** entre organisations | Isolation **physique** : base, stockage et conteneurs propres à chaque organisation |
@@ -213,7 +213,7 @@ flowchart TB
 
 **Contrepartie :** chaque nouvelle organisation demande le déploiement d'une pile. Elle est automatisée par un script (`docker-compose.prod.yml` + `.env` propre au client + initialisation).
 
-**À l'intérieur d'une instance** (cas de MNA qui audite plusieurs clients), la séparation entre entités auditées reste **applicative** : chaque utilisateur n'accède qu'aux campagnes et entités qui lui sont affectées (RBAC côté serveur, managers Django filtrés), vérifiée par des tests d'accès croisé (IDOR).
+**À l'intérieur d'une instance** (cas d'un cabinet comme MNA qui audite plusieurs clients), la séparation entre CLIENT_ORG reste **applicative** : chaque compte n'accède qu'aux CLIENT_ORG où il est enrôlé et aux campagnes où il tient un rôle de mission (RBAC côté serveur, managers Django filtrés), vérifiée par des tests d'accès croisé (IDOR).
 
 ---
 
@@ -365,7 +365,7 @@ Les rapports sont générés par un **worker Celery dédié** puis déposés dan
 
 ## 11. Déploiement : Docker Compose
 
-- **Un seul paquet Docker, une pile par organisation (Silo)** : instance MNA (mode service), instance par organisation licenciée (SaaS) hébergée par MNA, ou instance installée chez le client (on-premise).
+- **Un seul paquet Docker, une pile par organisation (Silo)** : une instance par AUDIT_ORG, hébergée par MNA (SaaS) ou installée chez l'acheteur (on-premise), pour un audit interne ou un cabinet d'audit.
 - **Ajouter un client = lancer une nouvelle pile** avec son propre `.env`, sa base, son SeaweedFS et ses secrets, via un script d'initialisation.
 - **Deux réseaux Docker** : `frontend` (Nginx, qui sert la SPA React et relaie vers l'API) et `backend` **interne** (`internal: true`) pour la base, Redis, le stockage et le LLM → le LLM n'a **aucune route vers Internet**.
 - **Modèles IA pré-téléchargés** dans l'image ou un volume : fonctionnement hors ligne.
@@ -380,9 +380,9 @@ Les rapports sont générés par un **worker Celery dédié** puis déposés dan
 flowchart TB
     subgraph USERS["Utilisateurs"]
         direction LR
-        U1["Auditeur / Resp. mission"]
-        U2["Contributeur client"]
-        U3["Direction / lecteur"]
+        U1["Admin d'org. / Manager / Auditeur"]
+        U2["Contributeur (CLIENT_ORG)"]
+        U3["Lecteur"]
     end
 
     NGINX["Nginx<br/>HTTPS · en-têtes de sécurité · limites d'upload"]

@@ -2,17 +2,17 @@
 
 > Mise à jour du 09/11/2026 après la réunion du 05/11 ([CR](../organisation/Comptes_Rendus/CR_2026-11-05_Reunion_lancement.md)) :
 > - **Stack libre** (D5) : décision par **Rostom** avant le 16/11 → comparatif détaillé et références dans [Choix_Technologiques.md](Choix_Technologiques.md). Le tableau du § 2 reprend la recommandation ; **l'architecture logique ne dépend pas de la stack**.
-> - **Deux modes de déploiement** (D11) : **A. service** (MNA audite ses clients) et **B. SaaS sous licence** (audits internes d'entreprises) → § 1 et § 6.
+> - **Mise à jour 24/12/2026 — hiérarchie :** PLATFORM_ADMIN → AUDIT_ORG (une instance et une base par AUDIT_ORG) → CLIENT_ORG → campagne → rôles de mission. Les anciens « modes A / B » deviennent **4 cas** : SaaS ou on-premise × audit interne ou cabinet d'audit → § 1 et § 6, et [2.1](../specifications/2.1_Acteurs_Cas_Utilisation.md) § 1.
 > - Dimensionnement du serveur : [Estimation_Ressources_VPS.md](Estimation_Ressources_VPS.md).
 
 ---
 
 ## 1. Principes directeurs
 
-1. **Un seul code, deux modes** : le même paquet Docker sert en **mode service** (instance MNA), en **SaaS mutualisé** (plusieurs organisations licenciées, isolation « pool » + RLS) et en **SaaS dédié** (instance « silo » chez un client) [D2], [D3], [A14].
+1. **Un seul code, quatre cas** : le même paquet Docker sert une **instance par AUDIT_ORG** (modèle Silo), hébergée par MNA (**SaaS**) ou chez l'acheteur (**on-premise**), pour un **audit interne** (un seul CLIENT_ORG : elle-même) ou un **cabinet d'audit** (un CLIENT_ORG par client) [D2], [D3], [A14].
 2. **On-premise possible** : tout tourne en conteneurs Docker, **sans dépendance Internet** à l'exécution (pas de CDN, pas d'API cloud, modèles IA pré-téléchargés).
 3. **Référentiels = données** : rien de spécifique à PCI ou GIE dans le code (CDC § 6).
-4. **Sécurité by design** (exigée par MNA, D12) : multi-tenant strict, RBAC côté serveur, journal d'audit, secrets en coffre (CDC § 14).
+4. **Sécurité by design** (exigée par MNA, D12) : isolation stricte (instance par AUDIT_ORG, enrôlement par CLIENT_ORG, rôles par campagne), RBAC côté serveur, journal d'audit, secrets en coffre (CDC § 14).
 5. **Asynchrone pour le lourd** : IA, collectes, génération de rapports → files de tâches (CDC § 15).
 6. **Simplicité** : un « monolithe modulaire » + quelques services techniques, **pas de microservices** (inutile pour un PFE et plus dur à sécuriser).
 
@@ -41,9 +41,9 @@
 ```mermaid
 flowchart TB
     subgraph Users[Utilisateurs]
-        U1[Admin / Resp. mission / Auditeur<br/>MNA ou équipe conformité<br/>d'une organisation licenciée]
-        U2[Contributeur client / entité]
-        U3[Direction / lecteur]
+        U1[ORGANIZATION_ADMIN / MISSION_MANAGER / MISSION_AUDITOR<br/>cabinet ou équipe conformité interne]
+        U2[MISSION_CONTRIBUTOR<br/>personnel du CLIENT_ORG]
+        U3[MISSION_READER]
     end
 
     U1 & U2 & U3 -->|HTTPS| NGINX[Nginx<br/>TLS, en-têtes, WAF léger]
@@ -71,11 +71,11 @@ flowchart TB
 
 | App Django | Responsabilité | Lot |
 |---|---|---|
-| `organizations` | **Organisations (tenants)**, licences, modules activés (PCI, GIE…), quotas — mode SaaS | 1 |
-| `accounts` | Utilisateurs, MFA, sessions, rôles, affectations (organisation/client/campagne) | 1 |
-| `tenancy` | Entités auditées (clients), contacts, actifs, isolation à 2 niveaux (middleware + managers + RLS) | 1 |
+| `platform` | **Registre plateforme** (base séparée) : PLATFORM_ADMIN, AUDIT_ORG et leurs instances, licences, modules activés (PCI, GIE…), quotas | 1 |
+| `accounts` | Comptes de l'AUDIT_ORG, ORGANIZATION_ADMIN, MFA, sessions, enrôlements CLIENT_ORG, rôles de mission par campagne | 1 |
+| `tenancy` | CLIENT_ORG, contacts, actifs, isolation par enrôlement et par campagne (middleware + managers + RLS) | 1 |
 | `frameworks` | Référentiels, versions, domaines, contrôles, import/export, règles d'automatisation | 1 (+2) |
-| `campaigns` | Campagnes, machine à états, périmètre, applicabilité, équipe | 1 |
+| `campaigns` | Campagnes, machine à états, périmètre, applicabilité, équipe de mission, approbation des résultats par un manager | 1 |
 | `assessments` | Évaluations par contrôle (4 méthodes), statut proposé/validé, historique | 1 |
 | `evidence` | Preuves, métadonnées, hash, antivirus, stockage, réutilisation, obsolescence | 1 |
 | `findings` | Non-conformités, recommandations, actions correctives, retests | 1 |
@@ -92,7 +92,7 @@ flowchart TB
 ```mermaid
 sequenceDiagram
     actor Aud as Auditeur
-    actor Cli as Contributeur client
+    actor Cli as Contributeur (CLIENT_ORG)
     participant API
     participant W as Worker règles
     Aud->>API: Demande collecte AD (campagne X)
@@ -130,31 +130,23 @@ sequenceDiagram
 
 ## 6. Déploiement
 
-### 6.1 Les deux modes métier (réunion 05/11, D11)
+### 6.1 Les quatre cas (hiérarchie du 24/12/2026)
 
-```mermaid
-flowchart TB
-    subgraph A[Mode A — Service]
-        MNA[Organisation MNA] --> C1[Client Banque X]
-        MNA --> C2[Client Processeur Y]
-    end
-    subgraph B[Mode B — SaaS sous licence]
-        O1[Organisation licenciée 1<br/>licence : module PCI] --> E1[Entité / périmètre interne]
-        O2[Organisation licenciée 2<br/>licence : PCI + GIE] --> E2[Filiale A]
-        O2 --> E3[Filiale B]
-    end
-```
+![Les 4 cas](../specifications/uml/Cas_Deploiement_4.png)
 
-| Variante | Hébergement | Isolation | Pour qui |
-|---|---|---|---|
-| **A — Service** | Instance MNA (VPS ou on-prem) | Entre clients de MNA | MNA |
-| **B1 — SaaS mutualisé** | Instance hébergée par MNA, plusieurs organisations | « Pool » : `organization_id` + RLS + tests IDOR [D1], [D2] | Entreprises sans contrainte d'hébergement |
-| **B2 — SaaS dédié** | Même paquet Docker déployé chez le client (« silo ») | Physique | Banques exigeantes (souveraineté, loi 18-07 [S12]) |
+| Cas | Hébergement | PLATFORM_ADMIN | CLIENT_ORG | Exemple |
+|---|---|---|---|---|
+| ① SaaS · audit interne | Instance hébergée par MNA | MNA (éditeur) | Un : l'entreprise elle-même | Établissement de paiement sans équipe d'hébergement |
+| ② SaaS · cabinet d'audit | Instance hébergée par MNA | MNA (éditeur) | Un par client du cabinet | Petit cabinet d'audit |
+| ③ On-prem · audit interne | Instance chez l'acheteur | DSI de l'acheteur | Un : elle-même | Banque exigeante (souveraineté, loi 18-07 [S12]) |
+| ④ On-prem · cabinet d'audit | Instance chez le cabinet | IT du cabinet | Un par client | MNA pour ses propres missions |
+
+Dans tous les cas, **une AUDIT_ORG = une instance complète** (front, API, PostgreSQL, stockage, workers, IA) : l'isolation entre AUDIT_ORG est physique ; dans l'instance, elle est applicative (enrôlement CLIENT_ORG + rôle de campagne + RLS). Vendre en SaaS = créer une nouvelle instance depuis la console plateforme.
 
 ### 6.2 Environnements
 - **Dev** : `docker compose up` sur vos PC (profil sans GPU, petit modèle).
 - **Démo / pré-prod** : le **VPS** demandé à MNA (voir [Estimation_Ressources_VPS.md](Estimation_Ressources_VPS.md) : minimum 8 vCPU, 48 Go RAM, 512 Go SSD, GPU 24 Go ; confortable 12 vCPU, 64 Go RAM, 512 Go SSD, GPU 32 Go — le GPU est indispensable d'après le benchmark).
-- **Livrable « scripts de déploiement »** : `docker-compose.prod.yml`, `.env.example`, script d'initialisation (création de l'organisation et de l'admin, import des référentiels), sauvegarde/restauration (pg_dump + stockage objet + export référentiels), guide de durcissement.
+- **Livrable « scripts de déploiement »** : `docker-compose.prod.yml`, `.env.example`, script d'initialisation (création de l'AUDIT_ORG et de son ORGANIZATION_ADMIN, import des référentiels), sauvegarde/restauration (pg_dump + stockage objet + export référentiels), guide de durcissement.
 - **Réseaux Docker** : `frontend` (nginx ↔ api) et `backend` interne (`internal: true`) pour BDD, Redis, stockage, LLM → **le LLM n'a aucune route vers Internet** (preuve de l'exigence « IA locale »).
 
 ## 7. Structure du dépôt proposée
@@ -184,7 +176,7 @@ pci-conformity-manager/
 Écrire 1 page par décision (contexte, options, décision, conséquences) — très apprécié du jury :
 1. Django vs FastAPI
 2. Monolithe modulaire vs microservices
-3. Stratégie multi-tenant à deux niveaux (pool + RLS vs schéma par organisation vs silo) — mode SaaS
+3. Stratégie multi-tenant : silo par AUDIT_ORG (retenu) vs pool + RLS vs schéma par organisation ; isolation applicative des CLIENT_ORG
 4. Mode de collecte (commandes fixes en script autonome vs connecteur vs agent) — allégé (D9)
 5. Choix du LLM et du runtime
 6. Format des référentiels (JSON maison inspiré OSCAL vs OSCAL natif)

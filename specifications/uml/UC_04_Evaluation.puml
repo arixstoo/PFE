@@ -3,12 +3,11 @@
 title M4 — Évaluation des contrôles (4 méthodes)
 left to right direction
 
-actor "Auditeur" as AUD
-actor "Responsable\nde mission" as RM
-actor "Contributeur" as CTB
+actor "Auditeur\nMISSION_AUDITOR" as AUD
+actor "Responsable\nde mission\nMISSION_MANAGER" as RM
+actor "Contributeur\nMISSION_CONTRIBUTOR" as CTB
 actor "Système cible\n(AD, Linux)\n<<système>>" as SYS
 
-RM --|> AUD
 
 rectangle "M4 — Évaluation des contrôles" {
   usecase "UC-4.1 Parcourir la campagne\n(domaine → contrôle → preuve)" as UC41
@@ -40,6 +39,8 @@ UC45 .> UC45a : <<include>>
 UC48 .> UC47 : <<extend>>
 UC410 .> UC42 : <<extend>>
 
+RM --> UC41
+RM --> UC49
 note right of UC47
   Toute proposition (commande fixe ou IA, cf. M5)
   reste « À vérifier » tant que l'auditeur ne l'a pas

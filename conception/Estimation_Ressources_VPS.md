@@ -152,8 +152,8 @@ Les vrais dossiers de preuves seront plus lourds : **8K minimum, 16K confortable
 
 | Mode | Architecture cible | Ressources indicatives |
 |---|---|---|
-| **A — Service** (MNA audite ses clients) | 1 serveur applicatif + IA, hébergé chez MNA ou en environnement privé | Niveau « Confortable » : 12 vCPU, 64 Go RAM, GPU 32 Go, ≥ 512 Go SSD + sauvegarde externe |
-| **B — SaaS** (licences, une instance dédiée par organisation — modèle Silo) | Une pile Docker par organisation (base, stockage, conteneurs propres) + **pool d'inférence GPU** partagé ou dédié (vLLM) | Applicatif ≈ 24 Go RAM / 8 vCPU par instance ; GPU dimensionné selon le nombre d'analyses IA simultanées (à mesurer) |
+| **Instance unique** (ex. MNA en cabinet on-premise, ou une entreprise en audit interne) | 1 serveur applicatif + IA, hébergé chez MNA ou en environnement privé | Niveau « Confortable » : 12 vCPU, 64 Go RAM, GPU 32 Go, ≥ 512 Go SSD + sauvegarde externe |
+| **SaaS hébergé par MNA** (une instance dédiée par AUDIT_ORG — modèle Silo) | Une pile Docker par AUDIT_ORG (base, stockage, conteneurs propres) + **pool d'inférence GPU** partagé ou dédié (vLLM) | Applicatif ≈ 24 Go RAM / 8 vCPU par instance ; GPU dimensionné selon le nombre d'analyses IA simultanées (à mesurer) |
 
 > Localisation : pour un usage réel (données bancaires), privilégier un **hébergement en Algérie** ou on-premise (loi 18-07 [S12], souveraineté). Pour le PFE, la localisation est secondaire (données fictives).
 
