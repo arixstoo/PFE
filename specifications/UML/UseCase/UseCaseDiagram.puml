@@ -1,0 +1,110 @@
+@startuml UseCaseDiagram
+!include ../_style.iuml
+title Use Case Diagram - Audit Nostra
+
+' 1. Layout & Line Routing Settings
+left to right direction
+skinparam linetype ortho
+skinparam nodesep 24
+skinparam ranksep 45
+skinparam packagePadding 12
+skinparam packageStyle rectangle
+
+' 2. Actors
+actor "Organization\nMember" as OM
+
+actor "Platform\nAdministrator" as PA
+actor "Organization\nAdmin" as OA
+actor "Mission\nContributor" as MC
+actor "Mission\nAuditor" as MA
+actor "Mission\nObserver" as MO
+actor "Mission\nManager" as MM
+
+' 3. System Boundary & Sub-packages (declared in top-to-bottom crossing-free order)
+rectangle "Global System" {
+    rectangle "Platform, Organization, and Identity Management" as PKG_PLAT {
+        usecase "Observe Organization-Level KPIs" as UC1_6
+        usecase "Observe Standard-Level KPIs" as UC1_7
+        usecase "Manage Platform Settings" as UC1_4
+        usecase "Manage Organizations' Admins" as UC1_5
+        usecase "Manage Audit Organization Instances" as UC1_8
+        usecase "Manage User Accounts" as UC1_1
+        usecase "Manage User Account Permissions & Roles" as UC1_2
+        usecase "Manage Client Organizations" as UC1_3
+    }
+
+    rectangle "Mission Management" as PKG_MISS {
+        usecase "Create New Audit Mission" as UC2_1
+        usecase "Import Foreign Audit Results" as UC2_9
+        usecase "Observe Mission-Level KPIs" as UC2_8
+        usecase "Contribute Evidence to Mission" as UC2_2
+        usecase "Evaluate Controls" as UC2_3
+        usecase "View Mission Status and Results" as UC2_6
+        usecase "Validate Final Results" as UC2_5
+        usecase "Add Users to Mission" as UC2_7
+        usecase "Reject & Override\nAI Output" as UC2_4
+    }
+
+    ' Enforce exact top-to-bottom order along the main oval column.
+    ' In left-to-right mode, LOWER -[hidden]right-> UPPER places UPPER above LOWER.
+    UC1_7 -[hidden]right-> UC1_6
+    UC1_4 -[hidden]right-> UC1_7
+    UC1_5 -[hidden]right-> UC1_4
+    UC1_8 -[hidden]right-> UC1_5
+    UC1_1 -[hidden]right-> UC1_8
+    UC1_2 -[hidden]right-> UC1_1
+    UC1_3 -[hidden]right-> UC1_2
+    UC2_1 -[hidden]right-> UC1_3
+    UC2_9 -[hidden]right-> UC2_1
+    UC2_8 -[hidden]right-> UC2_9
+    UC2_2 -[hidden]right-> UC2_8
+    UC2_3 -[hidden]right-> UC2_2
+    UC2_6 -[hidden]right-> UC2_3
+    UC2_5 -[hidden]right-> UC2_6
+    UC2_7 -[hidden]right-> UC2_5
+}
+
+' Enforce matching top-to-bottom actor order (OM excluded so it stays left)
+OA -[hidden]right-> PA
+MC -[hidden]right-> OA
+MA -[hidden]right-> MC
+MO -[hidden]right-> MA
+MM -[hidden]right-> MO
+
+' 4. Inheritance (OM sits behind all specialized actors)
+OM <|-- OA
+OM <|-- MC
+OM <|-- MA
+OM <|-- MO
+OM <|-- MM
+
+' 5. Relationships ordered strictly top-to-bottom to avoid crossings
+OM --> UC1_6
+OM --> UC1_7
+
+PA --> UC1_4
+PA --> UC1_5
+PA --> UC1_8
+PA --> UC1_1
+
+OA --> UC1_1
+OA --> UC1_2
+OA --> UC1_3
+OA --> UC2_1
+OA --> UC2_9
+
+MC --> UC2_2
+
+MA --> UC2_3
+MA --> UC2_6
+
+MO --> UC2_6
+MO --> UC2_8
+
+MM --> UC2_6
+MM --> UC2_5
+MM --> UC2_7
+
+UC2_4 .up.> UC2_3 : <<extend>>
+
+@enduml
