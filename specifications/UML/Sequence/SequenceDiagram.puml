@@ -1,0 +1,87 @@
+@startuml SequenceDiagram
+!include _style.iuml
+title Audit Mission Lifecycle
+autonumber
+
+actor "Organization Admin" as OA
+actor "Mission Manager" as MM
+actor "Mission Contributor" as MC
+actor "Mission Auditor" as MA
+participant "Audit Nostra Backend" as App
+database "Management Database" as ManagementDB
+database "Evidence Database" as EvidenceDB 
+participant "AI Service" as AI
+
+== Create mission ==
+
+OA -> App: Create mission(client org, standard/version, manager(s))
+App -> ManagementDB: Validate & store mission
+ManagementDB --> App: Mission creation result & ID
+App --> OA: Mission created
+
+== Configure mission team ==
+
+MM -> App: Open assigned mission
+loop For each auditor, contributor, or observer to add
+  MM -> App: Assign account to mission with role
+  App -> ManagementDB: Verify account is enrolled in client Organization
+  alt Account is enrolled
+    App -> ManagementDB: Save mission role assignment
+    ManagementDB --> App: Assignment saved
+    App --> MM: User added to mission
+  else Account is not enrolled
+    App --> MM: Reject assignment; account must be enrolled first
+  end
+end
+
+== Gather evidence and evaluate controls ==
+
+opt A contributor submits evidence
+  MC -> App: Submit evidence for the mission
+  App -> EvidenceDB: Store evidence after anti-virus verification
+  EvidenceDB --> App: Evidence reference
+  App -> AI: Send Evidence for Indexing and Parsing
+  AI --> EvidenceDB: Save cleaned-up evidence
+  AI --> App: Notify of successful saving of evidence
+  App --> MC: Notify of successful saving of evidence
+end
+
+loop For each in-scope control
+  alt Fixed-command method
+    MA -> App: Execute predefined remote commands
+    App --> MA: Display output of command
+    App -> EvidenceDB: Store command's output as evidence for use with alternative control methods
+  else Evidence plus local AI method
+    App -> AI: Send control context
+    AI -> EvidenceDB: Retrieve relevant evidence
+    EvidenceDB --> AI: Returns relevant evidence
+    AI --> App: Evaluates context+evidence and returns evaluation
+    alt Auditor accepts proposal
+      MA -> App: Accept proposed assessment
+    else Auditor edits or rejects proposal
+      MA -> App: Submit correction for re-evalution or rejection and override with explanation
+    end
+  else Manual method
+    App -> MA: Control-specific Q&A form
+    MA --> App: Submit findings and rationale
+  else Not applicable method
+    MA -> App: Propose N/A with justification
+  end
+  App -> ManagementDB: Save auditor result and decision history
+  ManagementDB --> App: Result saved, awaiting manager validation
+  App --> MA: Result submitted for manager validation
+end
+
+== Manager approval ==
+
+MM -> App: Review mission results
+App -> ManagementDB: Load results and their decision history
+ManagementDB --> App: Mission results
+App --> MM: Display results for review
+
+MM -> App: Approve final results
+App -> ManagementDB: Verify assigned manager and record approval
+ManagementDB --> App: Approval recorded
+App --> MM: Results approved; mission may advance
+
+@enduml

@@ -1,0 +1,48 @@
+' _seq_style.iuml — Style commun des diagrammes de séquence — Audit Nostra
+hide footbox
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam roundcorner 14
+skinparam maxMessageSize 170
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam defaultFontColor #1E293B
+skinparam padding 8
+
+' Lifelines & arrows (slate-blue palette aligned with Use Case)
+skinparam SequenceMessageAlign center
+skinparam SequenceArrowThickness 1.5
+skinparam ArrowColor #44546A
+skinparam SequenceLifeLineBorderColor #8EA9DB
+skinparam SequenceLifeLineBackgroundColor #FFFFFF
+
+' Actors, participants & database
+skinparam ParticipantPadding 35
+skinparam ParticipantBackgroundColor #F7F9FC
+skinparam ParticipantBorderColor #1F3864
+skinparam ParticipantBorderThickness 1.4
+skinparam ActorStyle awesome
+skinparam ActorBackgroundColor #DEEAF6
+skinparam ActorBorderColor #1F3864
+skinparam DatabaseBackgroundColor #DEEAF6
+skinparam DatabaseBorderColor #1F3864
+
+' Frames (alt / loop / opt)
+skinparam SequenceGroupBorderColor #1F3864
+skinparam SequenceGroupBorderThickness 1.4
+skinparam SequenceGroupBackgroundColor #FAFBFD
+skinparam SequenceGroupBodyBackgroundColor transparent
+skinparam SequenceGroupHeaderFontColor #1F3864
+skinparam SequenceGroupFontSize 11
+
+' Dividers, notes & refs
+skinparam SequenceDividerBackgroundColor #F7F9FC
+skinparam SequenceDividerBorderColor #8EA9DB
+skinparam SequenceDividerBorderThickness 1.2
+skinparam NoteBackgroundColor #FFF9E5
+skinparam NoteBorderColor #BF9000
+skinparam NoteFontSize 11
+skinparam SequenceReferenceBackgroundColor #F7F9FC
+skinparam SequenceReferenceBorderColor #8EA9DB
+skinparam SequenceReferenceBorderThickness 1.4
+skinparam SequenceReferenceHeaderBackgroundColor #DEEAF6
