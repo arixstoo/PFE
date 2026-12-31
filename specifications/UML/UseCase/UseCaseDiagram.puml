@@ -1,5 +1,5 @@
 @startuml UseCaseDiagram
-!include ../_style.iuml
+!include _style.iuml
 title Use Case Diagram - Audit Nostra
 
 ' 1. Layout & Line Routing Settings
